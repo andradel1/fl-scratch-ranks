@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Florida Scratch-Off Ranks — Best Florida Scratch-Off Tickets Today</title>
+  <meta name="description" content="Find the best Florida scratch-off tickets ranked by expected value and remaining prizes. Updated daily from official Florida Lottery data.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #0a7c52;
+      --green-bg:   #e6f4ed;
+      --gold:       #c8830a;
+      --gold-bg:    #fef3dc;
+      --red:        #c0392b;
+      --red-bg:     #fdecea;
+      --orange:     #d35400;
+      --orange-bg:  #fef0e7;
+      --blue:       #1a5fa8;
+      --blue-bg:    #e8f0fb;
+      --bg:         #f0ede8;
+      --card:       #ffffff;
+      --border:     rgba(0,0,0,0.1);
+      --text:       #111110;
+      --text2:      #44433f;
+      --text3:      #88867f;
+      --radius:     14px;
+      --radius-sm:  8px;
+      --shadow:     0 2px 8px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-lg:  0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ───────────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #0a3d2b 0%, #0f5c3e 60%, #1a7a52 100%);
+      color: white;
+    }
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .logo-name { font-size: 19px; font-weight: 800; color: white; letter-spacing: -0.02em; line-height: 1.1; }
+    .logo-sub  { font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; }
+    .header-updated {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.1);
+      padding: 6px 12px; border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.15);
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 7px; height: 7px; background: #4ade80;
+      border-radius: 50%; flex-shrink: 0;
+      box-shadow: 0 0 6px #4ade80;
+    }
+
+    /* Stats bar */
+    .stats-bar { background: rgba(0,0,0,0.25); border-top: 1px solid rgba(255,255,255,0.1); }
+    .stats-bar-inner {
+      max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-item { text-align: center; padding: 0 12px; border-right: 1px solid rgba(255,255,255,0.15); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 26px; font-weight: 800; color: white; line-height: 1; margin-bottom: 2px; }
+    .stat-num.gold { color: #fbbf24; }
+    .stat-label { font-size: 10px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.3; }
+
+    /* ── Controls ─────────────────────────────────────── */
+    .controls-wrap {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .controls-inner {
+      max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+    }
+
+    /* Search row */
+    .search-row {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .search-icon-btn {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--bg);
+      color: var(--text2); cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; transition: all 0.15s;
+    }
+    .search-icon-btn.on { background: var(--green); color: white; border-color: var(--green); }
+    .search-field-wrap {
+      flex: 1; overflow: hidden;
+      max-height: 0; opacity: 0;
+      transition: max-height 0.25s ease, opacity 0.2s ease;
+    }
+    .search-field-wrap.open { max-height: 44px; opacity: 1; }
+    .search-field-wrap input {
+      width: 100%; padding: 7px 12px;
+      font-size: 14px; font-weight: 500;
+      border: 1.5px solid var(--green);
+      border-radius: var(--radius-sm);
+      background: var(--bg); color: var(--text); outline: none;
+    }
+    .controls-label {
+      font-size: 10px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text3); margin-bottom: 5px;
+    }
+
+    /* Price buttons — two rows on mobile */
+    .price-btns {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px;
+    }
+    .price-btn {
+      font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--bg); color: var(--text2);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .price-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+    .price-btn.on { background: var(--green); color: white; border-color: var(--green); }
+    .price-btn.new-btn.on { background: var(--gold); border-color: var(--gold); }
+
+    /* Sort buttons — two rows on mobile */
+    .sort-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sort-btn {
+      font-size: 12px; font-weight: 500;
+      padding: 6px 10px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg); color: var(--text2);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .sort-btn:hover { border-color: var(--green); color: var(--green); }
+    .sort-btn.on { border-color: var(--green); color: var(--green); background: var(--green-bg); font-weight: 700; }
+
+    /* ── Main ─────────────────────────────────────────── */
+    .main { max-width: 1100px; margin: 0 auto; padding: 16px 16px 0; }
+    .results-label { font-size: 12px; color: var(--text3); font-weight: 500; margin-bottom: 12px; }
+
+    /* ── Game cards ───────────────────────────────────── */
+    .game-list { display: flex; flex-direction: column; gap: 10px; }
+    .game-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 180px 1fr;
+      overflow: hidden; cursor: pointer; transition: all 0.15s; position: relative;
+    }
+    .game-card:hover { border-color: var(--green); box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+    .game-card.rank1 { border-color: #f59e0b; border-width: 2px; }
+    .game-card.rank2 { border-color: #9ca3af; border-width: 2px; }
+    .game-card.rank3 { border-color: #cd7c2f; border-width: 2px; }
+
+    /* Rare banner */
+    .rare-banner {
+      position: absolute; top: 0; right: 0;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white; font-size: 10px; font-weight: 800;
+      padding: 4px 10px; border-radius: 0 var(--radius) 0 var(--radius-sm);
+      letter-spacing: 0.04em; text-transform: uppercase; z-index: 3;
+    }
+
+    /* Rank medal */
+    .rank-medal {
+      position: absolute; top: 8px; left: 8px;
+      width: 26px; height: 26px; border-radius: 50%;
+      font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2; color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .medal-1 { background: linear-gradient(135deg,#f59e0b,#d97706); }
+    .medal-2 { background: linear-gradient(135deg,#9ca3af,#6b7280); }
+    .medal-3 { background: linear-gradient(135deg,#cd7c2f,#92400e); }
+    .medal-n { background: rgba(0,0,0,0.4); font-size: 10px; }
+
+    /* Ticket image — forced landscape */
+    .ticket-wrap {
+      position: relative; background: #0f2d1e;
+      height: 140px; min-height: 140px; max-height: 140px;
+      display: flex; align-items: stretch; overflow: hidden; flex-shrink: 0;
+    }
+    .ticket-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center; display: block;
+      position: absolute; top: 0; left: 0;
+    }
+    .ticket-fallback {
+      width: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 12px; gap: 4px; position: relative; z-index: 1;
+    }
+    .fb-price { font-size: 22px; font-weight: 900; color: #fbbf24; }
+    .fb-name  { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.9); text-align: center; line-height: 1.3; text-transform: uppercase; }
+    .fb-num   { font-size: 10px; color: rgba(255,255,255,0.4); }
+
+    /* Card body */
+    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .card-title-group { min-width: 0; flex: 1; }
+    .card-rank { font-size: 11px; color: var(--text3); font-weight: 600; margin-bottom: 1px; }
+    .card-name { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.2; letter-spacing: -0.01em; }
+    .card-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+    /* NEW badge */
+    .new-badge {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: linear-gradient(135deg,#f59e0b,#d97706);
+      color: white; font-size: 9px; font-weight: 900;
+      padding: 2px 6px; border-radius: 99px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-right: 4px; vertical-align: middle;
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%,100% { box-shadow: 0 1px 4px rgba(245,158,11,0.4); }
+      50%      { box-shadow: 0 2px 10px rgba(245,158,11,0.8); }
+    }
+
+    /* Health badge */
+    .health-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 9px;
+      border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .h-excellent { background: #dcfce7; color: #15803d; }
+    .h-good      { background: #fef9c3; color: #a16207; }
+    .h-low       { background: #ffedd5; color: #c2410c; }
+    .h-none      { background: #fee2e2; color: #b91c1c; }
+    .h-unknown   { background: #f3f4f6; color: #6b7280; }
+
+    /* Stats boxes */
+    .card-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; }
+    .cs { background: var(--bg); border-radius: var(--radius-sm); padding: 7px 9px; border: 1px solid var(--border); }
+    .cs-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text3); margin-bottom: 2px; }
+    .cs-value { font-size: 19px; font-weight: 900; color: var(--text); line-height: 1; letter-spacing: -0.02em; }
+    .cs-value.green { color: var(--green); }
+    .cs-value.gold  { color: var(--gold); }
+    .cs-value.blue  { color: var(--blue); }
+    .cs-sub { font-size: 10px; color: var(--text3); margin-top: 1px; }
+
+    /* Detail toggle */
+    .detail-toggle {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600; color: var(--green);
+      background: var(--green-bg); border: 1px solid rgba(10,124,82,0.2);
+      border-radius: 99px; padding: 5px 12px; cursor: pointer;
+      transition: all 0.15s; align-self: flex-start;
+    }
+    .detail-toggle:hover { background: var(--green); color: white; }
+
+    /* Detail panel */
+    .detail-panel { display: none; padding-top: 10px; border-top: 1.5px solid var(--border); }
+    .detail-panel.open { display: block; }
+
+    /* ── Analysis section ─────────────────────────────── */
+    .analysis-wrap { margin-bottom: 14px; }
+    .analysis-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--text3); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .analysis-summary {
+      background: var(--bg); border-radius: var(--radius-sm);
+      border: 1px solid var(--border); padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .analysis-summary p {
+      font-size: 13px; color: var(--text2); line-height: 1.65;
+      margin-bottom: 8px;
+    }
+    .analysis-summary p:last-child { margin-bottom: 0; }
+    .analysis-summary strong { color: var(--text); }
+    .analysis-summary .highlight {
+      color: var(--green); font-weight: 700;
+    }
+    .analysis-summary .highlight.gold { color: var(--gold); }
+    .analysis-summary .highlight.red  { color: var(--red); }
+
+    /* Stats grid inside analysis */
+    .analysis-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px; margin-bottom: 10px;
+    }
+    .as-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+    }
+    .as-label { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .as-value { font-size: 14px; font-weight: 700; color: var(--text); }
+    .as-value.green { color: var(--green); }
+    .as-value.gold  { color: var(--gold); }
+    .as-value.muted { color: var(--text3); font-size: 12px; font-style: italic; }
+
+    /* Section divider */
+    .analysis-divider {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--text3);
+      margin: 12px 0 8px; display: flex; align-items: center; gap: 8px;
+    }
+    .analysis-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* Prize table */
+    .prize-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+    .prize-table th {
+      text-align: left; font-size: 10px; color: var(--text3); font-weight: 700;
+      padding: 4px 8px 4px 0; text-transform: uppercase; letter-spacing: 0.05em;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .prize-table td { padding: 5px 8px 5px 0; color: var(--text2); border-bottom: 1px solid var(--border); font-weight: 500; }
+    .prize-table td:first-child { color: var(--text); font-weight: 700; }
+    .prize-table tr:last-child td { border-bottom: none; }
+    .bar-wrap { display: inline-block; width: 48px; height: 4px; background: #e5e7eb; border-radius: 99px; vertical-align: middle; overflow: hidden; }
+    .bar-fill { height: 4px; border-radius: 99px; }
+    .bar-green  { background: #16a34a; }
+    .bar-yellow { background: #ca8a04; }
+    .bar-red    { background: #dc2626; }
+
+    /* Responsible note */
+    .detail-note {
+      margin-top: 10px; font-size: 11px; color: var(--text3);
+      line-height: 1.6; padding: 8px 10px;
+      background: var(--bg); border-radius: var(--radius-sm);
+    }
+
+    /* ── Footer ───────────────────────────────────────── */
+    .footer {
+      max-width: 1100px; margin: 20px auto 0;
+      padding: 0 16px 32px;
+    }
+    .edu-note {
+      font-size: 13px; color: var(--text2); line-height: 1.6;
+      padding: 14px 16px; margin-bottom: 12px;
+      background: var(--card); border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .edu-note strong { color: var(--text); }
+    .disclaimer {
+      font-size: 11px; color: var(--text3); line-height: 1.7;
+    }
+    .disclaimer a { color: var(--text3); }
+    .version-badge {
+      display: inline-block; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 99px; padding: 1px 7px; font-size: 10px; color: var(--text3);
+      margin-left: 4px;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center; padding: 3rem; background: var(--card);
+      border-radius: var(--radius); border: 1.5px solid var(--border); color: var(--text3); font-size: 15px;
+    }
+    .empty button {
+      margin: 12px auto 0; display: block; font-size: 13px; font-weight: 600;
+      color: var(--green); background: var(--green-bg);
+      border: 1px solid rgba(10,124,82,0.2); border-radius: 99px;
+      padding: 8px 20px; cursor: pointer;
+    }
+
+    /* ── Responsive ───────────────────────────────────── */
+    @media (max-width: 600px) {
+      .game-card { grid-template-columns: 130px 1fr; }
+      .ticket-wrap { height: 120px; min-height: 120px; max-height: 120px; }
+      .stat-num { font-size: 22px; }
+      .analysis-stats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .game-card { grid-template-columns: 1fr; }
+      .ticket-wrap { height: 150px; min-height: 150px; max-height: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <a href="/" class="logo">
+        <div class="logo-icon">🎰</div>
+        <div>
+          <div class="logo-name">Florida Scratch-Off Ranks</div>
+          <div class="logo-sub">FLORIDA LOTTERY ANALYTICS</div>
+        </div>
+      </a>
+      <div class="header-updated">
+        <span class="live-dot"></span>
+        <span id="updated-text">Loading…</span>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stats-bar-inner">
+        <div class="stat-item">
+          <div class="stat-num" id="stat-active">—</div>
+          <div class="stat-label">Active<br>Games</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat-prizes">—</div>
+          <div class="stat-label">Top Prizes<br>Left</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num gold" id="stat-ev">—</div>
+          <div class="stat-label">Best Estimated<br>Value (EV)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controls -->
+  <div class="controls-wrap">
+    <div class="controls-inner">
+
+      <!-- Search row -->
+      <div class="search-row">
+        <button class="search-icon-btn" id="search-toggle" onclick="toggleSearch()" title="Search by game name">
+          <i class="ti ti-search"></i>
+        </button>
+        <div class="search-field-wrap" id="search-wrap">
+          <input type="text" id="search" placeholder="Type a game name…" oninput="render()">
+        </div>
+      </div>
+
+      <!-- Price filter -->
+      <div class="controls-label">Price</div>
+      <div class="price-btns">
+        <button class="price-btn on"  data-price="all" onclick="setPrice(this)">All</button>
+        <button class="price-btn new-btn" data-price="new" onclick="setPrice(this)">⭐ New</button>
+        <button class="price-btn" data-price="1"  onclick="setPrice(this)">$1</button>
+        <button class="price-btn" data-price="2"  onclick="setPrice(this)">$2</button>
+        <button class="price-btn" data-price="3"  onclick="setPrice(this)">$3</button>
+        <button class="price-btn" data-price="5"  onclick="setPrice(this)">$5</button>
+        <button class="price-btn" data-price="10" onclick="setPrice(this)">$10</button>
+        <button class="price-btn" data-price="20" onclick="setPrice(this)">$20</button>
+        <button class="price-btn" data-price="30" onclick="setPrice(this)">$30</button>
+        <button class="price-btn" data-price="50" onclick="setPrice(this)">$50</button>
+      </div>
+
+      <!-- Sort -->
+      <div class="controls-label">Sort by</div>
+      <div class="sort-btns">
+        <button class="sort-btn on" data-sort="ev"         onclick="setSort(this)">Best Value</button>
+        <button class="sort-btn"   data-sort="prizes"      onclick="setSort(this)">Most Prizes</button>
+        <button class="sort-btn"   data-sort="price_asc"   onclick="setSort(this)">Price ↑</button>
+        <button class="sort-btn"   data-sort="price_desc"  onclick="setSort(this)">Price ↓</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="results-label" id="results-label">Loading games…</div>
+    <div class="game-list" id="game-list"></div>
+    <div class="empty" id="empty-state" style="display:none">
+      No games match your filters.
+      <button onclick="resetFilters()">Reset all filters</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="edu-note">
+      <strong>The Florida Lottery</strong> offers various draw games and scratch-off tickets.
+      Proceeds support education programs throughout Florida, including the
+      <strong>Bright Futures Scholarship Program.</strong>
+    </div>
+    <div class="disclaimer">
+      Data sourced from <a href="https://floridalottery.com" target="_blank" rel="noopener">floridalottery.com</a>
+      for informational purposes only. Not affiliated with the Florida Lottery.
+      Scratch-off tickets are games of chance — expected value is a statistical average,
+      not a guaranteed return. Play responsibly.
+      Problem gambling helpline: <strong>1-888-ADMIT-IT</strong>. Must be 18+.
+      <span class="version-badge" id="version-info"></span>
+    </div>
+  </div>
+
+  <script>
+    let allGames = [];
+    let priceFilter = 'all';
+    let sortMode    = 'ev';
+
+    // ── Formatting ────────────────────────────────────
+    function fmtScore(ev) {
+      if (ev == null) return '—';
+      return Math.round(ev * 100).toString();
+    }
+    function fmtCurrency(val) {
+      if (val == null) return '—';
+      return '$' + parseFloat(val).toFixed(2);
+    }
+    function fmtNum(n) {
+      if (n == null) return '—';
+      return parseInt(n).toLocaleString();
+    }
+    function fmtLarge(n) {
+      if (n == null) return '—';
+      if (n >= 1000000) return '$' + (n/1000000).toFixed(1) + 'M';
+      if (n >= 1000)    return '$' + (n/1000).toFixed(0) + 'K';
+      return '$' + n.toLocaleString();
+    }
+
+    // ── Health badges ─────────────────────────────────
+    const healthLabel = { excellent:'🟢 Excellent', good:'🟡 Good', low:'🟠 Low prizes', none:'🔴 No top prizes', unknown:'⚫ Unknown' };
+    const healthClass = { excellent:'h-excellent', good:'h-good', low:'h-low', none:'h-none', unknown:'h-unknown' };
+
+    // ── Ticket bg gradients ───────────────────────────
+    const grads = [
+      'linear-gradient(135deg,#0f2d1e,#1a5c38)',
+      'linear-gradient(135deg,#1a1050,#2d1a80)',
+      'linear-gradient(135deg,#3a0a0a,#7a1a1a)',
+      'linear-gradient(135deg,#0a2040,#1a4a80)',
+      'linear-gradient(135deg,#2a0a3a,#5a1a6a)',
+      'linear-gradient(135deg,#1a2a0a,#3a5a1a)',
+      'linear-gradient(135deg,#2a1a0a,#6a4a1a)',
+      'linear-gradient(135deg,#0a2a2a,#1a5a5a)',
+    ];
+    function grad(num) { return grads[num % grads.length]; }
+
+    // ── Search toggle ─────────────────────────────────
+    function toggleSearch() {
+      const wrap   = document.getElementById('search-wrap');
+      const toggle = document.getElementById('search-toggle');
+      const open   = wrap.classList.toggle('open');
+      toggle.classList.toggle('on', open);
+      if (open) {
+        setTimeout(() => document.getElementById('search').focus(), 250);
+      } else {
+        document.getElementById('search').value = '';
+        render();
+      }
+    }
+
+    // ── Load data ─────────────────────────────────────
+    fetch('games.json')
+      .then(r => r.json())
+      .then(data => {
+        allGames = data.games || [];
+        if (data.last_updated_display) {
+          document.getElementById('updated-text').textContent = 'Updated ' + data.last_updated_display;
+        }
+        const ver = data.version || '';
+        const vi  = document.getElementById('version-info');
+        if (vi && ver) vi.textContent = 'v' + ver;
+
+        const withTop = allGames.filter(g => g.top_prize_remaining > 0);
+        document.getElementById('stat-active').textContent  = allGames.length;
+        document.getElementById('stat-prizes').textContent  = withTop.length;
+        const best = allGames.find(g => g.expected_value != null);
+        document.getElementById('stat-ev').textContent = best ? fmtScore(best.expected_value) : '—';
+        render();
+      })
+      .catch(() => {
+        document.getElementById('game-list').innerHTML = `
+          <div class="empty">
+            <p><strong>Could not load game data.</strong></p>
+            <p style="margin-top:8px;font-size:13px">
+              Run a local server:<br><br>
+              <code style="background:var(--bg);padding:4px 8px;border-radius:6px;font-size:12px">
+                python -m http.server 8080
+              </code><br><br>
+              Then open <strong>http://localhost:8080</strong>
+            </p>
+          </div>`;
+      });
+
+    // ── Filters ───────────────────────────────────────
+    function setPrice(btn) {
+      priceFilter = btn.dataset.price;
+      document.querySelectorAll('.price-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      render();
+    }
+    function setSort(btn) {
+      sortMode = btn.dataset.sort;
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      render();
+    }
+    function resetFilters() {
+      priceFilter = 'all';
+      sortMode    = 'ev';
+      document.getElementById('search').value = '';
+      document.getElementById('search-wrap').classList.remove('open');
+      document.getElementById('search-toggle').classList.remove('on');
+      document.querySelector('[data-price="all"]').click();
+      document.querySelector('[data-sort="ev"]').click();
+    }
+
+    function getFiltered() {
+      const q = document.getElementById('search').value.toLowerCase().trim();
+      let games = allGames.filter(g => g.status === 'active');
+      if (priceFilter === 'new')       games = games.filter(g => g.is_new);
+      else if (priceFilter !== 'all')  games = games.filter(g => g.ticket_price == priceFilter);
+      if (q) games = games.filter(g => g.name.toLowerCase().includes(q));
+      games.sort((a,b) => {
+        if (sortMode === 'ev')         return (b.expected_value||0) - (a.expected_value||0);
+        if (sortMode === 'prizes')     return (b.top_prize_remaining||0) - (a.top_prize_remaining||0);
+        if (sortMode === 'price_asc')  return (a.ticket_price||0) - (b.ticket_price||0);
+        if (sortMode === 'price_desc') return (b.ticket_price||0) - (a.ticket_price||0);
+        return 0;
+      });
+      return games;
+    }
+
+    // ── Analysis text generator ───────────────────────
+    function buildAnalysis(g) {
+      const price      = g.ticket_price || 0;
+      const ev         = g.expected_value;
+      const score      = ev != null ? Math.round(ev * 100) : null;
+      const isRare     = ev != null && ev >= 1.0;
+      const tiers      = g.prize_tiers || [];
+      const topTier    = tiers.length ? tiers.reduce((a,b) => b.prize_value > a.prize_value ? b : a) : null;
+
+      // Estimate total tickets remaining using overall odds
+      let estTickets = null;
+      if (g.overall_odds && tiers.length) {
+        const totalPrizes = tiers.reduce((s,t) => s + t.remaining, 0);
+        estTickets = Math.round(totalPrizes / (1 / g.overall_odds));
+      }
+
+      // Total prize value remaining
+      const totalPrizeValue = tiers.reduce((s,t) => s + (t.prize_value * t.remaining), 0);
+      const costAllTickets  = estTickets ? estTickets * price : null;
+      const prizeDiff       = costAllTickets ? totalPrizeValue - costAllTickets : null;
+      const avgPerTicket    = estTickets ? totalPrizeValue / estTickets : null;
+
+      // Percent of game remaining
+      const topPrinted  = topTier ? topTier.printed : 0;
+      const totalPrinted = tiers.length ? tiers.reduce((s,t) => s + t.printed, 0) : 0;
+      const totalRemain  = tiers.length ? tiers.reduce((s,t) => s + t.remaining, 0) : 0;
+      const pctRemain    = totalPrinted ? ((totalRemain / totalPrinted) * 100).toFixed(1) : null;
+
+      // ── Plain English summary paragraphs ──────────────
+      let paras = [];
+
+      // Paragraph 1: The verdict
+      if (isRare) {
+        paras.push(`<strong>Rare find:</strong> This game has crossed into unusual territory — the total value of remaining prizes is <span class="highlight">higher than the cost of all remaining tickets</span>. For every $${price} you spend, you statistically get back <span class="highlight">${fmtCurrency(ev)}</span> on average. That almost never happens in scratch-offs.`);
+      } else if (score >= 75) {
+        paras.push(`<strong>Strong game:</strong> With an EV score of <span class="highlight">${score}</span>, this is one of the better-value $${price} tickets available in Florida right now. For every dollar you spend, you statistically get back <span class="highlight">${fmtCurrency(ev)}</span> on average.`);
+      } else if (score >= 60) {
+        paras.push(`This is a <strong>fair-value</strong> game with an EV score of <span class="highlight">${score}</span>. For every dollar you spend, you statistically get back <span class="highlight">${fmtCurrency(ev)}</span> on average — close to typical for a $${price} scratch-off.`);
+      } else if (score != null) {
+        paras.push(`With an EV score of <span class="highlight red">${score}</span>, this game has <strong>below-average value</strong> compared to other active Florida games right now. You statistically get back <span class="highlight red">${fmtCurrency(ev)}</span> per dollar spent on average.`);
+      }
+
+      // Paragraph 2: Tickets and prize pool
+      if (estTickets && costAllTickets) {
+        const diffText = prizeDiff >= 0
+          ? `<span class="highlight">$${Math.round(prizeDiff).toLocaleString()} more than it would cost</span>`
+          : `<span class="highlight red">$${Math.round(Math.abs(prizeDiff)).toLocaleString()} less than it would cost</span>`;
+        paras.push(`There are approximately <strong>${estTickets.toLocaleString()} tickets remaining</strong>. At $${price} per ticket, buying every remaining ticket would cost <strong>$${Math.round(costAllTickets).toLocaleString()}</strong>. The total value of remaining prizes is <strong>$${Math.round(totalPrizeValue).toLocaleString()}</strong> — ${diffText} to buy them all.`);
+      }
+
+      // Paragraph 3: Top prize status
+      if (topTier) {
+        const topRemain = topTier.remaining;
+        const topVal    = fmtLarge(topTier.prize_value);
+        if (topRemain === 0) {
+          paras.push(`The <strong>top prize of ${topVal}</strong> has been fully claimed — all ${topTier.printed} top prizes are gone. This game is still active, but its highest prize is no longer available.`);
+        } else if (topRemain === 1) {
+          paras.push(`There is <strong>only 1 top prize of ${topVal} remaining</strong> out of the original ${topTier.printed}. If you're playing for the top prize, this game still has one left — but act quickly.`);
+        } else {
+          paras.push(`There are <strong>${topRemain} top prizes of ${topVal} still available</strong> out of the original ${topTier.printed} printed. That means ${Math.round((topRemain/topTier.printed)*100)}% of top prizes are still in play.`);
+        }
+      }
+
+      // Paragraph 4: Historical data coming soon
+      paras.push(`<span style="color:var(--text3);font-style:italic">📅 <strong>Coming soon:</strong> Last top prize claim date, tickets sold since last claim, and average daily redemption rate. These require historical tracking and will be added in a future update.</span>`);
+
+      // ── Stats grid ────────────────────────────────────
+      const statsHtml = `
+        <div class="analysis-stats">
+          <div class="as-item">
+            <div class="as-label">Ticket Price</div>
+            <div class="as-value">$${price}</div>
+          </div>
+          <div class="as-item">
+            <div class="as-label">Est. Tickets Left</div>
+            <div class="as-value">${estTickets ? estTickets.toLocaleString() : '—'}</div>
+          </div>
+          <div class="as-item">
+            <div class="as-label">Prize Pool Left</div>
+            <div class="as-value green">$${Math.round(totalPrizeValue).toLocaleString()}</div>
+          </div>
+          <div class="as-item">
+            <div class="as-label">Cost of All Left</div>
+            <div class="as-value">${costAllTickets ? '$'+Math.round(costAllTickets).toLocaleString() : '—'}</div>
+          </div>
+          <div class="as-item">
+            <div class="as-label">Avg Per Ticket</div>
+            <div class="as-value blue">${avgPerTicket ? fmtCurrency(avgPerTicket) : '—'}</div>
+          </div>
+          <div class="as-item">
+            <div class="as-label">% of Game Left</div>
+            <div class="as-value">${pctRemain ? pctRemain+'%' : '—'}</div>
+          </div>
+          <div class="as-item">
+            <div class="as-label">Overall Odds</div>
+            <div class="as-value">${g.overall_odds_display || '—'}</div>
+          </div>
+          <div class="as-item">
+            <div class="as-label">Last Claim Date</div>
+            <div class="as-value muted">Coming soon</div>
+          </div>
+        </div>`;
+
+      return `
+        <div class="analysis-wrap">
+          <div class="analysis-title">📊 Game Analysis</div>
+          <div class="analysis-summary">
+            ${paras.map(p => `<p>${p}</p>`).join('')}
+          </div>
+          ${statsHtml}
+        </div>`;
+    }
+
+    // ── Render ────────────────────────────────────────
+    function render() {
+      const games = getFiltered();
+      const list  = document.getElementById('game-list');
+      const empty = document.getElementById('empty-state');
+      const label = document.getElementById('results-label');
+
+      label.textContent = games.length
+        ? `Showing ${games.length} active Florida scratch-off game${games.length!==1?'s':''}, ranked by estimated value`
+        : '';
+
+      if (!games.length) { list.innerHTML=''; empty.style.display='block'; return; }
+      empty.style.display = 'none';
+
+      list.innerHTML = games.map((g, idx) => {
+        const rank    = idx + 1;
+        const isRare  = g.expected_value != null && g.expected_value >= 1.0;
+        const score   = fmtScore(g.expected_value);
+        const hClass  = healthClass[g.health_label] || 'h-unknown';
+        const hLabel  = healthLabel[g.health_label] || 'Unknown';
+        const bg      = grad(g.game_number);
+        const mClass  = rank===1?'medal-1':rank===2?'medal-2':rank===3?'medal-3':'medal-n';
+        const cClass  = rank===1?'rank1':rank===2?'rank2':rank===3?'rank3':'';
+
+        const tierRows = (g.prize_tiers||[]).map(t => {
+          const pct    = t.printed>0 ? t.remaining/t.printed : 0;
+          const pctPct = Math.round(pct*100);
+          const bar    = pct>0.4?'bar-green':pct>0.1?'bar-yellow':'bar-red';
+          return `<tr>
+            <td>${t.label}</td>
+            <td>${fmtNum(t.printed)}</td>
+            <td>${fmtNum(t.remaining)}</td>
+            <td><span class="bar-wrap"><span class="bar-fill ${bar}" style="width:${pctPct}%"></span></span>
+            <span style="font-size:11px;color:var(--text3);margin-left:3px">${pctPct}%</span></td>
+          </tr>`;
+        }).join('');
+
+        return `
+        <article class="game-card ${cClass}" id="card-${g.game_number}">
+          ${isRare ? '<div class="rare-banner">⭐ Rare Find</div>' : ''}
+          <div class="ticket-wrap" style="background:${bg}">
+            <div class="rank-medal ${mClass}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
+            ${g.thumbnail_url ? `<img src="${g.thumbnail_url}" alt="${g.name} scratch-off ticket" onerror="this.style.display='none'">` : ''}
+            <div class="ticket-fallback">
+              <div class="fb-price">${g.ticket_price?'$'+g.ticket_price:''}</div>
+              <div class="fb-name">${g.name}</div>
+              <div class="fb-num">#${g.game_number}</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="card-rank">#${rank} of ${games.length} games</div>
+                <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}</div>
+                <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price||'?'} ticket &nbsp;·&nbsp; ${g.overall_odds_display||'N/A'} odds</div>
+              </div>
+              <span class="health-badge ${hClass}">${hLabel}</span>
+            </div>
+            <div class="card-stats">
+              <div class="cs">
+                <div class="cs-label">EV Score</div>
+                <div class="cs-value ${isRare?'gold':'green'}">${score}</div>
+                <div class="cs-sub">out of 100</div>
+              </div>
+              <div class="cs">
+                <div class="cs-label">Per $1 spent</div>
+                <div class="cs-value blue">${g.expected_value!=null?fmtCurrency(g.expected_value):'—'}</div>
+                <div class="cs-sub">avg return</div>
+              </div>
+              <div class="cs">
+                <div class="cs-label">Top prizes</div>
+                <div class="cs-value">${g.top_prize_remaining}<span style="font-size:12px;font-weight:500;color:var(--text3)"> / ${g.top_prize_printed}</span></div>
+                <div class="cs-sub">remaining</div>
+              </div>
+            </div>
+            <button class="detail-toggle" id="btn-${g.game_number}" onclick="toggleDetail(${g.game_number},event)">
+              <i class="ti ti-chevron-down" id="icon-${g.game_number}"></i> Analysis & prizes
+            </button>
+            <div class="detail-panel" id="panel-${g.game_number}">
+              ${buildAnalysis(g)}
+              <div class="analysis-divider">Prize breakdown</div>
+              ${tierRows ? `
+                <table class="prize-table">
+                  <thead><tr><th>Prize</th><th>Printed</th><th>Remaining</th><th>% Left</th></tr></thead>
+                  <tbody>${tierRows}</tbody>
+                </table>` : '<p style="font-size:13px;color:var(--text3)">Prize details not available.</p>'
+              }
+              <div class="detail-note">
+                EV score of <strong>${score}</strong> = statistically getting back
+                <strong>${fmtCurrency(g.expected_value)}</strong> per $1 spent across many tickets.
+                This is a long-run average, not a guarantee on any single ticket.
+                Play responsibly.
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function toggleDetail(num, e) {
+      e.stopPropagation();
+      const panel = document.getElementById('panel-'+num);
+      const icon  = document.getElementById('icon-'+num);
+      const btn   = document.getElementById('btn-'+num);
+      const open  = panel.classList.toggle('open');
+      icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
+      btn.childNodes[1].textContent = open ? ' Hide analysis' : ' Analysis & prizes';
+    }
+  </script>
+
+  <script>
+    window.si = window.si || function(){(window.siq=window.siq||[]).push(arguments);};
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+
+</body>
+</html>

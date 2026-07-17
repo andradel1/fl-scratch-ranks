@@ -1,0 +1,321 @@
+"""
+FL Scratch Ranks — Scraper v1.0.4
+====================================
+Changelog:
+  v1.0.4 - Fix image extraction: match alt="Ticket" instead of filename
+           keywords (fixes 12 missing thumbnails confirmed by Checkpoint 17)
+         - Add new game detection with is_new flag
+         - Fix top prize bug: always use highest-VALUE tier
+         - Add version number and build timestamp to output
+
+HOW TO RUN:
+  python scrape.py
+
+RUNTIME: approximately 10-12 minutes for all games.
+"""
+
+from playwright.sync_api import sync_playwright
+from bs4 import BeautifulSoup
+import re, json, os
+from datetime import datetime
+
+LIST_URL    = "https://floridalottery.com/games/scratch-offs"
+DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
+OUTPUT_FILE = "../website/fl-scratch-ranks/games.json"
+BASE_URL    = "https://floridalottery.com"
+VERSION     = "1.0.4"
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+)
+
+
+def load_previous_game_ids():
+    paths = [OUTPUT_FILE, "games.json", "../website/games.json"]
+    for path in paths:
+        if os.path.exists(path):
+            try:
+                with open(path) as f:
+                    data = json.load(f)
+                ids = {g["game_number"] for g in data.get("games", [])}
+                print(f"  Loaded {len(ids)} existing game IDs from previous run.")
+                return ids
+            except Exception:
+                pass
+    print("  No previous games.json found.")
+    return set()
+
+
+def get_games_from_list(page):
+    print("[Step 1] Loading game list and capturing prices...")
+    page.goto(LIST_URL, wait_until="networkidle", timeout=30000)
+    page.wait_for_timeout(3000)
+
+    click_count = 0
+    for _ in range(15):
+        try:
+            btn = page.get_by_text("View More", exact=True).first
+            if not btn.is_visible(timeout=3000):
+                break
+            btn.scroll_into_view_if_needed()
+            page.wait_for_timeout(400)
+            btn.click()
+            click_count += 1
+            page.wait_for_timeout(1800)
+        except Exception:
+            break
+
+    html = page.content()
+    soup = BeautifulSoup(html, "html.parser")
+    games = {}
+    seen = set()
+
+    for link in soup.find_all("a", href=True):
+        href = link["href"]
+        match = re.search(r"view\?id=(\d+)", href)
+        if not match:
+            continue
+        game_id = match.group(1)
+        if game_id in seen:
+            continue
+        seen.add(game_id)
+
+        price = None
+        card = link
+        for _ in range(6):
+            card = card.parent
+            if card is None:
+                break
+            card_text = card.get_text(" ", strip=True)
+            pm = re.search(r"Price\s*\$(\d+)", card_text)
+            if not pm:
+                pm = re.search(r"\$(\d+)\b", card_text)
+            if pm:
+                price = int(pm.group(1))
+                break
+
+        games[game_id] = {"id": game_id, "price": price}
+
+    with_price = sum(1 for g in games.values() if g["price"])
+    print(f"  Clicked 'View More' {click_count} time(s).")
+    print(f"  Found {len(games)} unique games, {with_price} with price captured.")
+    return games
+
+
+def get_game_detail(page, game_id):
+    url = DETAIL_URL.format(game_id)
+    try:
+        page.goto(url, wait_until="commit", timeout=20000)
+        page.wait_for_timeout(6000)
+    except Exception as e:
+        print(f"\n    Could not load page: {e}")
+        return None
+
+    html = page.content()
+    soup = BeautifulSoup(html, "html.parser")
+    text = page.inner_text("body")
+
+    # Name
+    name_match = re.search(rf"#{game_id}\s*-\s*([^\n]+)", text)
+    name = name_match.group(1).strip() if name_match else f"Game #{game_id}"
+
+    # Odds
+    odds_match = re.search(r"OVERALL ODDS\s*1:([\d.]+)", text)
+    if not odds_match:
+        odds_match = re.search(r"\b1:([\d.]+)\b", text)
+    overall_odds = float(odds_match.group(1)) if odds_match else None
+    overall_odds_display = f"1:{odds_match.group(1)}" if odds_match else "N/A"
+
+    # Top prizes remaining from header
+    top_match = re.search(r"TOP PRIZES REMAINING\s*(\d+)", text)
+    top_remaining_header = int(top_match.group(1)) if top_match else None
+
+    # Prize tiers
+    tier_pattern = re.compile(
+        r"\$([\d,]+)\s+1-in-([\d,]+)\s+([\d,]+)\s+of\s+([\d,]+)"
+    )
+    prize_tiers = []
+    for m in tier_pattern.finditer(text):
+        prize_tiers.append({
+            "label":       f"${m.group(1)}",
+            "prize_value": float(m.group(1).replace(",", "")),
+            "printed":     int(m.group(4).replace(",", "")),
+            "remaining":   int(m.group(3).replace(",", "")),
+        })
+
+    # FIXED v1.0.4: Match alt="Ticket" — confirmed consistent across all
+    # games by Checkpoint 17. Previous filename-keyword matching missed
+    # 12 games using @2x, -holiday-cash, and other naming conventions.
+    thumbnail_url = None
+    for img in soup.find_all("img"):
+        alt = img.get("alt", "").strip()
+        src = img.get("src", "")
+        if alt == "Ticket" and src and not src.startswith("data:"):
+            thumbnail_url = BASE_URL + src if src.startswith("/") else src
+            break
+
+    return {
+        "name":                 name,
+        "overall_odds":         overall_odds,
+        "overall_odds_display": overall_odds_display,
+        "top_remaining_header": top_remaining_header,
+        "prize_tiers":          prize_tiers,
+        "thumbnail_url":        thumbnail_url,
+    }
+
+
+def calculate_ev(price, overall_odds, prize_tiers):
+    if not price or not overall_odds or not prize_tiers:
+        return None
+    total_remaining = sum(t["remaining"] for t in prize_tiers)
+    if total_remaining == 0 or overall_odds == 0:
+        return None
+    total_tickets = total_remaining / (1 / overall_odds)
+    if total_tickets == 0:
+        return None
+    ev_dollars = sum(
+        t["prize_value"] * (t["remaining"] / total_tickets)
+        for t in prize_tiers
+    )
+    ev = round(ev_dollars / price, 4)
+    if ev <= 0 or ev >= 1.5:
+        return None
+    return ev
+
+
+def get_health_label(prize_tiers):
+    # FIXED v1.0.4: highest-VALUE tier = top prize (not highest count)
+    if not prize_tiers:
+        return "unknown"
+    top = max(prize_tiers, key=lambda t: t["prize_value"])
+    if top["printed"] == 0:
+        return "unknown"
+    if top["remaining"] == 0:
+        return "none"
+    pct = top["remaining"] / top["printed"]
+    if pct >= 0.5:
+        return "excellent"
+    elif pct >= 0.25:
+        return "good"
+    else:
+        return "low"
+
+
+def run():
+    build_time = datetime.now()
+    print("=" * 60)
+    print(f"FL Scratch Ranks — Scraper v{VERSION}")
+    print(f"Build time: {build_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    print("=" * 60)
+
+    previous_ids = load_previous_game_ids()
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(user_agent=USER_AGENT)
+
+        game_stubs = get_games_from_list(page)
+        if not game_stubs:
+            print("\nNo games found. Site may have changed.")
+            browser.close()
+            return
+
+        current_ids  = {int(gid) for gid in game_stubs.keys()}
+        new_game_ids = current_ids - previous_ids
+        if new_game_ids:
+            print(f"\n  NEW game(s) detected: {sorted(new_game_ids)}")
+        else:
+            print(f"\n  No new games since last run.")
+
+        print(f"\n[Step 2] Fetching details for {len(game_stubs)} games...")
+        print("First 3 printed in full — Ctrl+C to stop if anything looks wrong.\n")
+
+        all_games = []
+        for i, game_id in enumerate(sorted(game_stubs.keys(), key=int), 1):
+            stub   = game_stubs[game_id]
+            is_new = int(game_id) in new_game_ids
+
+            print(f"  [{i}/{len(game_stubs)}] Game #{game_id}{'  NEW' if is_new else ''}...",
+                  end=" ", flush=True)
+
+            detail = get_game_detail(page, game_id)
+            if not detail:
+                print("SKIPPED")
+                continue
+
+            price    = stub["price"]
+            tiers    = detail["prize_tiers"]
+            ev       = calculate_ev(price, detail["overall_odds"], tiers)
+            top_tier = max(tiers, key=lambda t: t["prize_value"]) if tiers else None
+
+            game = {
+                "game_number":          int(game_id),
+                "name":                 detail["name"],
+                "ticket_price":         price,
+                "overall_odds":         detail["overall_odds"],
+                "overall_odds_display": detail["overall_odds_display"],
+                "prize_tiers":          tiers,
+                "thumbnail_url":        detail["thumbnail_url"],
+                "status":               "active",
+                "is_new":               is_new,
+                "expected_value":       ev,
+                "health_label":         get_health_label(tiers),
+                "top_prize_value":      top_tier["prize_value"]  if top_tier else None,
+                "top_prize_remaining":  top_tier["remaining"]    if top_tier else (detail.get("top_remaining_header") or 0),
+                "top_prize_printed":    top_tier["printed"]      if top_tier else 0,
+            }
+
+            all_games.append(game)
+            print(f"{detail['name']}{'  NEW' if is_new else ''} | ${price} | EV={ev} | {'IMG' if detail['thumbnail_url'] else 'NO IMG'}")
+
+            if i <= 3:
+                print(f"    Odds: {detail['overall_odds_display']}")
+                print(f"    Prize tiers: {len(tiers)}")
+                if top_tier:
+                    print(f"    Top prize: ${top_tier['prize_value']:,.0f} ({top_tier['remaining']} of {top_tier['printed']} left)")
+                if detail["thumbnail_url"]:
+                    print(f"    Image: {detail['thumbnail_url'][:80]}...")
+                print()
+
+        browser.close()
+
+    all_games.sort(
+        key=lambda g: g["expected_value"] if g["expected_value"] is not None else -1,
+        reverse=True
+    )
+    for i, g in enumerate(all_games, 1):
+        g["rank"] = i
+
+    output = {
+        "version":              VERSION,
+        "build_timestamp":      build_time.isoformat(),
+        "last_updated":         build_time.isoformat(),
+        "last_updated_display": build_time.strftime("%B %d, %Y at %I:%M %p"),
+        "total_active_games":   len(all_games),
+        "new_games_count":      len(new_game_ids),
+        "games":                all_games,
+    }
+
+    print(f"\n[Step 3] Saving {len(all_games)} games to {OUTPUT_FILE}...")
+    with open(OUTPUT_FILE, "w") as f:
+        json.dump(output, f, indent=2)
+
+    games_with_ev  = sum(1 for g in all_games if g["expected_value"] is not None)
+    games_with_img = sum(1 for g in all_games if g["thumbnail_url"])
+    games_new      = sum(1 for g in all_games if g["is_new"])
+
+    print(f"\nDone! v{VERSION} — {build_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"   Total games:               {len(all_games)}")
+    print(f"   New games this run:        {games_new}")
+    print(f"   With expected value (EV):  {games_with_ev}")
+    print(f"   With thumbnail image:      {games_with_img}")
+
+    if games_with_img < len(all_games) * 0.9:
+        print(f"\nWARNING: fewer than 90% of games have images. Send output back.")
+    else:
+        print(f"\n   Open website to see updated data with real ticket images!")
+
+
+if __name__ == "__main__":
+    run()
