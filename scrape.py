@@ -21,7 +21,7 @@ from datetime import datetime
 
 LIST_URL    = "https://floridalottery.com/games/scratch-offs"
 DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
-OUTPUT_FILE = "../website/fl-scratch-ranks/games.json"
+OUTPUT_FILE = "games.json"
 BASE_URL    = "https://floridalottery.com"
 VERSION     = "1.0.4"
 
