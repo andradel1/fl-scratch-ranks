@@ -33,9 +33,7 @@ jobs:
 
       # Step 4: Run your scraper
       - name: Run scraper
-        run: |
-          cd scraper
-          python scrape.py
+        run: python scrape.py
 
       # Step 5: If games.json changed, commit and push it back to GitHub
       # Vercel sees this commit and automatically updates your live site
