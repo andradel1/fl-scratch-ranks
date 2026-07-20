@@ -78,8 +78,8 @@
     .header-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: flex-end;
+      gap: 4px;
     }
     .header-updated {
       display: flex; align-items: center; gap: 6px;
@@ -418,14 +418,15 @@
       <div class="header-top-row">
         <a href="/" class="logo">
           <div class="logo-icon">🎰</div>
-          <div class="logo-name">Florida Scratch-Off Ranks</div>
+          <div>
+            <div class="logo-name">Florida Scratch-Off Ranks</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px">Florida Lottery Analytics</div>
+          </div>
         </a>
       </div>
       <div class="header-meta">
-        <div class="header-updated">
-          <span class="live-dot"></span>
-          <span id="updated-text">Loading…</span>
-        </div>
+        <div class="live-dot"></div>
+        <span id="updated-text" style="font-size:10px;color:rgba(255,255,255,0.55);margin-left:5px">Loading…</span>
       </div>
     </div>
     <div class="stats-bar">
@@ -573,8 +574,16 @@
       .then(r => r.json())
       .then(data => {
         allGames = data.games || [];
-        if (data.last_updated_display) {
-          document.getElementById('updated-text').textContent = 'Updated ' + data.last_updated_display;
+        if (data.last_updated) {
+          const d = new Date(data.last_updated);
+          const mo = d.getMonth()+1;
+          const dy = d.getDate();
+          const yr = String(d.getFullYear()).slice(2);
+          let hr = d.getHours();
+          const ampm = hr >= 12 ? 'pm' : 'am';
+          hr = hr % 12 || 12;
+          document.getElementById('updated-text').textContent =
+            `${mo}.${dy}.${yr} ${hr}${ampm}`;
         }
         const ver = data.version || '';
         const vi  = document.getElementById('version-info');
