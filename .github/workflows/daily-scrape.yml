@@ -1,0 +1,51 @@
+name: Daily FL Scratch-Off Scraper
+
+on:
+  # Runs every day at 6:00 AM Eastern Time (10:00 UTC)
+  schedule:
+    - cron: '0 10 * * *'
+
+  # Also allows you to trigger it manually from GitHub's website
+  # Go to your repository → Actions tab → Daily FL Scratch-Off Scraper → Run workflow
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download your repository files onto GitHub's server
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Step 3: Install the libraries your scraper needs
+      - name: Install dependencies
+        run: |
+          pip install playwright beautifulsoup4 requests
+          playwright install chromium
+          playwright install-deps chromium
+
+      # Step 4: Run your scraper
+      - name: Run scraper
+        run: python scrape.py
+
+      # Step 5: If games.json changed, commit and push it back to GitHub
+      # Vercel sees this commit and automatically updates your live site
+      - name: Commit and push updated games.json
+        run: |
+          git config --global user.name "FL Scratch Ranks Bot"
+          git config --global user.email "bot@fl-scratch-ranks"
+          git add games.json
+          git diff --staged --quiet || git commit -m "Auto-update: daily scrape $(date +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase origin main
+          git push
+
+      # Step 6: Trigger Vercel to redeploy with the new games.json
+      - name: Trigger Vercel deployment
+        run: curl -X POST https://api.vercel.com/v1/integrations/deploy/prj_C0MWzkU70WVEQSuteqImFeqMjUB0/wjzwqbIXSD
