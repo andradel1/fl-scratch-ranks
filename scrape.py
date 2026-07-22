@@ -1,10 +1,12 @@
 """
-FL Scratch Ranks — Scraper v1.0.5
+FL Scratch Ranks — Scraper v1.0.6
 ====================================
 Changelog:
-  v1.0.5 - Add EV change tracking: saves previous EV before overwriting,
-           adds ev_change and ev_direction fields per game
-         - Fix git push rejection: added git pull --rebase to workflow
+  v1.0.6 - Add retirement date detection from list page
+           (Checkpoint 18 confirmed: "Purchase by 8.24.26" format)
+           19 games currently have retirement dates
+         - Changed schedule to 7am Eastern (11:00 UTC)
+         - EV change tracking from v1.0.5 carried forward
 
 HOW TO RUN:
   python scrape.py
@@ -20,7 +22,7 @@ LIST_URL    = "https://floridalottery.com/games/scratch-offs"
 DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.0.5"
+VERSION     = "1.0.6"
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -37,7 +39,6 @@ def load_previous_data():
                 with open(path) as f:
                     data = json.load(f)
                 games = data.get("games", [])
-                # Build lookup: game_number -> {ev, rank}
                 lookup = {
                     g["game_number"]: {
                         "ev":   g.get("expected_value"),
@@ -55,7 +56,13 @@ def load_previous_data():
 
 
 def get_games_from_list(page):
-    print("[Step 1] Loading game list and capturing prices...")
+    """
+    Visit list page, click View More until gone.
+    Captures per game: price AND retirement date if present.
+    Checkpoint 18 confirmed: retirement shows as 'Purchase by 8.24.26'
+    right next to the game ID in the card text.
+    """
+    print("[Step 1] Loading game list, capturing prices and retirement dates...")
     page.goto(LIST_URL, wait_until="networkidle", timeout=30000)
     page.wait_for_timeout(3000)
 
@@ -88,25 +95,44 @@ def get_games_from_list(page):
             continue
         seen.add(game_id)
 
+        # Walk up to card container
         price = None
+        retire_date = None
         card = link
         for _ in range(6):
             card = card.parent
             if card is None:
                 break
             card_text = card.get_text(" ", strip=True)
-            pm = re.search(r"Price\s*\$(\d+)", card_text)
-            if not pm:
-                pm = re.search(r"\$(\d+)\b", card_text)
-            if pm:
-                price = int(pm.group(1))
+
+            # Price
+            if not price:
+                pm = re.search(r"Price\s*\$(\d+)", card_text)
+                if not pm:
+                    pm = re.search(r"\$(\d+)\b", card_text)
+                if pm:
+                    price = int(pm.group(1))
+
+            # Retirement date — confirmed format: "Purchase by 8.24.26"
+            if not retire_date:
+                rm = re.search(r"Purchase by\s*([\d.]+)", card_text, re.IGNORECASE)
+                if rm:
+                    retire_date = rm.group(1).strip()  # e.g. "8.24.26"
+
+            if price and retire_date:
                 break
 
-        games[game_id] = {"id": game_id, "price": price}
+        games[game_id] = {
+            "id":         game_id,
+            "price":      price,
+            "retire_date": retire_date,
+        }
 
+    retiring = sum(1 for g in games.values() if g["retire_date"])
     with_price = sum(1 for g in games.values() if g["price"])
     print(f"  Clicked 'View More' {click_count} time(s).")
-    print(f"  Found {len(games)} unique games, {with_price} with price captured.")
+    print(f"  Found {len(games)} unique games.")
+    print(f"  With price: {with_price} | With retirement date: {retiring}")
     return games
 
 
@@ -147,7 +173,7 @@ def get_game_detail(page, game_id):
             "remaining":   int(m.group(3).replace(",", "")),
         })
 
-    # Fixed: match alt="Ticket" (Checkpoint 17 confirmed)
+    # Thumbnail: match alt="Ticket" (Checkpoint 17 confirmed)
     thumbnail_url = None
     for img in soup.find_all("img"):
         alt = img.get("alt", "").strip()
@@ -236,7 +262,9 @@ def run():
             stub   = game_stubs[game_id]
             is_new = int(game_id) in new_game_ids
 
-            print(f"  [{i}/{len(game_stubs)}] Game #{game_id}{'  NEW' if is_new else ''}...",
+            print(f"  [{i}/{len(game_stubs)}] Game #{game_id}"
+                  f"{'  NEW' if is_new else ''}"
+                  f"{'  RETIRING '+stub['retire_date'] if stub['retire_date'] else ''}...",
                   end=" ", flush=True)
 
             detail = get_game_detail(page, game_id)
@@ -250,8 +278,8 @@ def run():
             top_tier = max(tiers, key=lambda t: t["prize_value"]) if tiers else None
 
             # EV change tracking
-            prev = previous_lookup.get(int(game_id), {})
-            prev_ev = prev.get("ev")
+            prev     = previous_lookup.get(int(game_id), {})
+            prev_ev  = prev.get("ev")
             if ev is not None and prev_ev is not None:
                 ev_change = round(ev - prev_ev, 4)
                 if ev_change > 0.005:
@@ -274,6 +302,7 @@ def run():
                 "thumbnail_url":        detail["thumbnail_url"],
                 "status":               "active",
                 "is_new":               is_new,
+                "retire_date":          stub["retire_date"],
                 "expected_value":       ev,
                 "ev_change":            ev_change,
                 "ev_direction":         ev_direction,
@@ -285,13 +314,18 @@ def run():
 
             all_games.append(game)
             dir_arrow = {"up": "↑", "down": "↓", "same": "→"}.get(ev_direction, "")
-            print(f"{detail['name']} | ${price} | EV={ev} {dir_arrow} | {'IMG' if detail['thumbnail_url'] else 'NO IMG'}")
+            print(f"{detail['name']} | ${price} | EV={ev}{dir_arrow} | "
+                  f"{'IMG' if detail['thumbnail_url'] else 'NO IMG'} | "
+                  f"{'Retires '+stub['retire_date'] if stub['retire_date'] else ''}")
 
             if i <= 3:
                 print(f"    Odds: {detail['overall_odds_display']}")
                 print(f"    Prize tiers: {len(tiers)}")
                 if top_tier:
-                    print(f"    Top: ${top_tier['prize_value']:,.0f} ({top_tier['remaining']} of {top_tier['printed']} left)")
+                    print(f"    Top: ${top_tier['prize_value']:,.0f} "
+                          f"({top_tier['remaining']} of {top_tier['printed']} left)")
+                if stub["retire_date"]:
+                    print(f"    ⚠️  Retires: {stub['retire_date']}")
                 print()
 
         browser.close()
@@ -310,6 +344,7 @@ def run():
         "last_updated_display": build_time.strftime("%-m/%-d/%y %-I:%M%p").lower(),
         "total_active_games":   len(all_games),
         "new_games_count":      len(new_game_ids),
+        "retiring_games_count": sum(1 for g in all_games if g["retire_date"]),
         "games":                all_games,
     }
 
@@ -317,20 +352,22 @@ def run():
     with open(OUTPUT_FILE, "w") as f:
         json.dump(output, f, indent=2)
 
-    games_with_ev  = sum(1 for g in all_games if g["expected_value"] is not None)
-    games_with_img = sum(1 for g in all_games if g["thumbnail_url"])
-    games_new      = sum(1 for g in all_games if g["is_new"])
+    games_with_ev      = sum(1 for g in all_games if g["expected_value"] is not None)
+    games_with_img     = sum(1 for g in all_games if g["thumbnail_url"])
+    games_new          = sum(1 for g in all_games if g["is_new"])
+    games_retiring     = sum(1 for g in all_games if g["retire_date"])
 
     print(f"\nDone! v{VERSION} — {build_time.strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"   Total games:               {len(all_games)}")
     print(f"   New games this run:        {games_new}")
+    print(f"   Retiring games:            {games_retiring}")
     print(f"   With expected value (EV):  {games_with_ev}")
     print(f"   With thumbnail image:      {games_with_img}")
 
     if games_with_img < len(all_games) * 0.9:
-        print(f"\nWARNING: fewer than 90% of games have images. Send output back.")
+        print(f"\nWARNING: fewer than 90% of games have images.")
     else:
-        print(f"\n   Open website to see updated data!")
+        print(f"\n   Open website to see updated data with retirement dates!")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ name: Daily FL Scratch-Off Scraper
 on:
   # Runs every day at 6:00 AM Eastern Time (10:00 UTC)
   schedule:
-    - cron: '0 10 * * *'
+    - cron: '0 11 * * *'
 
   # Also allows you to trigger it manually from GitHub's website
   # Go to your repository → Actions tab → Daily FL Scratch-Off Scraper → Run workflow

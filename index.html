@@ -241,6 +241,16 @@
     .card-name { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.2; letter-spacing: -0.01em; }
     .card-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
 
+    /* Retirement date badge */
+    .retire-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #fee2e2; color: #b91c1c;
+      font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px;
+      letter-spacing: 0.03em; border: 1px solid #fecaca;
+      margin-left: 4px; vertical-align: middle;
+    }
+
     /* NEW badge */
     .new-badge {
       display: inline-flex; align-items: center; gap: 2px;
@@ -583,7 +593,7 @@
           const ampm = hr >= 12 ? 'pm' : 'am';
           hr = hr % 12 || 12;
           document.getElementById('updated-text').textContent =
-            `${mo}.${dy}.${yr} ${hr}${ampm}`;
+            `Update ${mo}.${dy}.${yr} ${hr}${ampm}`;
         }
         const ver = data.version || '';
         const vi  = document.getElementById('version-info');
@@ -815,7 +825,7 @@
             <div class="card-header">
               <div class="card-title-group">
                 <div class="card-rank">#${rank} of ${games.length} games</div>
-                <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}</div>
+                <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}${g.retire_date?'<span class="retire-badge">⏰ Buy by '+g.retire_date+'</span>':''}</div>
                 <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price||'?'} ticket &nbsp;·&nbsp; ${g.overall_odds_display||'N/A'} odds</div>
               </div>
               <span class="health-badge ${hClass}">${hLabel}</span>
