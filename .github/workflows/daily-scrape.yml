@@ -40,7 +40,7 @@ jobs:
       - name: Commit and push updated games.json
         run: |
           git config --global user.name "FL Scratch Ranks Bot"
-          git config --global user.email "bot@fl-scratch-ranks"
+          git config --global user.email "andradel1@my.palmbeachstate.edu"
           git add games.json
           git diff --staged --quiet || git commit -m "Auto-update: daily scrape $(date +'%Y-%m-%d %H:%M UTC')"
           git pull --rebase origin main
