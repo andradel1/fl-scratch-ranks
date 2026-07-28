@@ -1,28 +1,37 @@
 """
-FL Scratch Ranks — Scraper v1.0.6
+FL Scratch Ranks — Scraper v1.0.8
 ====================================
 Changelog:
-  v1.0.6 - Add retirement date detection from list page
-           (Checkpoint 18 confirmed: "Purchase by 8.24.26" format)
-           19 games currently have retirement dates
-         - Changed schedule to 7am Eastern (11:00 UTC)
-         - EV change tracking from v1.0.5 carried forward
+  v1.0.8 - Get retirement dates from dedicated games-ending page
+           (floridalottery.com/games/scratch-offs/games-ending)
+           instead of main list page card text — more accurate
+         - Remove expired games (past Last Day to Purchase)
+         - Fix merge conflict: use --strategy-option=ours on games.json
+         - Fix timezone: save timestamp in Eastern time
+         - Change label from "Buy by" to "Last day"
 
-HOW TO RUN:
-  python scrape.py
-RUNTIME: approximately 10-12 minutes for all games.
+Checkpoint 20 confirmed:
+  - 12 games currently listed on games-ending page
+  - Last Day to Purchase: May 29, 2026 (already expired)
+  - Last Day to Redeem: July 28, 2026
+  - Game IDs: 5061, 5054, 1610, 1580, 1578, 1574, 1572,
+              1556, 1549, 1545, 1542, 1533
 """
 
 from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
 import re, json, os
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 
 LIST_URL    = "https://floridalottery.com/games/scratch-offs"
+ENDING_URL  = "https://floridalottery.com/games/scratch-offs/games-ending"
 DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.0.6"
+VERSION     = "1.0.8"
+
+# Eastern timezone
+EASTERN = timezone(timedelta(hours=-4))  # EDT (UTC-4); use -5 for EST
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -31,7 +40,6 @@ USER_AGENT = (
 
 
 def load_previous_data():
-    """Load previous games.json to detect new games and EV changes."""
     paths = [OUTPUT_FILE, "games.json", "../website/fl-scratch-ranks/games.json"]
     for path in paths:
         if os.path.exists(path):
@@ -55,14 +63,61 @@ def load_previous_data():
     return set(), {}
 
 
-def get_games_from_list(page):
+def get_ending_games(page):
     """
-    Visit list page, click View More until gone.
-    Captures per game: price AND retirement date if present.
-    Checkpoint 18 confirmed: retirement shows as 'Purchase by 8.24.26'
-    right next to the game ID in the card text.
+    Scrape the dedicated games-ending page to get accurate retirement
+    dates and identify expired games.
+    Returns dict: {game_id: {"purchase_end": "May 29, 2026",
+                              "redeem_end": "July 28, 2026"}}
+    Checkpoint 20 confirmed this page structure.
     """
-    print("[Step 1] Loading game list, capturing prices and retirement dates...")
+    print("[Step 0] Loading games-ending page for retirement dates...")
+    page.goto(ENDING_URL, wait_until="networkidle", timeout=30000)
+    page.wait_for_timeout(3000)
+
+    text = page.inner_text("body")
+    ending = {}
+
+    # Parse table rows: game name(#ID) | purchase date | redeem date | price
+    # Pattern confirmed by Checkpoint 20
+    row_pattern = re.compile(
+        r"\(#(\d+)\)\s+([\w]+\s+\d+,\s+\d{4})\s+([\w]+\s+\d+,\s+\d{4})"
+    )
+    for m in row_pattern.finditer(text):
+        game_id      = m.group(1)
+        purchase_end = m.group(2).strip()
+        redeem_end   = m.group(3).strip()
+        ending[game_id] = {
+            "purchase_end": purchase_end,
+            "redeem_end":   redeem_end,
+        }
+
+    today = datetime.now(EASTERN).date()
+    expired  = []
+    retiring = []
+
+    for gid, info in ending.items():
+        try:
+            purchase_date = datetime.strptime(info["purchase_end"], "%B %d, %Y").date()
+            if purchase_date < today:
+                expired.append(gid)
+            else:
+                retiring.append(gid)
+        except Exception:
+            retiring.append(gid)
+
+    print(f"  Found {len(ending)} games on ending page.")
+    print(f"  Already expired (skip from rankings): {expired}")
+    print(f"  Still active but retiring soon: {retiring}")
+    return ending, set(expired)
+
+
+def get_games_from_list(page, expired_ids):
+    """
+    Visit list page, click View More, extract game ID and price.
+    Skip games that are already expired (past purchase date).
+    """
+    print("[Step 1] Loading game list and capturing prices...")
     page.goto(LIST_URL, wait_until="networkidle", timeout=30000)
     page.wait_for_timeout(3000)
 
@@ -84,6 +139,7 @@ def get_games_from_list(page):
     soup = BeautifulSoup(html, "html.parser")
     games = {}
     seen = set()
+    skipped = 0
 
     for link in soup.find_all("a", href=True):
         href = link["href"]
@@ -95,44 +151,27 @@ def get_games_from_list(page):
             continue
         seen.add(game_id)
 
-        # Walk up to card container
+        # Skip expired games
+        if game_id in expired_ids:
+            skipped += 1
+            continue
+
         price = None
-        retire_date = None
         card = link
-        for _ in range(6):
+        for _ in range(4):
             card = card.parent
             if card is None:
                 break
             card_text = card.get_text(" ", strip=True)
-
-            # Price
-            if not price:
-                pm = re.search(r"Price\s*\$(\d+)", card_text)
-                if not pm:
-                    pm = re.search(r"\$(\d+)\b", card_text)
-                if pm:
-                    price = int(pm.group(1))
-
-            # Retirement date — confirmed format: "Purchase by 8.24.26"
-            if not retire_date:
-                rm = re.search(r"Purchase by\s*([\d.]+)", card_text, re.IGNORECASE)
-                if rm:
-                    retire_date = rm.group(1).strip()  # e.g. "8.24.26"
-
-            if price and retire_date:
+            pm = re.search(r"Price\s*\$(\d+)", card_text)
+            if pm:
+                price = int(pm.group(1))
                 break
 
-        games[game_id] = {
-            "id":         game_id,
-            "price":      price,
-            "retire_date": retire_date,
-        }
+        games[game_id] = {"id": game_id, "price": price}
 
-    retiring = sum(1 for g in games.values() if g["retire_date"])
-    with_price = sum(1 for g in games.values() if g["price"])
     print(f"  Clicked 'View More' {click_count} time(s).")
-    print(f"  Found {len(games)} unique games.")
-    print(f"  With price: {with_price} | With retirement date: {retiring}")
+    print(f"  Found {len(games)} active games ({skipped} expired games skipped).")
     return games
 
 
@@ -173,7 +212,6 @@ def get_game_detail(page, game_id):
             "remaining":   int(m.group(3).replace(",", "")),
         })
 
-    # Thumbnail: match alt="Ticket" (Checkpoint 17 confirmed)
     thumbnail_url = None
     for img in soup.find_all("img"):
         alt = img.get("alt", "").strip()
@@ -228,11 +266,20 @@ def get_health_label(prize_tiers):
         return "low"
 
 
+def format_retire_date(date_str):
+    """Convert 'May 29, 2026' to '5.29.26'"""
+    try:
+        d = datetime.strptime(date_str, "%B %d, %Y")
+        return f"{d.month}.{d.day}.{str(d.year)[2:]}"
+    except Exception:
+        return date_str
+
+
 def run():
-    build_time = datetime.now()
+    build_time = datetime.now(EASTERN)
     print("=" * 60)
     print(f"FL Scratch Ranks — Scraper v{VERSION}")
-    print(f"Build time: {build_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Build time (Eastern): {build_time.strftime('%Y-%m-%d %I:%M %p ET')}")
     print("=" * 60)
 
     previous_ids, previous_lookup = load_previous_data()
@@ -241,9 +288,13 @@ def run():
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(user_agent=USER_AGENT)
 
-        game_stubs = get_games_from_list(page)
+        # Step 0: get ending/expired games
+        ending_data, expired_ids = get_ending_games(page)
+
+        # Step 1: get active game list (skipping expired)
+        game_stubs = get_games_from_list(page, expired_ids)
         if not game_stubs:
-            print("\nNo games found. Site may have changed.")
+            print("\nNo games found.")
             browser.close()
             return
 
@@ -262,9 +313,13 @@ def run():
             stub   = game_stubs[game_id]
             is_new = int(game_id) in new_game_ids
 
+            # Get retirement date from ending page (accurate source)
+            retire_info = ending_data.get(game_id, {})
+            retire_date = format_retire_date(retire_info.get("purchase_end", "")) if retire_info else None
+
             print(f"  [{i}/{len(game_stubs)}] Game #{game_id}"
                   f"{'  NEW' if is_new else ''}"
-                  f"{'  RETIRING '+stub['retire_date'] if stub['retire_date'] else ''}...",
+                  f"{'  Last day: '+retire_date if retire_date else ''}...",
                   end=" ", flush=True)
 
             detail = get_game_detail(page, game_id)
@@ -277,7 +332,6 @@ def run():
             ev       = calculate_ev(price, detail["overall_odds"], tiers)
             top_tier = max(tiers, key=lambda t: t["prize_value"]) if tiers else None
 
-            # EV change tracking
             prev     = previous_lookup.get(int(game_id), {})
             prev_ev  = prev.get("ev")
             if ev is not None and prev_ev is not None:
@@ -302,7 +356,7 @@ def run():
                 "thumbnail_url":        detail["thumbnail_url"],
                 "status":               "active",
                 "is_new":               is_new,
-                "retire_date":          stub["retire_date"],
+                "retire_date":          retire_date,
                 "expected_value":       ev,
                 "ev_change":            ev_change,
                 "ev_direction":         ev_direction,
@@ -314,18 +368,15 @@ def run():
 
             all_games.append(game)
             dir_arrow = {"up": "↑", "down": "↓", "same": "→"}.get(ev_direction, "")
-            print(f"{detail['name']} | ${price} | EV={ev}{dir_arrow} | "
-                  f"{'IMG' if detail['thumbnail_url'] else 'NO IMG'} | "
-                  f"{'Retires '+stub['retire_date'] if stub['retire_date'] else ''}")
+            print(f"{detail['name']} | ${price} | EV={ev}{dir_arrow}")
 
             if i <= 3:
                 print(f"    Odds: {detail['overall_odds_display']}")
                 print(f"    Prize tiers: {len(tiers)}")
                 if top_tier:
-                    print(f"    Top: ${top_tier['prize_value']:,.0f} "
-                          f"({top_tier['remaining']} of {top_tier['printed']} left)")
-                if stub["retire_date"]:
-                    print(f"    ⚠️  Retires: {stub['retire_date']}")
+                    print(f"    Top: ${top_tier['prize_value']:,.0f} ({top_tier['remaining']} of {top_tier['printed']} left)")
+                if retire_date:
+                    print(f"    Last day: {retire_date}")
                 print()
 
         browser.close()
@@ -337,11 +388,18 @@ def run():
     for i, g in enumerate(all_games, 1):
         g["rank"] = i
 
+    # Format timestamp in Eastern time
+    mo  = build_time.month
+    dy  = build_time.day
+    yr  = str(build_time.year)[2:]
+    hr  = build_time.strftime("%-I")
+    ampm = build_time.strftime("%p").lower()
+
     output = {
         "version":              VERSION,
         "build_timestamp":      build_time.isoformat(),
         "last_updated":         build_time.isoformat(),
-        "last_updated_display": build_time.strftime("%-m/%-d/%y %-I:%M%p").lower(),
+        "last_updated_display": f"{mo}.{dy}.{yr} {hr}{ampm}",
         "total_active_games":   len(all_games),
         "new_games_count":      len(new_game_ids),
         "retiring_games_count": sum(1 for g in all_games if g["retire_date"]),
@@ -352,22 +410,16 @@ def run():
     with open(OUTPUT_FILE, "w") as f:
         json.dump(output, f, indent=2)
 
-    games_with_ev      = sum(1 for g in all_games if g["expected_value"] is not None)
-    games_with_img     = sum(1 for g in all_games if g["thumbnail_url"])
-    games_new          = sum(1 for g in all_games if g["is_new"])
-    games_retiring     = sum(1 for g in all_games if g["retire_date"])
+    games_with_ev  = sum(1 for g in all_games if g["expected_value"] is not None)
+    games_with_img = sum(1 for g in all_games if g["thumbnail_url"])
+    games_retiring = sum(1 for g in all_games if g["retire_date"])
 
-    print(f"\nDone! v{VERSION} — {build_time.strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"   Total games:               {len(all_games)}")
-    print(f"   New games this run:        {games_new}")
-    print(f"   Retiring games:            {games_retiring}")
-    print(f"   With expected value (EV):  {games_with_ev}")
+    print(f"\nDone! v{VERSION} — {build_time.strftime('%m/%d/%y %I:%M %p ET')}")
+    print(f"   Total active games:        {len(all_games)}")
+    print(f"   Expired games removed:     {len(expired_ids)}")
+    print(f"   Retiring soon:             {games_retiring}")
+    print(f"   With EV calculated:        {games_with_ev}")
     print(f"   With thumbnail image:      {games_with_img}")
-
-    if games_with_img < len(all_games) * 0.9:
-        print(f"\nWARNING: fewer than 90% of games have images.")
-    else:
-        print(f"\n   Open website to see updated data with retirement dates!")
 
 
 if __name__ == "__main__":
