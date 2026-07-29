@@ -435,6 +435,7 @@
         </a>
       </div>
       <div class="header-meta">
+        <a href="/learn.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;">❓ How it works</a>
         <div class="live-dot"></div>
         <span id="updated-text" style="font-size:10px;color:rgba(255,255,255,0.55);margin-left:5px">Loading…</span>
       </div>
@@ -466,6 +467,7 @@
       <div class="price-btns">
         <button class="price-btn on"  data-price="all" onclick="setPrice(this)">All</button>
         <button class="price-btn new-btn" data-price="new" onclick="setPrice(this)">⭐ New</button>
+        <button class="price-btn" data-price="expiring" onclick="setPrice(this)" style="border-color:#fecaca;color:#b91c1c;">⏰ Expiring</button>
         <button class="price-btn" data-price="1"  onclick="setPrice(this)">$1</button>
         <button class="price-btn" data-price="2"  onclick="setPrice(this)">$2</button>
         <button class="price-btn" data-price="3"  onclick="setPrice(this)">$3</button>
@@ -647,6 +649,7 @@
       const q = document.getElementById('search').value.toLowerCase().trim();
       let games = allGames.filter(g => g.status === 'active');
       if (priceFilter === 'new')       games = games.filter(g => g.is_new);
+      else if (priceFilter === 'expiring') games = games.filter(g => g.retire_date);
       else if (priceFilter !== 'all')  games = games.filter(g => g.ticket_price == priceFilter);
       if (q) games = games.filter(g => g.name.toLowerCase().includes(q));
       games.sort((a,b) => {
