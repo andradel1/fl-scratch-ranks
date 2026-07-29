@@ -1,21 +1,12 @@
 """
-FL Scratch Ranks — Scraper v1.0.8
+FL Scratch Ranks — Scraper v1.0.9
 ====================================
 Changelog:
-  v1.0.8 - Get retirement dates from dedicated games-ending page
-           (floridalottery.com/games/scratch-offs/games-ending)
-           instead of main list page card text — more accurate
-         - Remove expired games (past Last Day to Purchase)
-         - Fix merge conflict: use --strategy-option=ours on games.json
-         - Fix timezone: save timestamp in Eastern time
-         - Change label from "Buy by" to "Last day"
-
-Checkpoint 20 confirmed:
-  - 12 games currently listed on games-ending page
-  - Last Day to Purchase: May 29, 2026 (already expired)
-  - Last Day to Redeem: July 28, 2026
-  - Game IDs: 5061, 5054, 1610, 1580, 1578, 1574, 1572,
-              1556, 1549, 1545, 1542, 1533
+  v1.0.9 - Combined approach for retirement dates:
+           * games-ending page → remove expired games (May 29 dates)
+           * main list page card text → capture 19 retiring games
+             with 8.24.26 dates (Checkpoint 19 confirmed boundary fix)
+         - Keeps all fixes from v1.0.8
 """
 
 from playwright.sync_api import sync_playwright
@@ -28,7 +19,7 @@ ENDING_URL  = "https://floridalottery.com/games/scratch-offs/games-ending"
 DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.0.8"
+VERSION     = "1.0.9"
 
 # Eastern timezone
 EASTERN = timezone(timedelta(hours=-4))  # EDT (UTC-4); use -5 for EST
@@ -114,10 +105,13 @@ def get_ending_games(page):
 
 def get_games_from_list(page, expired_ids):
     """
-    Visit list page, click View More, extract game ID and price.
-    Skip games that are already expired (past purchase date).
+    Visit list page, click View More, extract game ID, price,
+    AND retirement date from card text.
+    Checkpoint 19 confirmed: reading retire date from card text with
+    game_id boundary check correctly isolates 19 retiring games.
+    Expired games (in expired_ids) are skipped entirely.
     """
-    print("[Step 1] Loading game list and capturing prices...")
+    print("[Step 1] Loading game list, capturing prices and retirement dates...")
     page.goto(LIST_URL, wait_until="networkidle", timeout=30000)
     page.wait_for_timeout(3000)
 
@@ -157,21 +151,44 @@ def get_games_from_list(page, expired_ids):
             continue
 
         price = None
+        retire_date = None
         card = link
-        for _ in range(4):
+
+        # Walk up max 4 levels — Checkpoint 19 confirmed this boundary
+        # prevents retirement date bleeding across cards
+        for level in range(4):
             card = card.parent
             if card is None:
                 break
             card_text = card.get_text(" ", strip=True)
-            pm = re.search(r"Price\s*\$(\d+)", card_text)
-            if pm:
-                price = int(pm.group(1))
+
+            # Price
+            if not price:
+                pm = re.search(r"Price\s*\$(\d+)", card_text)
+                if pm:
+                    price = int(pm.group(1))
+
+            # Retirement date — only if THIS game's ID is in the card text
+            # Checkpoint 19 confirmed: this prevents bleeding across cards
+            if not retire_date and game_id in card_text:
+                rm = re.search(r"Purchase by\s*([\d.]+)", card_text, re.IGNORECASE)
+                if rm:
+                    retire_date = rm.group(1).strip()
+
+            if price is not None:
                 break
 
-        games[game_id] = {"id": game_id, "price": price}
+        games[game_id] = {
+            "id":          game_id,
+            "price":       price,
+            "retire_date": retire_date,
+        }
 
+    retiring = sum(1 for g in games.values() if g["retire_date"])
+    with_price = sum(1 for g in games.values() if g["price"])
     print(f"  Clicked 'View More' {click_count} time(s).")
-    print(f"  Found {len(games)} active games ({skipped} expired games skipped).")
+    print(f"  Found {len(games)} active games ({skipped} expired skipped).")
+    print(f"  With price: {with_price} | With retirement date: {retiring}")
     return games
 
 
@@ -313,9 +330,9 @@ def run():
             stub   = game_stubs[game_id]
             is_new = int(game_id) in new_game_ids
 
-            # Get retirement date from ending page (accurate source)
-            retire_info = ending_data.get(game_id, {})
-            retire_date = format_retire_date(retire_info.get("purchase_end", "")) if retire_info else None
+            # Retirement date comes from main list page card text
+            # (Checkpoint 19 confirmed 19 games correctly identified)
+            retire_date = stub.get("retire_date")
 
             print(f"  [{i}/{len(game_stubs)}] Game #{game_id}"
                   f"{'  NEW' if is_new else ''}"
