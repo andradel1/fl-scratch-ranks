@@ -468,7 +468,7 @@
       <div class="price-btns">
         <button class="price-btn on"  data-price="all" onclick="setPrice(this)">All</button>
         <button class="price-btn new-btn" data-price="new" onclick="setPrice(this)">⭐ New</button>
-        <button class="price-btn" data-price="expiring" onclick="setPrice(this)" id="expiring-btn" style="border-color:#fecaca;color:#b91c1c;">⏰ Expiring</button>
+        <button class="price-btn" data-price="expiring" onclick="setPrice(this)" id="expiring-btn" style="border-color:#fecaca;">⏰ Expiring</button>
         <button class="price-btn" data-price="1"  onclick="setPrice(this)">$1</button>
         <button class="price-btn" data-price="2"  onclick="setPrice(this)">$2</button>
         <button class="price-btn" data-price="3"  onclick="setPrice(this)">$3</button>
@@ -581,6 +581,18 @@
         render();
       }
     }
+    document.addEventListener('click', function(e) {
+  const wrap = document.getElementById('search-wrap');
+  const toggle = document.getElementById('search-toggle');
+  if (wrap && wrap.classList.contains('open')) {
+    if (!wrap.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+      wrap.classList.remove('open');
+      toggle.classList.remove('on');
+      document.getElementById('search').value = '';
+      render();
+    }
+  }
+});
 
     // ── Load data ─────────────────────────────────────
     fetch('games.json')
