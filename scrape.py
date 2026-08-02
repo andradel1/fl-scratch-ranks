@@ -353,9 +353,9 @@ def run():
             prev_ev  = prev.get("ev")
             if ev is not None and prev_ev is not None:
                 ev_change = round(ev - prev_ev, 4)
-                if ev_change > 0.005:
+                if ev_change > 0.001:
                     ev_direction = "up"
-                elif ev_change < -0.005:
+                elif ev_change < -0.001:
                     ev_direction = "down"
                 else:
                     ev_direction = "same"
