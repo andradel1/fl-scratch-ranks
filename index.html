@@ -826,7 +826,7 @@
         }).join('');
 
         return `
-        <article class="game-card ${cClass}" id="card-${g.game_number}">
+        <article class="game-card ${cClass}" id="card-${g.game_number}" onclick="toggleDetail(${g.game_number}, event)">
           ${isRare ? '<div class="rare-banner">⭐ Rare Find</div>' : ''}
           <div class="ticket-wrap" style="background:${bg}">
             <div class="rank-medal ${mClass}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
@@ -886,16 +886,16 @@
         </article>`;
       }).join('');
     }
-
     function toggleDetail(num, e) {
-      e.stopPropagation();
-      const panel = document.getElementById('panel-'+num);
-      const icon  = document.getElementById('icon-'+num);
-      const btn   = document.getElementById('btn-'+num);
-      const open  = panel.classList.toggle('open');
-      icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
-      btn.childNodes[1].textContent = open ? ' Hide analysis' : ' Analysis & prizes';
-    }
+  if (e.target.tagName === 'A') return;
+  if (e.target.closest('.detail-panel')) return;
+  const panel = document.getElementById('panel-'+num);
+  const icon  = document.getElementById('icon-'+num);
+  const btn   = document.getElementById('btn-'+num);
+  const open  = panel.classList.toggle('open');
+  icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
+  btn.childNodes[1].textContent = open ? ' Hide analysis' : ' Analysis & prizes';
+}
   </script>
 
   <script>
