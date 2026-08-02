@@ -849,7 +849,7 @@
             <div class="card-stats">
               <div class="cs">
                 <div class="cs-label">EV Score</div>
-                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ' <span style="color:#16a34a;font-size:13px">▲</span>' : g.ev_direction === 'down' ? ' <span style="color:#dc2626;font-size:13px">▼</span>' : ''}</div>
+                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction==='up'?'<span style="font-size:13px;color:#16a34a;margin-left:3px">▲</span>':g.ev_direction==='down'?'<span style="font-size:13px;color:#dc2626;margin-left:3px">▼</span>':''}${g.ev_direction === 'up' ? ' <span style="color:#16a34a;font-size:13px">▲</span>' : g.ev_direction === 'down' ? ' <span style="color:#dc2626;font-size:13px">▼</span>' : ''}</div>
                 <div class="cs-sub">out of 100</div>
               </div>
               <div class="cs">
