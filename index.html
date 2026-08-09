@@ -468,7 +468,7 @@
       <div class="price-btns">
         <button class="price-btn on"  data-price="all" onclick="setPrice(this)">All</button>
         <button class="price-btn new-btn" data-price="new" onclick="setPrice(this)">⭐ New</button>
-        <button class="price-btn" data-price="expiring" onclick="setPrice(this)" id="expiring-btn" style="border-color:#fecaca;">⏰ Expiring</button>
+        <button class="price-btn" data-price="expiring" onclick="setPrice(this)" style="border-color:#fecaca;" id="expiring-btn">⏰ Expiring</button>
         <button class="price-btn" data-price="1"  onclick="setPrice(this)">$1</button>
         <button class="price-btn" data-price="2"  onclick="setPrice(this)">$2</button>
         <button class="price-btn" data-price="3"  onclick="setPrice(this)">$3</button>
@@ -568,6 +568,20 @@
     ];
     function grad(num) { return grads[num % grads.length]; }
 
+    // Close search when clicking outside
+    document.addEventListener('click', function(e) {
+      const wrap   = document.getElementById('search-wrap');
+      const toggle = document.getElementById('search-toggle');
+      if (wrap && wrap.classList.contains('open')) {
+        if (!wrap.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+          wrap.classList.remove('open');
+          toggle.classList.remove('on');
+          document.getElementById('search').value = '';
+          render();
+        }
+      }
+    });
+
     // ── Search toggle ─────────────────────────────────
     function toggleSearch() {
       const wrap   = document.getElementById('search-wrap');
@@ -581,18 +595,6 @@
         render();
       }
     }
-    document.addEventListener('click', function(e) {
-  const wrap = document.getElementById('search-wrap');
-  const toggle = document.getElementById('search-toggle');
-  if (wrap && wrap.classList.contains('open')) {
-    if (!wrap.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
-      wrap.classList.remove('open');
-      toggle.classList.remove('on');
-      document.getElementById('search').value = '';
-      render();
-    }
-  }
-});
 
     // ── Load data ─────────────────────────────────────
     fetch('games.json')
@@ -826,7 +828,7 @@
         }).join('');
 
         return `
-        <article class="game-card ${cClass}" id="card-${g.game_number}" onclick="toggleDetail(${g.game_number}, event)">
+        <article class="game-card ${cClass}" id="card-${g.game_number}" onclick="toggleDetail(${g.game_number}, event)"  style="cursor:pointer">
           ${isRare ? '<div class="rare-banner">⭐ Rare Find</div>' : ''}
           <div class="ticket-wrap" style="background:${bg}">
             <div class="rank-medal ${mClass}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
@@ -849,7 +851,7 @@
             <div class="card-stats">
               <div class="cs">
                 <div class="cs-label">EV Score</div>
-                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction==='up'?'<span style="font-size:13px;color:#16a34a;margin-left:3px">▲</span>':g.ev_direction==='down'?'<span style="font-size:13px;color:#dc2626;margin-left:3px">▼</span>':''}${g.ev_direction === 'up' ? ' <span style="color:#16a34a;font-size:13px">▲</span>' : g.ev_direction === 'down' ? ' <span style="color:#dc2626;font-size:13px">▼</span>' : ''}</div>
+                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ' <span style="color:#16a34a;font-size:13px">▲</span>' : g.ev_direction === 'down' ? ' <span style="color:#dc2626;font-size:13px">▼</span>' : ''}</div>
                 <div class="cs-sub">out of 100</div>
               </div>
               <div class="cs">
@@ -880,22 +882,28 @@
                 <strong>${fmtCurrency(g.expected_value)}</strong> per $1 spent across many tickets.
                 This is a long-run average, not a guarantee on any single ticket.
                 Play responsibly.
+                <br><br>
+                <a href="/learn.html" style="color:var(--green);font-weight:600;text-decoration:none;">❓ Learn how EV scoring works →</a>
               </div>
             </div>
           </div>
         </article>`;
       }).join('');
     }
+
     function toggleDetail(num, e) {
-  if (e.target.tagName === 'A') return;
-  if (e.target.closest('.detail-panel')) return;
-  const panel = document.getElementById('panel-'+num);
-  const icon  = document.getElementById('icon-'+num);
-  const btn   = document.getElementById('btn-'+num);
-  const open  = panel.classList.toggle('open');
-  icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
-  btn.childNodes[1].textContent = open ? ' Hide analysis' : ' Analysis & prizes';
-}
+      // Don't toggle if clicking a link, button inside panel, or the toggle button itself
+      if (e.target.tagName === 'A') return;
+      if (e.target.closest('.detail-panel')) return;
+      if (e.target.closest('.detail-toggle') && e.currentTarget !== document.getElementById('card-'+num)) return;
+
+      const panel = document.getElementById('panel-'+num);
+      const icon  = document.getElementById('icon-'+num);
+      const btn   = document.getElementById('btn-'+num);
+      const open  = panel.classList.toggle('open');
+      icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
+      btn.childNodes[1].textContent = open ? ' Hide analysis' : ' Analysis & prizes';
+    }
   </script>
 
   <script>
