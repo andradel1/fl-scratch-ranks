@@ -1,10 +1,10 @@
 {
   "version": "1.1.0",
-  "build_timestamp": "2026-08-10T07:43:21.109684-04:00",
-  "last_updated": "2026-08-10T07:43:21.109684-04:00",
-  "last_updated_display": "8.10.26 7am",
+  "build_timestamp": "2026-08-11T07:40:06.450275-04:00",
+  "last_updated": "2026-08-11T07:40:06.450275-04:00",
+  "last_updated_display": "8.11.26 7am",
   "total_active_games": 84,
-  "new_games_count": 3,
+  "new_games_count": 0,
   "retiring_games_count": 19,
   "games": [
     {
@@ -54,50 +54,50 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 135148,
-          "remaining": 3493
+          "remaining": 3491
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 270355,
-          "remaining": 7369
+          "remaining": 7368
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 270422,
-          "remaining": 7174
+          "remaining": 7173
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 270610,
-          "remaining": 7442
+          "remaining": 7440
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 1082160,
-          "remaining": 33417
+          "remaining": 33404
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 811662,
-          "remaining": 26965
+          "remaining": 26957
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1893793,
-          "remaining": 68823
+          "remaining": 68803
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/scorching-hot-7s/fl-1597-scorching-hot-7s-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 1.0385,
+      "expected_value": 1.0386,
       "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
@@ -129,7 +129,7 @@
           "label": "$100,000",
           "prize_value": 100000.0,
           "printed": 100,
-          "remaining": 5
+          "remaining": 4
         },
         {
           "label": "$20,000",
@@ -153,46 +153,46 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 93670,
-          "remaining": 5693
+          "remaining": 5675
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 195140,
-          "remaining": 11449
+          "remaining": 11430
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 389787,
-          "remaining": 23848
+          "remaining": 23822
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 1560140,
-          "remaining": 93420
+          "remaining": 93309
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 7488631,
-          "remaining": 423715
+          "remaining": 423235
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 6240221,
-          "remaining": 388467
+          "remaining": 388076
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/florida-x-the-cash/fl-5048-florida-300x-the-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.9306,
-      "ev_change": 0.0003,
-      "ev_direction": "same",
+      "expected_value": 0.9295,
+      "ev_change": -0.0011,
+      "ev_direction": "down",
       "health_label": "good",
       "top_prize_value": 15000000.0,
       "top_prize_remaining": 1,
@@ -258,7 +258,7 @@
           "label": "$50",
           "prize_value": 50.0,
           "printed": 251377,
-          "remaining": 5813
+          "remaining": 5812
         },
         {
           "label": "$40",
@@ -270,26 +270,26 @@
           "label": "$20",
           "prize_value": 20.0,
           "printed": 2517426,
-          "remaining": 75776
+          "remaining": 75763
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 2517374,
-          "remaining": 69659
+          "remaining": 69641
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 3020403,
-          "remaining": 124154
+          "remaining": 124137
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-rush-multiplier/fl-1586-$2000000-gold-rush-multiplier-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.8958,
+      "expected_value": 0.8959,
       "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "low",
@@ -339,33 +339,33 @@
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 7297,
-          "remaining": 1160
+          "remaining": 1158
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 43813,
-          "remaining": 7334
+          "remaining": 7318
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 950241,
-          "remaining": 149888
+          "remaining": 149711
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 9351500,
-          "remaining": 1478350
+          "remaining": 1476515
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2024/fl-1555-500x-the-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.882,
-      "ev_change": 0.0004,
+      "expected_value": 0.8822,
+      "ev_change": 0.0002,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 25000000.0,
@@ -396,51 +396,51 @@
           "label": "$50,000",
           "prize_value": 50000.0,
           "printed": 170,
-          "remaining": 66
+          "remaining": 65
         },
         {
           "label": "$20,000",
           "prize_value": 20000.0,
           "printed": 1655,
-          "remaining": 632
+          "remaining": 630
         },
         {
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 1662,
-          "remaining": 643
+          "remaining": 640
         },
         {
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 4698,
-          "remaining": 1803
+          "remaining": 1793
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 27695,
-          "remaining": 10782
+          "remaining": 10748
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 772564,
-          "remaining": 289513
+          "remaining": 289016
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 7321589,
-          "remaining": 2744765
+          "remaining": 2740189
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-rush-multiplier/fl-1590-$2500000-gold-rush-multiplier-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.8236,
-      "ev_change": 0.0002,
+      "expected_value": 0.8235,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 25000000.0,
@@ -495,7 +495,7 @@
           "label": "$50",
           "prize_value": 50.0,
           "printed": 47718,
-          "remaining": 1608
+          "remaining": 1607
         },
         {
           "label": "$30",
@@ -507,39 +507,39 @@
           "label": "$25",
           "prize_value": 25.0,
           "printed": 47619,
-          "remaining": 1670
+          "remaining": 1667
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 237900,
-          "remaining": 9682
+          "remaining": 9679
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 333437,
-          "remaining": 14198
+          "remaining": 14191
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1429256,
-          "remaining": 67254
+          "remaining": 67203
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1428652,
-          "remaining": 96097
+          "remaining": 96062
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/break-the-bank/fl-1606-BREAK-THE-BANK-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.8107,
-      "ev_change": 0.0001,
+      "expected_value": 0.8109,
+      "ev_change": 0.0002,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 1000000.0,
@@ -582,7 +582,7 @@
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 321,
-          "remaining": 138
+          "remaining": 137
         },
         {
           "label": "$5,000",
@@ -594,51 +594,51 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 16205,
-          "remaining": 7206
+          "remaining": 7167
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 129706,
-          "remaining": 54784
+          "remaining": 54613
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 162087,
-          "remaining": 68539
+          "remaining": 68330
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 648935,
-          "remaining": 274355
+          "remaining": 273528
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 1297657,
-          "remaining": 549532
+          "remaining": 548002
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 1946205,
-          "remaining": 824515
+          "remaining": 822136
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 3243356,
-          "remaining": 1378422
+          "remaining": 1374563
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/diamond-spectacular/fl-1608-$15000000-DIAMOND-SPECTACULAR-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.809,
-      "ev_change": 0.0004,
+      "expected_value": 0.8091,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 15000000.0,
@@ -669,51 +669,51 @@
           "label": "$50,000",
           "prize_value": 50000.0,
           "printed": 116,
-          "remaining": 71
+          "remaining": 70
         },
         {
           "label": "$20,000",
           "prize_value": 20000.0,
           "printed": 1397,
-          "remaining": 920
+          "remaining": 916
         },
         {
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 1387,
-          "remaining": 914
+          "remaining": 908
         },
         {
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 3011,
-          "remaining": 1967
+          "remaining": 1958
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 13524,
-          "remaining": 9108
+          "remaining": 9064
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 726353,
-          "remaining": 467469
+          "remaining": 466459
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 6153607,
-          "remaining": 3948193
+          "remaining": 3939948
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2026/fl-1627-500x-the-cash@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.8057,
-      "ev_change": 0.0002,
+      "expected_value": 0.8056,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 25000000.0,
@@ -744,81 +744,81 @@
           "label": "$20,000",
           "prize_value": 20000.0,
           "printed": 40,
-          "remaining": 34
+          "remaining": 33
         },
         {
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 260,
-          "remaining": 221
+          "remaining": 220
         },
         {
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 633,
-          "remaining": 532
+          "remaining": 530
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2533,
-          "remaining": 2141
+          "remaining": 2123
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 40615,
-          "remaining": 32831
+          "remaining": 32695
         },
         {
           "label": "$300",
           "prize_value": 300.0,
           "printed": 63430,
-          "remaining": 51214
+          "remaining": 50993
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 101562,
-          "remaining": 82125
+          "remaining": 81737
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 127015,
-          "remaining": 102547
+          "remaining": 102146
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 710926,
-          "remaining": 575309
+          "remaining": 572892
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 507946,
-          "remaining": 410969
+          "remaining": 409211
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 1015538,
-          "remaining": 821514
+          "remaining": 817946
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 2539036,
-          "remaining": 2058338
+          "remaining": 2049478
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bucks-family/fl-1640-mega-bucks-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.8019,
-      "ev_change": 0.0005,
+      "expected_value": 0.8022,
+      "ev_change": 0.0003,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 5000000.0,
@@ -855,87 +855,87 @@
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 839,
-          "remaining": 52
+          "remaining": 51
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 11926,
-          "remaining": 712
+          "remaining": 711
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 10774,
-          "remaining": 531
+          "remaining": 529
         },
         {
           "label": "$250",
           "prize_value": 250.0,
           "printed": 9681,
-          "remaining": 507
+          "remaining": 501
         },
         {
           "label": "$150",
           "prize_value": 150.0,
           "printed": 16641,
-          "remaining": 838
+          "remaining": 835
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 465662,
-          "remaining": 24470
+          "remaining": 24391
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 207202,
-          "remaining": 11250
+          "remaining": 11219
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 193444,
-          "remaining": 10441
+          "remaining": 10412
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 422524,
-          "remaining": 23462
+          "remaining": 23388
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 413997,
-          "remaining": 23321
+          "remaining": 23254
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 2208876,
-          "remaining": 130713
+          "remaining": 130316
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 2760994,
-          "remaining": 163023
+          "remaining": 162504
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2761046,
-          "remaining": 191516
+          "remaining": 191019
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2024/fl-1554-100x-the-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7936,
-      "ev_change": 0.0006,
+      "expected_value": 0.7938,
+      "ev_change": 0.0002,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 2000000.0,
@@ -966,73 +966,73 @@
           "label": "$20,000",
           "prize_value": 20000.0,
           "printed": 40,
-          "remaining": 10
+          "remaining": 9
         },
         {
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 354,
-          "remaining": 91
+          "remaining": 89
         },
         {
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 696,
-          "remaining": 164
+          "remaining": 163
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2643,
-          "remaining": 664
+          "remaining": 657
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 70437,
-          "remaining": 15761
+          "remaining": 15644
         },
         {
           "label": "$300",
           "prize_value": 300.0,
           "printed": 87990,
-          "remaining": 19882
+          "remaining": 19713
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 175779,
-          "remaining": 39229
+          "remaining": 38853
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 176109,
-          "remaining": 40018
+          "remaining": 39680
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 703599,
-          "remaining": 157521
+          "remaining": 156235
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 703704,
-          "remaining": 157646
+          "remaining": 156427
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 1688846,
-          "remaining": 376782
+          "remaining": 373764
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 3517460,
-          "remaining": 798348
+          "remaining": 792039
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2026/fl-1623-200x-the-cash-@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -1040,7 +1040,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.7903,
-      "ev_change": 0.0007,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 5000000.0,
@@ -1077,43 +1077,43 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 40785,
-          "remaining": 20090
+          "remaining": 20089
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 61177,
-          "remaining": 30211
+          "remaining": 30210
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 203957,
-          "remaining": 100728
+          "remaining": 100725
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 407886,
-          "remaining": 201948
+          "remaining": 201944
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 407741,
-          "remaining": 201772
+          "remaining": 201765
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 1632489,
-          "remaining": 809313
+          "remaining": 809298
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 1631834,
-          "remaining": 817131
+          "remaining": 817103
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/perfect-gift/fl-7028-the-perfect-gift-open-ticket.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -1146,31 +1146,31 @@
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 7061,
-          "remaining": 3435
+          "remaining": 3424
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 44143,
-          "remaining": 21777
+          "remaining": 21712
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 441817,
-          "remaining": 209067
+          "remaining": 208704
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 882698,
-          "remaining": 417809
+          "remaining": 417061
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 5120278,
-          "remaining": 2423850
+          "remaining": 2419543
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/$500,000-cash-blowout/fl-1604-$500000-cash-blowout-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -1178,7 +1178,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.7871,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 500000.0,
@@ -1203,40 +1203,40 @@
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 6468,
-          "remaining": 6468
+          "remaining": 6464
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 32171,
-          "remaining": 32171
+          "remaining": 32154
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 321311,
-          "remaining": 321311
+          "remaining": 320308
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 643137,
-          "remaining": 643137
+          "remaining": 640967
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 3730283,
-          "remaining": 3730283
+          "remaining": 3717090
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/$500,000-cash-blitz/fl-1642-$500000-cash-blitz-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
-      "is_new": true,
+      "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7838,
-      "ev_change": null,
-      "ev_direction": null,
+      "expected_value": 0.7841,
+      "ev_change": 0.0003,
+      "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 500000.0,
       "top_prize_remaining": 60,
@@ -1272,7 +1272,7 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 3864,
-          "remaining": 337
+          "remaining": 335
         },
         {
           "label": "$400",
@@ -1284,57 +1284,57 @@
           "label": "$150",
           "prize_value": 150.0,
           "printed": 14115,
-          "remaining": 1186
+          "remaining": 1185
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 179966,
-          "remaining": 15512
+          "remaining": 15485
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 176483,
-          "remaining": 15156
+          "remaining": 15124
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 203036,
-          "remaining": 17191
+          "remaining": 17167
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 356227,
-          "remaining": 31199
+          "remaining": 31154
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 705579,
-          "remaining": 62213
+          "remaining": 62130
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 4092265,
-          "remaining": 399738
+          "remaining": 399209
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 4939160,
-          "remaining": 603201
+          "remaining": 602524
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2024/fl-1553-50x-the-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7716,
-      "ev_change": 0.0002,
+      "expected_value": 0.7717,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 1000000.0,
@@ -1383,44 +1383,44 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 112232,
-          "remaining": 29557
+          "remaining": 29502
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 113959,
-          "remaining": 30110
+          "remaining": 30052
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 555797,
-          "remaining": 147300
+          "remaining": 147042
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 1195900,
-          "remaining": 317076
+          "remaining": 316443
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 1644343,
-          "remaining": 435718
+          "remaining": 434878
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 4035867,
-          "remaining": 1074980
+          "remaining": 1073010
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/$5,000,000-cash-money/fl-1594-$5000000-cash-money-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7713,
+      "expected_value": 0.7714,
       "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
@@ -1464,51 +1464,51 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 1344,
-          "remaining": 949
+          "remaining": 945
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 89576,
-          "remaining": 58526
+          "remaining": 58308
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 149221,
-          "remaining": 97454
+          "remaining": 97094
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 596994,
-          "remaining": 390514
+          "remaining": 389103
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 596994,
-          "remaining": 391049
+          "remaining": 389634
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 1313364,
-          "remaining": 859402
+          "remaining": 856290
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 2626864,
-          "remaining": 1720577
+          "remaining": 1714525
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/mega-7's/fl-1634-mega-7's-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.767,
-      "ev_change": 0.0001,
+      "expected_value": 0.7672,
+      "ev_change": 0.0002,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 3089000.0,
@@ -1545,69 +1545,69 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 828,
-          "remaining": 81
+          "remaining": 79
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 9578,
-          "remaining": 685
+          "remaining": 681
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 59292,
-          "remaining": 4377
+          "remaining": 4360
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 61669,
-          "remaining": 4747
+          "remaining": 4734
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 59366,
-          "remaining": 4555
+          "remaining": 4548
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 59153,
-          "remaining": 4630
+          "remaining": 4614
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 237126,
-          "remaining": 19215
+          "remaining": 19137
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 237126,
-          "remaining": 19410
+          "remaining": 19346
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1422570,
-          "remaining": 121497
+          "remaining": 121032
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1422904,
-          "remaining": 150828
+          "remaining": 150387
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/florida-big-bills/fl-1596-guy-havey-threetickets@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7655,
-      "ev_change": 0.0005,
+      "expected_value": 0.7656,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 1000000.0,
@@ -1662,56 +1662,56 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 27031,
-          "remaining": 6318
+          "remaining": 6316
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 28392,
-          "remaining": 6714
+          "remaining": 6707
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 284157,
-          "remaining": 66778
+          "remaining": 66715
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 284087,
-          "remaining": 68894
+          "remaining": 68829
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 283982,
-          "remaining": 69338
+          "remaining": 69281
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 283845,
-          "remaining": 69685
+          "remaining": 69606
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 284186,
-          "remaining": 69508
+          "remaining": 69447
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 1704131,
-          "remaining": 422135
+          "remaining": 421757
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/holiday-cash/fl-1613-holiday-cash.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7618,
+      "expected_value": 0.7619,
       "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
@@ -1743,69 +1743,69 @@
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 72,
-          "remaining": 60
+          "remaining": 59
         },
         {
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 557,
-          "remaining": 483
+          "remaining": 476
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 3288,
-          "remaining": 2802
+          "remaining": 2780
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 43717,
-          "remaining": 35883
+          "remaining": 35753
         },
         {
           "label": "$250",
           "prize_value": 250.0,
           "printed": 45511,
-          "remaining": 37521
+          "remaining": 37379
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 145710,
-          "remaining": 120034
+          "remaining": 119577
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 182258,
-          "remaining": 150346
+          "remaining": 149695
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 1820730,
-          "remaining": 1504166
+          "remaining": 1498242
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 1820991,
-          "remaining": 1506297
+          "remaining": 1500214
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2184498,
-          "remaining": 1808701
+          "remaining": 1801377
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bucks-family/fl-1639-jumbo-bucks-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7607,
-      "ev_change": 0.0003,
+      "expected_value": 0.7606,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 2000000.0,
@@ -1836,75 +1836,75 @@
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 541,
-          "remaining": 215
+          "remaining": 212
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 3538,
-          "remaining": 1389
+          "remaining": 1361
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 13565,
-          "remaining": 4850
+          "remaining": 4808
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 13547,
-          "remaining": 4819
+          "remaining": 4784
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 287493,
-          "remaining": 102783
+          "remaining": 102052
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 70536,
-          "remaining": 25357
+          "remaining": 25150
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 271334,
-          "remaining": 97709
+          "remaining": 96988
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 271352,
-          "remaining": 98053
+          "remaining": 97342
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 1085437,
-          "remaining": 394121
+          "remaining": 391238
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 814080,
-          "remaining": 298015
+          "remaining": 295869
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1899514,
-          "remaining": 701732
+          "remaining": 696670
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/$2,000,000-fortune/fl-1630-$2000000-fortune-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.751,
-      "ev_change": 0.0004,
+      "expected_value": 0.7509,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 2000000.0,
@@ -1947,57 +1947,57 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 3006,
-          "remaining": 378
+          "remaining": 371
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 303164,
-          "remaining": 32380
+          "remaining": 32227
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 375789,
-          "remaining": 41887
+          "remaining": 41717
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 1492002,
-          "remaining": 167461
+          "remaining": 166695
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 2005710,
-          "remaining": 227606
+          "remaining": 226538
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 2005432,
-          "remaining": 227229
+          "remaining": 226200
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 3208771,
-          "remaining": 370228
+          "remaining": 368580
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 10832023,
-          "remaining": 1233795
+          "remaining": 1228311
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-rush-legacy/fl-1562-gold-rush-legacy-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7506,
-      "ev_change": 0.0,
+      "expected_value": 0.7507,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 10000000.0,
@@ -2016,19 +2016,19 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 33725,
-          "remaining": 8768
+          "remaining": 8720
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 909920,
-          "remaining": 236305
+          "remaining": 234841
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 2696214,
-          "remaining": 702050
+          "remaining": 697745
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/blowout/fl-1607-$50-$100-$500-BLOWOUT-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -2036,11 +2036,11 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.7496,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 500.0,
-      "top_prize_remaining": 8768,
+      "top_prize_remaining": 8720,
       "top_prize_printed": 33725,
       "rank": 23
     },
@@ -2079,70 +2079,70 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 3674,
-          "remaining": 3674
+          "remaining": 3667
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 15392,
-          "remaining": 15392
+          "remaining": 15288
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 31653,
-          "remaining": 31653
+          "remaining": 31428
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 119379,
-          "remaining": 119379
+          "remaining": 118524
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 238567,
-          "remaining": 238567
+          "remaining": 236948
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 238567,
-          "remaining": 238567
+          "remaining": 236959
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 238567,
-          "remaining": 238567
+          "remaining": 236966
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 954268,
-          "remaining": 954268
+          "remaining": 948008
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 715701,
-          "remaining": 715701
+          "remaining": 711111
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1574557,
-          "remaining": 1574557
+          "remaining": 1564541
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/ca$h-in-hand/fl-5063-cash-in-hand-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
-      "is_new": true,
+      "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7486,
-      "ev_change": null,
-      "ev_direction": null,
+      "expected_value": 0.7489,
+      "ev_change": 0.0003,
+      "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 1370000.0,
       "top_prize_remaining": 4,
@@ -2196,45 +2196,45 @@
           "label": "$40",
           "prize_value": 40.0,
           "printed": 27406,
-          "remaining": 6170
+          "remaining": 6167
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 82055,
-          "remaining": 14513
+          "remaining": 14511
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 246155,
-          "remaining": 44232
+          "remaining": 44222
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 164110,
-          "remaining": 28714
+          "remaining": 28705
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 984674,
-          "remaining": 161995
+          "remaining": 161948
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1230831,
-          "remaining": 231843
+          "remaining": 231780
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/win-it-all-2025/fl-1614-win-it-all-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.7459,
-      "ev_change": 0.0,
+      "expected_value": 0.746,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 50000.0,
@@ -2283,63 +2283,63 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 9192,
-          "remaining": 3585
+          "remaining": 3584
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 11432,
-          "remaining": 4461
+          "remaining": 4460
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 70719,
-          "remaining": 27730
+          "remaining": 27722
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 81712,
-          "remaining": 32117
+          "remaining": 32105
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 68725,
-          "remaining": 27026
+          "remaining": 27024
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 132462,
-          "remaining": 51954
+          "remaining": 51935
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 382043,
-          "remaining": 150785
+          "remaining": 150748
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2673799,
-          "remaining": 1075363
+          "remaining": 1075085
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 2292135,
-          "remaining": 956237
+          "remaining": 956013
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/the-price-is-right/fl-1518-the-price-is-right-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7443,
-      "ev_change": 0.0,
+      "expected_value": 0.7444,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 1000000.0,
@@ -2376,55 +2376,55 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 7270,
-          "remaining": 3410
+          "remaining": 3384
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 26116,
-          "remaining": 11716
+          "remaining": 11687
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 50566,
-          "remaining": 22486
+          "remaining": 22418
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 202298,
-          "remaining": 90081
+          "remaining": 89843
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 202417,
-          "remaining": 90365
+          "remaining": 90115
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 202522,
-          "remaining": 90824
+          "remaining": 90552
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 323694,
-          "remaining": 144953
+          "remaining": 144553
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 2428304,
-          "remaining": 1108140
+          "remaining": 1105171
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 4047198,
-          "remaining": 1872392
+          "remaining": 1867251
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/double-diamond-cashword/fl-1618-DOUBLE-DIAMOND-CASHWORD-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -2432,7 +2432,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.7348,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 2000000.0,
@@ -2481,63 +2481,63 @@
           "label": "$200",
           "prize_value": 200.0,
           "printed": 25752,
-          "remaining": 8129
+          "remaining": 8127
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 52380,
-          "remaining": 16621
+          "remaining": 16609
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 47376,
-          "remaining": 15012
+          "remaining": 15005
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 49390,
-          "remaining": 15734
+          "remaining": 15729
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 59241,
-          "remaining": 18984
+          "remaining": 18976
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 355546,
-          "remaining": 114301
+          "remaining": 114263
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 355471,
-          "remaining": 115350
+          "remaining": 115320
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1067207,
-          "remaining": 349464
+          "remaining": 349354
         },
         {
           "label": "$6",
           "prize_value": 6.0,
           "printed": 2370223,
-          "remaining": 788261
+          "remaining": 788008
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/cash-wheel/fl-5059-the-cash-wheel-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7299,
-      "ev_change": 0.0,
+      "expected_value": 0.73,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 1000000.0,
@@ -2574,74 +2574,74 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 536,
-          "remaining": 347
+          "remaining": 346
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 10828,
-          "remaining": 6719
+          "remaining": 6700
         },
         {
           "label": "$250",
           "prize_value": 250.0,
           "printed": 10807,
-          "remaining": 6717
+          "remaining": 6700
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 33754,
-          "remaining": 20848
+          "remaining": 20819
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 67402,
-          "remaining": 41769
+          "remaining": 41686
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 67430,
-          "remaining": 41877
+          "remaining": 41805
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 67374,
-          "remaining": 41894
+          "remaining": 41816
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 269562,
-          "remaining": 168073
+          "remaining": 167752
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 269562,
-          "remaining": 168287
+          "remaining": 167969
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1617327,
-          "remaining": 1012138
+          "remaining": 1010299
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1617447,
-          "remaining": 1027515
+          "remaining": 1025678
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/find-your-own-fountain-of-youth/fl-1635-find-your-own-fountain-of-youth-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7286,
+      "expected_value": 0.7287,
       "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
@@ -2679,69 +2679,69 @@
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 797,
-          "remaining": 153
+          "remaining": 152
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 7935,
-          "remaining": 1674
+          "remaining": 1634
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 51369,
-          "remaining": 9625
+          "remaining": 9532
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 39569,
-          "remaining": 7550
+          "remaining": 7484
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 158226,
-          "remaining": 30873
+          "remaining": 30574
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 197695,
-          "remaining": 40867
+          "remaining": 40485
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 197649,
-          "remaining": 36465
+          "remaining": 36054
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 1977197,
-          "remaining": 380875
+          "remaining": 377067
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 1977228,
-          "remaining": 385329
+          "remaining": 381607
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2372422,
-          "remaining": 470234
+          "remaining": 465635
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2026/fl-1622-100x-the-cash-@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7264,
-      "ev_change": 0.0004,
+      "expected_value": 0.7261,
+      "ev_change": -0.0003,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 2000000.0,
@@ -2772,7 +2772,7 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2224,
-          "remaining": 841
+          "remaining": 839
         },
         {
           "label": "$500",
@@ -2790,7 +2790,7 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 64906,
-          "remaining": 24736
+          "remaining": 24735
         },
         {
           "label": "$50",
@@ -2802,31 +2802,31 @@
           "label": "$25",
           "prize_value": 25.0,
           "printed": 114424,
-          "remaining": 43861
+          "remaining": 43857
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 381875,
-          "remaining": 151411
+          "remaining": 151406
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 636388,
-          "remaining": 243206
+          "remaining": 243193
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1272712,
-          "remaining": 500664
+          "remaining": 500648
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 2418139,
-          "remaining": 989278
+          "remaining": 989240
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/jeopardy/fl-5056-jeopardy-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -2871,13 +2871,13 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2130,
-          "remaining": 241
+          "remaining": 240
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 8912,
-          "remaining": 853
+          "remaining": 852
         },
         {
           "label": "$250",
@@ -2889,37 +2889,37 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 178389,
-          "remaining": 16851
+          "remaining": 16842
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 178193,
-          "remaining": 17480
+          "remaining": 17475
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 44572,
-          "remaining": 4963
+          "remaining": 4962
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 713120,
-          "remaining": 83668
+          "remaining": 83638
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 891348,
-          "remaining": 97323
+          "remaining": 97293
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1069826,
-          "remaining": 136064
+          "remaining": 136007
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/holiday-cash/fl-1612-holiday-cash.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -2958,75 +2958,75 @@
           "label": "$2,000",
           "prize_value": 2000.0,
           "printed": 1277,
-          "remaining": 1091
+          "remaining": 1078
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2056,
-          "remaining": 1760
+          "remaining": 1739
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 10036,
-          "remaining": 8284
+          "remaining": 8261
         },
         {
           "label": "$250",
           "prize_value": 250.0,
           "printed": 6432,
-          "remaining": 5326
+          "remaining": 5301
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 128794,
-          "remaining": 106562
+          "remaining": 106129
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 128867,
-          "remaining": 106586
+          "remaining": 106183
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 128760,
-          "remaining": 106604
+          "remaining": 106108
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 515227,
-          "remaining": 428267
+          "remaining": 426576
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 515185,
-          "remaining": 428517
+          "remaining": 426796
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 3193868,
-          "remaining": 2661870
+          "remaining": 2650857
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 3606661,
-          "remaining": 3030151
+          "remaining": 3017942
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bucks-family/fl-1638-giant-bucks-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7109,
-      "ev_change": 0.0002,
+      "expected_value": 0.7108,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 1000000.0,
@@ -3051,7 +3051,7 @@
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 468,
-          "remaining": 89
+          "remaining": 88
         },
         {
           "label": "$2,000",
@@ -3069,63 +3069,63 @@
           "label": "$400",
           "prize_value": 400.0,
           "printed": 18742,
-          "remaining": 3316
+          "remaining": 3315
         },
         {
           "label": "$150",
           "prize_value": 150.0,
           "printed": 45452,
-          "remaining": 7957
+          "remaining": 7953
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 161963,
-          "remaining": 27818
+          "remaining": 27805
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 79804,
-          "remaining": 13950
+          "remaining": 13944
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 352820,
-          "remaining": 64081
+          "remaining": 64042
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 352062,
-          "remaining": 58034
+          "remaining": 58002
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 938241,
-          "remaining": 159153
+          "remaining": 159061
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 5629446,
-          "remaining": 982556
+          "remaining": 981953
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 6567817,
-          "remaining": 1300467
+          "remaining": 1299782
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-rush-doubler/fl-1527-$5-gold-rush-doubler-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7096,
-      "ev_change": 0.0001,
+      "expected_value": 0.7095,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 1000000.0,
@@ -3180,51 +3180,51 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 94384,
-          "remaining": 6837
+          "remaining": 6827
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 95162,
-          "remaining": 7919
+          "remaining": 7910
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 95214,
-          "remaining": 6057
+          "remaining": 6051
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 75376,
-          "remaining": 4842
+          "remaining": 4837
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 377171,
-          "remaining": 34154
+          "remaining": 34125
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2640197,
-          "remaining": 185663
+          "remaining": 185418
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 2263092,
-          "remaining": 185399
+          "remaining": 185186
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/emerald-mine-9x/fl-5055-emerald-mine-9x-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7075,
-      "ev_change": 0.0002,
+      "expected_value": 0.7076,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 500000.0,
@@ -3273,49 +3273,49 @@
           "label": "$200",
           "prize_value": 200.0,
           "printed": 48568,
-          "remaining": 5531
+          "remaining": 5530
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 289596,
-          "remaining": 35016
+          "remaining": 35008
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 321802,
-          "remaining": 39239
+          "remaining": 39227
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 303587,
-          "remaining": 35715
+          "remaining": 35706
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 303548,
-          "remaining": 36016
+          "remaining": 36003
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 1780611,
-          "remaining": 220534
+          "remaining": 220466
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 1213967,
-          "remaining": 150343
+          "remaining": 150316
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2832959,
-          "remaining": 383612
+          "remaining": 383512
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/monopoly-secret-vault/fl-1568-monopoly-secret-vault-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -3354,70 +3354,70 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 550,
-          "remaining": 550
+          "remaining": 549
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 6765,
-          "remaining": 6765
+          "remaining": 6686
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 18152,
-          "remaining": 18152
+          "remaining": 17959
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 56491,
-          "remaining": 56491
+          "remaining": 55834
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 56733,
-          "remaining": 56733
+          "remaining": 56167
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 56587,
-          "remaining": 56587
+          "remaining": 55965
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 113173,
-          "remaining": 113173
+          "remaining": 111981
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 226279,
-          "remaining": 226279
+          "remaining": 223914
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1357644,
-          "remaining": 1357644
+          "remaining": 1344044
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1583973,
-          "remaining": 1583973
+          "remaining": 1568829
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/power-20x/fl-1641-power-20x-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
-      "is_new": true,
+      "is_new": false,
       "retire_date": null,
       "expected_value": 0.7065,
-      "ev_change": null,
-      "ev_direction": null,
+      "ev_change": 0.0,
+      "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 606600.0,
       "top_prize_remaining": 4,
@@ -3435,37 +3435,37 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 6116,
-          "remaining": 1415
+          "remaining": 1404
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 97116,
-          "remaining": 22411
+          "remaining": 22197
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 306000,
-          "remaining": 70511
+          "remaining": 69884
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 1468665,
-          "remaining": 340057
+          "remaining": 336813
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bonus-blowout/fl-1626-bonus-blowout.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.705,
-      "ev_change": -0.0002,
+      "expected_value": 0.7051,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 500.0,
-      "top_prize_remaining": 1415,
+      "top_prize_remaining": 1404,
       "top_prize_printed": 6116,
       "rank": 38
     },
@@ -3492,75 +3492,75 @@
           "label": "$2,000",
           "prize_value": 2000.0,
           "printed": 1291,
-          "remaining": 308
+          "remaining": 300
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2621,
-          "remaining": 624
+          "remaining": 614
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 8278,
-          "remaining": 1810
+          "remaining": 1795
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 5185,
-          "remaining": 1150
+          "remaining": 1140
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 155508,
-          "remaining": 35552
+          "remaining": 35299
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 155286,
-          "remaining": 36386
+          "remaining": 36141
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 155395,
-          "remaining": 34801
+          "remaining": 34529
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 323699,
-          "remaining": 79676
+          "remaining": 79163
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 517808,
-          "remaining": 121776
+          "remaining": 120852
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 3210386,
-          "remaining": 774398
+          "remaining": 768772
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 3624459,
-          "remaining": 977809
+          "remaining": 971519
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2026/fl-1621-50x-the-cash-@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.7037,
-      "ev_change": 0.0003,
+      "expected_value": 0.7035,
+      "ev_change": -0.0002,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 1000000.0,
@@ -3597,69 +3597,69 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 597,
-          "remaining": 306
+          "remaining": 301
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 14779,
-          "remaining": 6938
+          "remaining": 6882
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 33831,
-          "remaining": 15886
+          "remaining": 15748
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 47341,
-          "remaining": 22174
+          "remaining": 22000
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 47248,
-          "remaining": 22289
+          "remaining": 22124
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 47315,
-          "remaining": 22394
+          "remaining": 22223
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 236455,
-          "remaining": 112215
+          "remaining": 111377
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 331132,
-          "remaining": 157828
+          "remaining": 156549
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1418684,
-          "remaining": 679714
+          "remaining": 674481
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1418808,
-          "remaining": 695852
+          "remaining": 690657
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/$1,000,000-cash-stacks/fl-1633-1000000-cash-stacks-teaser.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6982,
-      "ev_change": 0.0005,
+      "expected_value": 0.6983,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 616700.0,
@@ -3696,69 +3696,69 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 9672,
-          "remaining": 1370
+          "remaining": 1361
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 7445,
-          "remaining": 935
+          "remaining": 926
         },
         {
           "label": "$250",
           "prize_value": 250.0,
           "printed": 16135,
-          "remaining": 2066
+          "remaining": 2052
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 58248,
-          "remaining": 7566
+          "remaining": 7540
         },
         {
           "label": "$150",
           "prize_value": 150.0,
           "printed": 81297,
-          "remaining": 10516
+          "remaining": 10472
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 913942,
-          "remaining": 119127
+          "remaining": 118692
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 803627,
-          "remaining": 106696
+          "remaining": 106239
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 803718,
-          "remaining": 106135
+          "remaining": 105704
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 1607560,
-          "remaining": 219798
+          "remaining": 218953
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 4017771,
-          "remaining": 614667
+          "remaining": 612547
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/crossword-cash/fl-1539-$5MM-CROSSWORD-CASH-ticket-2025.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6965,
-      "ev_change": 0.0001,
+      "expected_value": 0.6964,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 5000000.0,
@@ -3795,43 +3795,43 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 112850,
-          "remaining": 46139
+          "remaining": 46134
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 339230,
-          "remaining": 137152
+          "remaining": 137135
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 452166,
-          "remaining": 179480
+          "remaining": 179457
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1356371,
-          "remaining": 516013
+          "remaining": 515950
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 904332,
-          "remaining": 346559
+          "remaining": 346505
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 4974128,
-          "remaining": 1935698
+          "remaining": 1935473
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 6330530,
-          "remaining": 2563159
+          "remaining": 2562890
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash/fl-5027-20x-the-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -3839,7 +3839,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.6936,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 100000.0,
@@ -3870,81 +3870,81 @@
           "label": "$3,000",
           "prize_value": 3000.0,
           "printed": 81,
-          "remaining": 47
+          "remaining": 46
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 397,
-          "remaining": 203
+          "remaining": 201
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 1894,
-          "remaining": 966
+          "remaining": 957
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 2850,
-          "remaining": 1442
+          "remaining": 1426
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 28210,
-          "remaining": 14173
+          "remaining": 14029
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 35372,
-          "remaining": 17636
+          "remaining": 17489
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 113227,
-          "remaining": 57152
+          "remaining": 56620
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 113256,
-          "remaining": 57262
+          "remaining": 56722
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 141500,
-          "remaining": 71610
+          "remaining": 70939
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 424570,
-          "remaining": 215964
+          "remaining": 213934
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 990842,
-          "remaining": 515951
+          "remaining": 511267
         },
         {
           "label": "$3",
           "prize_value": 3.0,
           "printed": 1698453,
-          "remaining": 892978
+          "remaining": 885112
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-mine/fl-1632-gold-mine-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6907,
-      "ev_change": 0.0003,
+      "expected_value": 0.6906,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 150000.0,
@@ -3993,7 +3993,7 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 662,
-          "remaining": 316
+          "remaining": 315
         },
         {
           "label": "$300",
@@ -4005,97 +4005,97 @@
           "label": "$225",
           "prize_value": 225.0,
           "printed": 558,
-          "remaining": 293
+          "remaining": 291
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 1125,
-          "remaining": 557
+          "remaining": 556
         },
         {
           "label": "$150",
           "prize_value": 150.0,
           "printed": 2235,
-          "remaining": 1266
+          "remaining": 1263
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 22378,
-          "remaining": 10979
+          "remaining": 10945
         },
         {
           "label": "$75",
           "prize_value": 75.0,
           "printed": 22420,
-          "remaining": 11466
+          "remaining": 11435
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 22406,
-          "remaining": 11121
+          "remaining": 11091
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 44776,
-          "remaining": 22375
+          "remaining": 22325
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 161085,
-          "remaining": 84691
+          "remaining": 84498
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 201333,
-          "remaining": 100790
+          "remaining": 100527
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 40302,
-          "remaining": 19858
+          "remaining": 19803
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 201398,
-          "remaining": 107490
+          "remaining": 107240
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 80604,
-          "remaining": 41540
+          "remaining": 41427
         },
         {
           "label": "$9",
           "prize_value": 9.0,
           "printed": 201430,
-          "remaining": 112679
+          "remaining": 112447
         },
         {
           "label": "$8",
           "prize_value": 8.0,
           "printed": 604199,
-          "remaining": 302482
+          "remaining": 301697
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 805527,
-          "remaining": 415961
+          "remaining": 414932
         },
         {
           "label": "$3",
           "prize_value": 3.0,
           "printed": 2416647,
-          "remaining": 1255670
+          "remaining": 1252595
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bonus-box-bingo/fl-1617-BONUS-BOX-BINGO-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -4103,7 +4103,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.6905,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 150000.0,
@@ -4128,63 +4128,63 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 1071,
-          "remaining": 577
+          "remaining": 570
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 11701,
-          "remaining": 5985
+          "remaining": 5967
         },
         {
           "label": "$125",
           "prize_value": 125.0,
           "printed": 11685,
-          "remaining": 6018
+          "remaining": 5982
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 23367,
-          "remaining": 12086
+          "remaining": 12025
         },
         {
           "label": "$75",
           "prize_value": 75.0,
           "printed": 29300,
-          "remaining": 15083
+          "remaining": 15015
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 117173,
-          "remaining": 60640
+          "remaining": 60361
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 234267,
-          "remaining": 122620
+          "remaining": 122062
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1405488,
-          "remaining": 754376
+          "remaining": 750992
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1780668,
-          "remaining": 975587
+          "remaining": 971373
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/silver-and-gold-crossword/fl-1628-silver-and-gold-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6892,
-      "ev_change": -0.0001,
+      "expected_value": 0.6893,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 500000.0,
@@ -4209,63 +4209,63 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 120,
-          "remaining": 100
+          "remaining": 99
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 2485,
-          "remaining": 2006
+          "remaining": 1998
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 24920,
-          "remaining": 20185
+          "remaining": 20104
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 149051,
-          "remaining": 121173
+          "remaining": 120575
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 149144,
-          "remaining": 121722
+          "remaining": 121085
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 298289,
-          "remaining": 244219
+          "remaining": 243035
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 298263,
-          "remaining": 245386
+          "remaining": 244147
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 1640666,
-          "remaining": 1352748
+          "remaining": 1346142
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 2237067,
-          "remaining": 1862372
+          "remaining": 1853571
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bucks-family/fl-1637-big-bucks-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6886,
-      "ev_change": -0.0001,
+      "expected_value": 0.6887,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 50000.0,
@@ -4308,57 +4308,57 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 5895,
-          "remaining": 1533
+          "remaining": 1531
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 18921,
-          "remaining": 5057
+          "remaining": 5049
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 47328,
-          "remaining": 14717
+          "remaining": 14703
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 94549,
-          "remaining": 23647
+          "remaining": 23618
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 378161,
-          "remaining": 96158
+          "remaining": 96041
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 472783,
-          "remaining": 123235
+          "remaining": 123057
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 1134588,
-          "remaining": 301214
+          "remaining": 300816
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1418264,
-          "remaining": 398928
+          "remaining": 398472
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/add-it-up/fl-1591-add-it-up-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6872,
-      "ev_change": -0.0001,
+      "expected_value": 0.6873,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 50000.0,
@@ -4389,39 +4389,39 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 41661,
-          "remaining": 6097
+          "remaining": 6082
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 92493,
-          "remaining": 13589
+          "remaining": 13560
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 277479,
-          "remaining": 42395
+          "remaining": 42291
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 314497,
-          "remaining": 49067
+          "remaining": 48920
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 2127287,
-          "remaining": 340377
+          "remaining": 339506
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/quick-$100/fl-1587-quick-$100s-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6828,
-      "ev_change": 0.0,
+      "expected_value": 0.6829,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 50000.0,
@@ -4464,63 +4464,63 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2964,
-          "remaining": 132
+          "remaining": 129
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 25999,
-          "remaining": 879
+          "remaining": 876
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 232883,
-          "remaining": 7550
+          "remaining": 7514
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 761094,
-          "remaining": 26223
+          "remaining": 26068
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 742578,
-          "remaining": 27911
+          "remaining": 27726
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 742406,
-          "remaining": 26174
+          "remaining": 26027
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 742313,
-          "remaining": 27050
+          "remaining": 26884
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 593836,
-          "remaining": 23025
+          "remaining": 22905
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 3711766,
-          "remaining": 167108
+          "remaining": 166300
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/monopoly-secret-vault/fl-1569-monopoly-secret-vault-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6825,
-      "ev_change": 0.0,
+      "expected_value": 0.6824,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 5000000.0,
@@ -4545,79 +4545,79 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 381,
-          "remaining": 175
+          "remaining": 174
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 4604,
-          "remaining": 2108
+          "remaining": 2105
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 38486,
-          "remaining": 17467
+          "remaining": 17422
         },
         {
           "label": "$60",
           "prize_value": 60.0,
           "printed": 25695,
-          "remaining": 11672
+          "remaining": 11639
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 38556,
-          "remaining": 17461
+          "remaining": 17423
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 38574,
-          "remaining": 17355
+          "remaining": 17315
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 77179,
-          "remaining": 35102
+          "remaining": 35005
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 231344,
-          "remaining": 105469
+          "remaining": 105229
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 462772,
-          "remaining": 210608
+          "remaining": 210086
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 462744,
-          "remaining": 212565
+          "remaining": 212097
         },
         {
           "label": "$6",
           "prize_value": 6.0,
           "printed": 370253,
-          "remaining": 170550
+          "remaining": 170137
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1850980,
-          "remaining": 861498
+          "remaining": 859616
         },
         {
           "label": "$3",
           "prize_value": 3.0,
           "printed": 2313590,
-          "remaining": 1112372
+          "remaining": 1109951
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/crossword-bonus/fl-1605-$150000-CROSSWORD-BONUS-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -4662,61 +4662,61 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 1515,
-          "remaining": 218
+          "remaining": 217
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 3258,
-          "remaining": 457
+          "remaining": 456
         },
         {
           "label": "$150",
           "prize_value": 150.0,
           "printed": 3968,
-          "remaining": 557
+          "remaining": 556
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 79045,
-          "remaining": 11257
+          "remaining": 11246
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 65343,
-          "remaining": 9246
+          "remaining": 9239
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 84984,
-          "remaining": 12503
+          "remaining": 12486
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 132678,
-          "remaining": 19643
+          "remaining": 19617
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 272289,
-          "remaining": 40918
+          "remaining": 40856
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1688159,
-          "remaining": 264090
+          "remaining": 263728
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1906187,
-          "remaining": 379317
+          "remaining": 378917
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/money-match/fl-1593-money-match-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -4773,44 +4773,44 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 63175,
-          "remaining": 2308
+          "remaining": 2307
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 63248,
-          "remaining": 2043
+          "remaining": 2041
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 63085,
-          "remaining": 2290
+          "remaining": 2289
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 252326,
-          "remaining": 12457
+          "remaining": 12447
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1682458,
-          "remaining": 94539
+          "remaining": 94470
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1303904,
-          "remaining": 109788
+          "remaining": 109723
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/holiday-cash/fl-1611-$250000-HOLIDAY-CASH-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.6738,
+      "expected_value": 0.6739,
       "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
@@ -4848,55 +4848,55 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 8854,
-          "remaining": 1826
+          "remaining": 1824
         },
         {
           "label": "$250",
           "prize_value": 250.0,
           "printed": 16197,
-          "remaining": 3428
+          "remaining": 3426
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 80911,
-          "remaining": 17568
+          "remaining": 17556
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 80813,
-          "remaining": 18153
+          "remaining": 18144
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 80826,
-          "remaining": 16890
+          "remaining": 16881
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 80771,
-          "remaining": 16800
+          "remaining": 16789
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 323429,
-          "remaining": 74755
+          "remaining": 74689
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2264003,
-          "remaining": 487928
+          "remaining": 487519
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 2005650,
-          "remaining": 453422
+          "remaining": 453030
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/platinum-mine-9x/fl-1581-platinum-mine-9x-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -4947,49 +4947,49 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 2605,
-          "remaining": 232
+          "remaining": 231
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 78309,
-          "remaining": 7127
+          "remaining": 7120
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 39152,
-          "remaining": 3561
+          "remaining": 3557
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 139959,
-          "remaining": 13154
+          "remaining": 13143
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 139953,
-          "remaining": 13040
+          "remaining": 13028
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 372941,
-          "remaining": 35487
+          "remaining": 35457
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2237499,
-          "remaining": 223642
+          "remaining": 223458
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 2610769,
-          "remaining": 312312
+          "remaining": 312099
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/lucky-numbers/fl-1524-lucky-numbers-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -4997,7 +4997,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.6692,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 500000.0,
@@ -5028,75 +5028,75 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 241,
-          "remaining": 101
+          "remaining": 99
         },
         {
           "label": "$400",
           "prize_value": 400.0,
           "printed": 1221,
-          "remaining": 454
+          "remaining": 449
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 14656,
-          "remaining": 5708
+          "remaining": 5651
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 18303,
-          "remaining": 7169
+          "remaining": 7086
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 24293,
-          "remaining": 9568
+          "remaining": 9437
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 45729,
-          "remaining": 18017
+          "remaining": 17826
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 73063,
-          "remaining": 29322
+          "remaining": 29014
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 219221,
-          "remaining": 89506
+          "remaining": 88475
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 146034,
-          "remaining": 61196
+          "remaining": 60551
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 876822,
-          "remaining": 374225
+          "remaining": 370432
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1096016,
-          "remaining": 492511
+          "remaining": 487849
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/red,-white-and-blue-cash/fl-1631-red-white-and-blue-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6691,
-      "ev_change": 0.0,
+      "expected_value": 0.6689,
+      "ev_change": -0.0002,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 50000.0,
@@ -5127,61 +5127,61 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 1458,
-          "remaining": 380
+          "remaining": 379
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 27351,
-          "remaining": 6658
+          "remaining": 6651
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 36417,
-          "remaining": 8905
+          "remaining": 8885
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 182187,
-          "remaining": 44721
+          "remaining": 44632
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 182316,
-          "remaining": 44649
+          "remaining": 44563
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 364519,
-          "remaining": 91088
+          "remaining": 90891
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 364297,
-          "remaining": 91118
+          "remaining": 90943
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 1458278,
-          "remaining": 369321
+          "remaining": 368598
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 1458432,
-          "remaining": 377284
+          "remaining": 376557
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2552001,
-          "remaining": 663392
+          "remaining": 662107
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/week-for-life/fl-1601-$5000-a-week-for-life-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -5189,7 +5189,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.6681,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 20000.0,
@@ -5220,7 +5220,7 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 485,
-          "remaining": 126
+          "remaining": 125
         },
         {
           "label": "$500",
@@ -5232,57 +5232,57 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 19965,
-          "remaining": 4970
+          "remaining": 4969
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 54059,
-          "remaining": 13672
+          "remaining": 13665
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 25827,
-          "remaining": 6475
+          "remaining": 6474
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 99723,
-          "remaining": 25518
+          "remaining": 25501
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 299228,
-          "remaining": 77851
+          "remaining": 77799
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 199446,
-          "remaining": 52788
+          "remaining": 52752
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 1196499,
-          "remaining": 321804
+          "remaining": 321583
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1495904,
-          "remaining": 435740
+          "remaining": 435463
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/easy-money/fl-5057-easy-money-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6673,
-      "ev_change": 0.0,
+      "expected_value": 0.6672,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 50000.0,
@@ -5313,85 +5313,85 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 3275,
-          "remaining": 1170
+          "remaining": 1168
         },
         {
           "label": "$250",
           "prize_value": 250.0,
           "printed": 3000,
-          "remaining": 1033
+          "remaining": 1029
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 4490,
-          "remaining": 1565
+          "remaining": 1558
         },
         {
           "label": "$150",
           "prize_value": 150.0,
           "printed": 5224,
-          "remaining": 1877
+          "remaining": 1867
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 12045,
-          "remaining": 4228
+          "remaining": 4217
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 14265,
-          "remaining": 5016
+          "remaining": 4987
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 20970,
-          "remaining": 7576
+          "remaining": 7537
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 28487,
-          "remaining": 10080
+          "remaining": 10026
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 270206,
-          "remaining": 95965
+          "remaining": 95465
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 324331,
-          "remaining": 117402
+          "remaining": 116836
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 432271,
-          "remaining": 159296
+          "remaining": 158459
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1080665,
-          "remaining": 397800
+          "remaining": 395744
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1621564,
-          "remaining": 625717
+          "remaining": 622798
         },
         {
           "label": "$3",
           "prize_value": 3.0,
           "printed": 2971821,
-          "remaining": 1178503
+          "remaining": 1173138
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/loteria\u2122/fl-1616-LOTERIA\u2122-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -5436,43 +5436,43 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 62307,
-          "remaining": 9924
+          "remaining": 9901
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 266839,
-          "remaining": 36496
+          "remaining": 36378
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 336965,
-          "remaining": 57197
+          "remaining": 57078
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1010895,
-          "remaining": 155379
+          "remaining": 155026
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 673930,
-          "remaining": 105426
+          "remaining": 105181
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 3706615,
-          "remaining": 636313
+          "remaining": 634931
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 4717362,
-          "remaining": 892792
+          "remaining": 891081
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-rush-doubler/fl-1526-$2-gold-rush-doubler-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -5535,49 +5535,49 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 40180,
-          "remaining": 1537
+          "remaining": 1536
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 100534,
-          "remaining": 3976
+          "remaining": 3975
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 968738,
-          "remaining": 39021
+          "remaining": 39019
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 1006598,
-          "remaining": 51873
+          "remaining": 51871
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 1006578,
-          "remaining": 78630
+          "remaining": 78627
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 1006588,
-          "remaining": 54288
+          "remaining": 54280
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 1409299,
-          "remaining": 85976
+          "remaining": 85971
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 5032489,
-          "remaining": 379573
+          "remaining": 379552
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/triple-match/fl-1543-$5000000-triple-match-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -5622,69 +5622,69 @@
           "label": "$5,000",
           "prize_value": 5000.0,
           "printed": 255,
-          "remaining": 72
+          "remaining": 70
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 1930,
-          "remaining": 537
+          "remaining": 533
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 25686,
-          "remaining": 6747
+          "remaining": 6739
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 41021,
-          "remaining": 10807
+          "remaining": 10789
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 512985,
-          "remaining": 136811
+          "remaining": 136593
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 513089,
-          "remaining": 137600
+          "remaining": 137373
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 513089,
-          "remaining": 137758
+          "remaining": 137535
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 512994,
-          "remaining": 138413
+          "remaining": 138173
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 513089,
-          "remaining": 138790
+          "remaining": 138578
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 2565649,
-          "remaining": 698434
+          "remaining": 697221
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/week-for-life/fl-1602-$10000-a-week-for-life-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6539,
-      "ev_change": 0.0001,
+      "expected_value": 0.6538,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 100000.0,
@@ -5715,57 +5715,57 @@
           "label": "$2,000",
           "prize_value": 2000.0,
           "printed": 273,
-          "remaining": 71
+          "remaining": 69
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 804,
-          "remaining": 193
+          "remaining": 192
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 13546,
-          "remaining": 2757
+          "remaining": 2734
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 67496,
-          "remaining": 13982
+          "remaining": 13837
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 134726,
-          "remaining": 28951
+          "remaining": 28685
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 269723,
-          "remaining": 57939
+          "remaining": 57383
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1780216,
-          "remaining": 393040
+          "remaining": 389275
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1887918,
-          "remaining": 473451
+          "remaining": 469532
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/precious-metal-gold-multiplier/fl-1629-precious-metals-gold-multiplier-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6408,
-      "ev_change": -0.0001,
+      "expected_value": 0.6406,
+      "ev_change": -0.0002,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 1000000.0,
@@ -5796,69 +5796,69 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 781,
-          "remaining": 107
+          "remaining": 105
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 9766,
-          "remaining": 1117
+          "remaining": 1114
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 32586,
-          "remaining": 3845
+          "remaining": 3839
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 67480,
-          "remaining": 7969
+          "remaining": 7949
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 117024,
-          "remaining": 14215
+          "remaining": 14171
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 186031,
-          "remaining": 25908
+          "remaining": 25858
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 558093,
-          "remaining": 79813
+          "remaining": 79616
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 372062,
-          "remaining": 50783
+          "remaining": 50660
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 2046185,
-          "remaining": 302072
+          "remaining": 301399
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 2976157,
-          "remaining": 492025
+          "remaining": 491085
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/monopoly-secret-vault/fl-1566-monopoly-secret-vault-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6399,
-      "ev_change": -0.0001,
+      "expected_value": 0.6396,
+      "ev_change": -0.0003,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 100000.0,
@@ -5901,51 +5901,51 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 16422,
-          "remaining": 2745
+          "remaining": 2743
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 32843,
-          "remaining": 5698
+          "remaining": 5691
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 61282,
-          "remaining": 10807
+          "remaining": 10789
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 131379,
-          "remaining": 24722
+          "remaining": 24701
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 394010,
-          "remaining": 78491
+          "remaining": 78387
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 788291,
-          "remaining": 161059
+          "remaining": 160852
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 919570,
-          "remaining": 211970
+          "remaining": 211676
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/lucky-clovers/fl-1625-lucky-clovers.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.638,
-      "ev_change": 0.0,
+      "expected_value": 0.6381,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 50000.0,
@@ -5976,75 +5976,75 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2979,
-          "remaining": 133
+          "remaining": 129
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 4492,
-          "remaining": 151
+          "remaining": 150
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 18722,
-          "remaining": 582
+          "remaining": 580
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 70909,
-          "remaining": 2450
+          "remaining": 2435
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 22384,
-          "remaining": 737
+          "remaining": 730
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 34504,
-          "remaining": 1050
+          "remaining": 1039
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 224034,
-          "remaining": 7427
+          "remaining": 7378
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 373567,
-          "remaining": 13481
+          "remaining": 13424
         },
         {
           "label": "$15",
           "prize_value": 15.0,
           "printed": 373653,
-          "remaining": 13743
+          "remaining": 13659
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2241679,
-          "remaining": 102047
+          "remaining": 101557
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 2241828,
-          "remaining": 204670
+          "remaining": 204150
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bonus-letter-crossword/fl-1557-bonus-letter-crossword-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6366,
-      "ev_change": 0.0,
+      "expected_value": 0.6362,
+      "ev_change": -0.0004,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 1000000.0,
@@ -6075,69 +6075,69 @@
           "label": "$10,000",
           "prize_value": 10000.0,
           "printed": 1052,
-          "remaining": 69
+          "remaining": 68
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 6144,
-          "remaining": 402
+          "remaining": 398
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 16871,
-          "remaining": 925
+          "remaining": 921
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 21134,
-          "remaining": 1255
+          "remaining": 1246
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 354999,
-          "remaining": 20730
+          "remaining": 20629
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 147826,
-          "remaining": 9807
+          "remaining": 9754
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 232232,
-          "remaining": 13397
+          "remaining": 13316
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 401361,
-          "remaining": 23580
+          "remaining": 23460
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 2112405,
-          "remaining": 139182
+          "remaining": 138495
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 4225612,
-          "remaining": 362085
+          "remaining": 360733
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/ultimate-vip-cashword/fl-1582-$2000000-vip-ca$hword-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6292,
-      "ev_change": -0.0001,
+      "expected_value": 0.6285,
+      "ev_change": -0.0007,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 2000000.0,
@@ -6162,69 +6162,69 @@
           "label": "$2,000",
           "prize_value": 2000.0,
           "printed": 522,
-          "remaining": 91
+          "remaining": 90
         },
         {
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 3105,
-          "remaining": 568
+          "remaining": 565
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 12948,
-          "remaining": 2129
+          "remaining": 2125
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 129282,
-          "remaining": 22147
+          "remaining": 22085
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 129535,
-          "remaining": 22059
+          "remaining": 21988
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 160431,
-          "remaining": 27300
+          "remaining": 27218
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 159145,
-          "remaining": 26760
+          "remaining": 26692
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 517373,
-          "remaining": 90239
+          "remaining": 89966
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 3621610,
-          "remaining": 653922
+          "remaining": 652052
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 3104292,
-          "remaining": 626657
+          "remaining": 625070
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/week-for-life/fl-1600-$2500-a-week-for-life-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6268,
-      "ev_change": 0.0,
+      "expected_value": 0.6267,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 10000.0,
@@ -6255,63 +6255,63 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 397,
-          "remaining": 50
+          "remaining": 49
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 14259,
-          "remaining": 1411
+          "remaining": 1409
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 55354,
-          "remaining": 5535
+          "remaining": 5528
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 67262,
-          "remaining": 10962
+          "remaining": 10949
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 56972,
-          "remaining": 5969
+          "remaining": 5966
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 265642,
-          "remaining": 28881
+          "remaining": 28818
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 189928,
-          "remaining": 22105
+          "remaining": 22064
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 1233888,
-          "remaining": 150846
+          "remaining": 150581
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1613354,
-          "remaining": 228568
+          "remaining": 228271
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/find-the-7s/fl-5060-find-the-7s-ticket_2.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6263,
-      "ev_change": -0.0002,
+      "expected_value": 0.6262,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 50000.0,
@@ -6354,55 +6354,55 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 13577,
-          "remaining": 2241
+          "remaining": 2237
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 16334,
-          "remaining": 2856
+          "remaining": 2850
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 40763,
-          "remaining": 7183
+          "remaining": 7162
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 40786,
-          "remaining": 7974
+          "remaining": 7955
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 81571,
-          "remaining": 15565
+          "remaining": 15521
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 244713,
-          "remaining": 48488
+          "remaining": 48382
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 163118,
-          "remaining": 33629
+          "remaining": 33560
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 978833,
-          "remaining": 211906
+          "remaining": 211407
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1223630,
-          "remaining": 294453
+          "remaining": 293847
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/happy-new-year-2026/fl-1615-HAPPY-NEW-YEAR-2026-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -6410,7 +6410,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.6254,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 50000.0,
@@ -6441,69 +6441,69 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 2930,
-          "remaining": 246
+          "remaining": 243
         },
         {
           "label": "$500",
           "prize_value": 500.0,
           "printed": 19102,
-          "remaining": 1414
+          "remaining": 1411
         },
         {
           "label": "$200",
           "prize_value": 200.0,
           "printed": 40519,
-          "remaining": 3092
+          "remaining": 3082
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 161903,
-          "remaining": 13137
+          "remaining": 13100
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 145743,
-          "remaining": 12920
+          "remaining": 12883
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 178102,
-          "remaining": 13884
+          "remaining": 13842
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 226702,
-          "remaining": 18664
+          "remaining": 18622
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 647797,
-          "remaining": 57124
+          "remaining": 56975
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 4534669,
-          "remaining": 472426
+          "remaining": 471324
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 3886882,
-          "remaining": 427368
+          "remaining": 426434
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/monopoly-secret-vault/fl-1567-monopoly-secret-vault-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6205,
-      "ev_change": 0.0,
+      "expected_value": 0.6203,
+      "ev_change": -0.0002,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 1000000.0,
@@ -6528,63 +6528,63 @@
           "label": "$200",
           "prize_value": 200.0,
           "printed": 1662,
-          "remaining": 1381
+          "remaining": 1371
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 6243,
-          "remaining": 5200
+          "remaining": 5178
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 33302,
-          "remaining": 27957
+          "remaining": 27845
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 83202,
-          "remaining": 70268
+          "remaining": 69923
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 166468,
-          "remaining": 141087
+          "remaining": 140523
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 166320,
-          "remaining": 141817
+          "remaining": 141225
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 499204,
-          "remaining": 426301
+          "remaining": 424469
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1830274,
-          "remaining": 1570848
+          "remaining": 1564363
         },
         {
           "label": "$1",
           "prize_value": 1.0,
           "printed": 2496230,
-          "remaining": 2156904
+          "remaining": 2148365
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/bucks-family/fl-1636-lucky-bucks-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6188,
-      "ev_change": 0.0,
+      "expected_value": 0.6187,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "excellent",
       "top_prize_value": 10000.0,
@@ -6609,62 +6609,62 @@
           "label": "$1,000",
           "prize_value": 1000.0,
           "printed": 284,
-          "remaining": 52
+          "remaining": 50
         },
         {
           "label": "$400",
           "prize_value": 400.0,
           "printed": 1361,
-          "remaining": 218
+          "remaining": 217
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 29810,
-          "remaining": 4656
+          "remaining": 4623
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 117377,
-          "remaining": 19132
+          "remaining": 18994
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 148900,
-          "remaining": 25572
+          "remaining": 25415
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 416891,
-          "remaining": 73310
+          "remaining": 72819
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 297834,
-          "remaining": 53440
+          "remaining": 53083
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 1637489,
-          "remaining": 309345
+          "remaining": 307373
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 2233330,
-          "remaining": 492794
+          "remaining": 490246
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2026/fl-1620-20x-the-cash-@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.6176,
+      "expected_value": 0.6172,
       "ev_change": -0.0004,
       "ev_direction": "same",
       "health_label": "low",
@@ -6702,43 +6702,43 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 47336,
-          "remaining": 6692
+          "remaining": 6689
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 173949,
-          "remaining": 24690
+          "remaining": 24665
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 215582,
-          "remaining": 30844
+          "remaining": 30818
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 646746,
-          "remaining": 99245
+          "remaining": 99174
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 431151,
-          "remaining": 66084
+          "remaining": 66027
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 2371530,
-          "remaining": 393575
+          "remaining": 393329
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 3018159,
-          "remaining": 609609
+          "remaining": 609293
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2024/fl-1552-20x-the-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -6795,7 +6795,7 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 86148,
-          "remaining": 4105
+          "remaining": 4103
         },
         {
           "label": "$50",
@@ -6807,31 +6807,31 @@
           "label": "$40",
           "prize_value": 40.0,
           "printed": 68432,
-          "remaining": 3100
+          "remaining": 3098
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 129802,
-          "remaining": 7113
+          "remaining": 7112
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 273318,
-          "remaining": 12863
+          "remaining": 12856
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1639696,
-          "remaining": 91562
+          "remaining": 91515
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 1913685,
-          "remaining": 134585
+          "remaining": 134517
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/times-lucky/fl-1588-5-times-lucky-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -6864,62 +6864,62 @@
           "label": "$200",
           "prize_value": 200.0,
           "printed": 1265,
-          "remaining": 478
+          "remaining": 475
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 6399,
-          "remaining": 2309
+          "remaining": 2302
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 25227,
-          "remaining": 9184
+          "remaining": 9142
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 100815,
-          "remaining": 37909
+          "remaining": 37756
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 302441,
-          "remaining": 115793
+          "remaining": 115349
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 201605,
-          "remaining": 78786
+          "remaining": 78453
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 604852,
-          "remaining": 237525
+          "remaining": 236511
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 2217976,
-          "remaining": 933312
+          "remaining": 929844
         },
         {
           "label": "$1",
           "prize_value": 1.0,
           "printed": 3024532,
-          "remaining": 1293392
+          "remaining": 1288602
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/x-the-cash-2026/fl-1619-10x-the-cash-@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.5954,
+      "expected_value": 0.5953,
       "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "good",
@@ -6945,69 +6945,69 @@
           "label": "$200",
           "prize_value": 200.0,
           "printed": 2303,
-          "remaining": 673
+          "remaining": 671
         },
         {
           "label": "$100",
           "prize_value": 100.0,
           "printed": 11544,
-          "remaining": 3424
+          "remaining": 3415
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 46059,
-          "remaining": 13520
+          "remaining": 13487
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 45945,
-          "remaining": 13939
+          "remaining": 13909
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 184017,
-          "remaining": 59210
+          "remaining": 59086
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 552158,
-          "remaining": 178171
+          "remaining": 177776
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 368071,
-          "remaining": 120151
+          "remaining": 119894
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 1103709,
-          "remaining": 359178
+          "remaining": 358389
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 4048553,
-          "remaining": 1484038
+          "remaining": 1481268
         },
         {
           "label": "$1",
           "prize_value": 1.0,
           "printed": 5520080,
-          "remaining": 2009355
+          "remaining": 2005714
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-rush-multiplier/fl-1583-$10000-gold-rush-multiplier-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": null,
-      "expected_value": 0.5905,
-      "ev_change": 0.0,
+      "expected_value": 0.5904,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "good",
       "top_prize_value": 10000.0,
@@ -7044,51 +7044,51 @@
           "label": "$50",
           "prize_value": 50.0,
           "printed": 19037,
-          "remaining": 4653
+          "remaining": 4652
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 38060,
-          "remaining": 9184
+          "remaining": 9175
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 76133,
-          "remaining": 18940
+          "remaining": 18919
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 91330,
-          "remaining": 23777
+          "remaining": 23751
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 228344,
-          "remaining": 60439
+          "remaining": 60395
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 875378,
-          "remaining": 247029
+          "remaining": 246782
         },
         {
           "label": "$1",
           "prize_value": 1.0,
           "printed": 1027612,
-          "remaining": 310528
+          "remaining": 310238
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/fast-$50/fl-1624-fast-50s.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.5783,
-      "ev_change": 0.0,
+      "expected_value": 0.5784,
+      "ev_change": 0.0001,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 5000.0,
@@ -7125,49 +7125,49 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 12372,
-          "remaining": 1297
+          "remaining": 1293
         },
         {
           "label": "$40",
           "prize_value": 40.0,
           "printed": 24886,
-          "remaining": 2626
+          "remaining": 2615
         },
         {
           "label": "$30",
           "prize_value": 30.0,
           "printed": 74635,
-          "remaining": 7954
+          "remaining": 7919
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 149114,
-          "remaining": 16652
+          "remaining": 16579
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 536745,
-          "remaining": 65921
+          "remaining": 65667
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 358022,
-          "remaining": 44455
+          "remaining": 44288
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 1938423,
-          "remaining": 239979
+          "remaining": 238955
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 2236751,
-          "remaining": 332561
+          "remaining": 331398
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/week-for-life/fl-1599-$1000-a-week-for-life-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -7175,7 +7175,7 @@
       "is_new": false,
       "retire_date": null,
       "expected_value": 0.5742,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 5000.0,
@@ -7212,43 +7212,43 @@
           "label": "$50",
           "prize_value": 50.0,
           "printed": 5613,
-          "remaining": 1279
+          "remaining": 1278
         },
         {
           "label": "$25",
           "prize_value": 25.0,
           "printed": 103169,
-          "remaining": 23804
+          "remaining": 23802
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 219545,
-          "remaining": 56749
+          "remaining": 56741
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 129288,
-          "remaining": 33202
+          "remaining": 33196
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 322702,
-          "remaining": 89937
+          "remaining": 89925
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1355434,
-          "remaining": 402133
+          "remaining": 402084
         },
         {
           "label": "$1",
           "prize_value": 1.0,
           "printed": 1806602,
-          "remaining": 553403
+          "remaining": 553362
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/holiday-blowout/fl-1575-$5000-holiday-blowout-ticket@2x.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -7293,43 +7293,43 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 38433,
-          "remaining": 2795
+          "remaining": 2793
         },
         {
           "label": "$50",
           "prize_value": 50.0,
           "printed": 153408,
-          "remaining": 11417
+          "remaining": 11415
         },
         {
           "label": "$20",
           "prize_value": 20.0,
           "printed": 184106,
-          "remaining": 16304
+          "remaining": 16298
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 552597,
-          "remaining": 49811
+          "remaining": 49802
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 368589,
-          "remaining": 33447
+          "remaining": 33436
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 2026201,
-          "remaining": 212816
+          "remaining": 212743
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 2762972,
-          "remaining": 375418
+          "remaining": 375309
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/gold-rush-multiplier/fl-1584-$100000-gold-rush-multiplier-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -7380,37 +7380,37 @@
           "label": "$25",
           "prize_value": 25.0,
           "printed": 43793,
-          "remaining": 6352
+          "remaining": 6350
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 218702,
-          "remaining": 38654
+          "remaining": 38635
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 87535,
-          "remaining": 16802
+          "remaining": 16797
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 219112,
-          "remaining": 42445
+          "remaining": 42421
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 918737,
-          "remaining": 206649
+          "remaining": 206560
         },
         {
           "label": "$1",
           "prize_value": 1.0,
           "printed": 1225483,
-          "remaining": 303748
+          "remaining": 303609
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/holiday-cash/fl-1609-$10000-HOLIDAY-CASH-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -7461,7 +7461,7 @@
           "label": "$500",
           "prize_value": 500.0,
           "printed": 7100,
-          "remaining": 198
+          "remaining": 196
         },
         {
           "label": "$200",
@@ -7473,7 +7473,7 @@
           "label": "$100",
           "prize_value": 100.0,
           "printed": 91070,
-          "remaining": 2569
+          "remaining": 2568
         },
         {
           "label": "$50",
@@ -7485,27 +7485,27 @@
           "label": "$20",
           "prize_value": 20.0,
           "printed": 536923,
-          "remaining": 18130
+          "remaining": 18125
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 2223965,
-          "remaining": 103593
+          "remaining": 103572
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 2684281,
-          "remaining": 187780
+          "remaining": 187754
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/millionaire-maker/fl-5058-millionaire-maker-ticket.webp/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.505,
-      "ev_change": 0.0,
+      "expected_value": 0.5048,
+      "ev_change": -0.0002,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 1000000.0,
@@ -7548,37 +7548,37 @@
           "label": "$20",
           "prize_value": 20.0,
           "printed": 64661,
-          "remaining": 10192
+          "remaining": 10184
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 129252,
-          "remaining": 21200
+          "remaining": 21192
         },
         {
           "label": "$5",
           "prize_value": 5.0,
           "printed": 258680,
-          "remaining": 43738
+          "remaining": 43720
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 323624,
-          "remaining": 54396
+          "remaining": 54376
         },
         {
           "label": "$2",
           "prize_value": 2.0,
           "printed": 1422841,
-          "remaining": 283061
+          "remaining": 282958
         },
         {
           "label": "$1",
           "prize_value": 1.0,
           "printed": 1810926,
-          "remaining": 361494
+          "remaining": 361350
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/week-for-life/fl-1595-summer-cash-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
@@ -7586,7 +7586,7 @@
       "is_new": false,
       "retire_date": "8.24.26",
       "expected_value": 0.5024,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "same",
       "health_label": "low",
       "top_prize_value": 1000.0,
@@ -7623,13 +7623,13 @@
           "label": "$600",
           "prize_value": 600.0,
           "printed": 6415,
-          "remaining": 158
+          "remaining": 157
         },
         {
           "label": "$300",
           "prize_value": 300.0,
           "printed": 8000,
-          "remaining": 152
+          "remaining": 151
         },
         {
           "label": "$200",
@@ -7677,45 +7677,45 @@
           "label": "$20",
           "prize_value": 20.0,
           "printed": 579594,
-          "remaining": 14120
+          "remaining": 14114
         },
         {
           "label": "$12",
           "prize_value": 12.0,
           "printed": 1159188,
-          "remaining": 43503
+          "remaining": 43495
         },
         {
           "label": "$10",
           "prize_value": 10.0,
           "printed": 1738782,
-          "remaining": 51654
+          "remaining": 51643
         },
         {
           "label": "$9",
           "prize_value": 9.0,
           "printed": 1970609,
-          "remaining": 147888
+          "remaining": 147880
         },
         {
           "label": "$4",
           "prize_value": 4.0,
           "printed": 2665852,
-          "remaining": 116587
+          "remaining": 116569
         },
         {
           "label": "$3",
           "prize_value": 3.0,
           "printed": 5796384,
-          "remaining": 530279
+          "remaining": 530234
         }
       ],
       "thumbnail_url": "https://floridalottery.com/content/dam/flalottery-web/images/games/scratch-offs/triple-crossword/fl-1497-triple-crossword-ticket.png/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "status": "active",
       "is_new": false,
       "retire_date": "8.24.26",
-      "expected_value": 0.4737,
-      "ev_change": 0.0,
+      "expected_value": 0.4736,
+      "ev_change": -0.0001,
       "ev_direction": "same",
       "health_label": "none",
       "top_prize_value": 150000.0,
