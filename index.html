@@ -222,8 +222,20 @@
     }
     .ticket-wrap img {
       width: 100%; height: 100%; object-fit: cover;
-      object-position: center; display: block;
+      object-position: top center; display: block;
       position: absolute; top: 0; left: 0;
+    }
+
+    /* Price chip — sits on top of the real ticket image so it stays
+       legible over busy art, instead of the old low-contrast overlay
+       that competed with the artwork. */
+    .price-chip {
+      position: absolute; top: 8px; right: 8px; z-index: 2;
+      background: rgba(255,255,255,0.94);
+      color: #14532d; font-weight: 800; font-size: 12px;
+      padding: 4px 10px; border-radius: 99px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      border: 1px solid rgba(0,0,0,0.06);
     }
     .ticket-fallback {
       width: 100%; display: flex; flex-direction: column;
@@ -267,7 +279,14 @@
       50%      { box-shadow: 0 2px 10px rgba(245,158,11,0.8); }
     }
 
-    /* Health badge */
+    /* Health badge — this reflects % of the TOP PRIZE tier still
+       unclaimed, not the same thing as the EV score. The caption above
+       it exists so the two numbers don't read as contradictory. */
+    .health-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+    .health-caption {
+      font-size: 9px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text3);
+    }
     .health-badge {
       font-size: 11px; font-weight: 700; padding: 4px 9px;
       border-radius: 99px; white-space: nowrap; flex-shrink: 0;
@@ -288,6 +307,7 @@
     .cs-value.gold  { color: var(--gold); }
     .cs-value.blue  { color: var(--blue); }
     .cs-sub { font-size: 10px; color: var(--text3); margin-top: 1px; }
+    .cs-change { font-size: 9px; color: var(--text3); margin-top: 2px; font-style: italic; }
 
     /* Detail toggle */
     .detail-toggle {
@@ -549,6 +569,12 @@
       if (n >= 1000000) return '$' + (n/1000000).toFixed(1) + 'M';
       if (n >= 1000)    return '$' + (n/1000).toFixed(0) + 'K';
       return '$' + n.toLocaleString();
+    }
+    function fmtShortDate(isoDate) {
+      if (!isoDate) return '';
+      const d = new Date(isoDate + 'T12:00:00');
+      if (isNaN(d)) return '';
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 
     // ── Health badges ─────────────────────────────────
@@ -832,8 +858,9 @@
           ${isRare ? '<div class="rare-banner">⭐ Rare Find</div>' : ''}
           <div class="ticket-wrap" style="background:${bg}">
             <div class="rank-medal ${mClass}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
-            ${g.thumbnail_url ? `<img src="${g.thumbnail_url}" alt="${g.name} scratch-off ticket" onerror="this.style.display='none'">` : ''}
-            <div class="ticket-fallback">
+            ${g.thumbnail_url ? `<img src="${g.thumbnail_url}" alt="${g.name} scratch-off ticket" onerror="this.style.display='none'; const w=this.parentElement; const c=w.querySelector('.price-chip'); if(c) c.style.display='none'; w.querySelector('.ticket-fallback').style.display='flex'">` : ''}
+            ${g.thumbnail_url ? `<div class="price-chip">$${g.ticket_price}</div>` : ''}
+            <div class="ticket-fallback" style="${g.thumbnail_url ? 'display:none' : ''}">
               <div class="fb-price">${g.ticket_price?'$'+g.ticket_price:''}</div>
               <div class="fb-name">${g.name}</div>
               <div class="fb-num">#${g.game_number}</div>
@@ -846,13 +873,17 @@
                 <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}${g.retire_date?'<span class="retire-badge">⏰ Last day '+g.retire_date+'</span>':''}</div>
                 <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price||'?'} ticket &nbsp;·&nbsp; ${g.overall_odds_display||'N/A'} odds</div>
               </div>
-              <span class="health-badge ${hClass}">${hLabel}</span>
+              <div class="health-wrap">
+                <div class="health-caption">Top Prizes</div>
+                <span class="health-badge ${hClass}">${hLabel}</span>
+              </div>
             </div>
             <div class="card-stats">
               <div class="cs">
                 <div class="cs-label">EV Score</div>
                 <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ' <span style="color:#16a34a;font-size:13px">▲</span>' : g.ev_direction === 'down' ? ' <span style="color:#dc2626;font-size:13px">▼</span>' : ''}</div>
                 <div class="cs-sub">out of 100</div>
+                ${g.ev_direction && g.ev_change_date ? `<div class="cs-change">since ${fmtShortDate(g.ev_change_date)}</div>` : ''}
               </div>
               <div class="cs">
                 <div class="cs-label">Per $1 spent</div>

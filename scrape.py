@@ -1,7 +1,15 @@
 """
-FL Scratch Ranks — Scraper v1.1.0
+FL Scratch Ranks — Scraper v1.2.0
 ====================================
 Changelog:
+  v1.2.0 - EV up/down arrow now persists for EV_PERSIST_DAYS (14) after
+           it's triggered, with the trigger date carried forward, instead
+           of reverting to neutral on the very next run.
+           "New" badge is now read directly off the Lottery's own site
+           badge (site_new) instead of inferred from a one-run ID diff,
+           so it lasts exactly as long as the official site shows it.
+           Also captures the site's "Featured" badge (is_featured) for
+           potential future use.
   v1.1.0 - Fix EV direction calculation (was missing/duplicated)
            Threshold: 0.001 (0.1 score point change shows arrow)
   v1.0.9 - Combined retirement dates: main list page (19 games)
@@ -19,9 +27,23 @@ ENDING_URL  = "https://floridalottery.com/games/scratch-offs/games-ending"
 DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.1.0"
+VERSION     = "1.2.0"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
+
+# How long an EV up/down arrow keeps showing after it's triggered, even on
+# runs where the score doesn't move again. v1.2.0.
+EV_PERSIST_DAYS = 14
+
+
+def days_since(date_str, today):
+    if not date_str:
+        return None
+    try:
+        d = datetime.strptime(date_str, "%Y-%m-%d").date()
+        return (today - d).days
+    except Exception:
+        return None
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -38,7 +60,12 @@ def load_previous_data():
                     data = json.load(f)
                 games = data.get("games", [])
                 lookup = {
-                    g["game_number"]: {"ev": g.get("expected_value"), "rank": g.get("rank")}
+                    g["game_number"]: {
+                        "ev":                    g.get("expected_value"),
+                        "rank":                  g.get("rank"),
+                        "last_change_direction": g.get("ev_direction"),
+                        "last_change_date":      g.get("ev_change_date"),
+                    }
                     for g in games
                 }
                 ids = {g["game_number"] for g in games}
@@ -117,6 +144,8 @@ def get_games_from_list(page, expired_ids):
 
         price = None
         retire_date = None
+        site_new = False
+        site_featured = False
         card = link
         for level in range(4):
             card = card.parent
@@ -131,10 +160,23 @@ def get_games_from_list(page, expired_ids):
                 rm = re.search(r"Purchase by\s*([\d.]+)", card_text, re.IGNORECASE)
                 if rm:
                     retire_date = rm.group(1).strip()
+            # Read the site's own NEW / FEATURED badge text directly off the
+            # card, so our "New" flag lasts exactly as long as theirs does,
+            # instead of us guessing from a one-run ID diff.
+            if not site_new and re.search(r"\bNEW\b", card_text):
+                site_new = True
+            if not site_featured and re.search(r"\bFEATURED\b", card_text):
+                site_featured = True
             if price is not None:
                 break
 
-        games[game_id] = {"id": game_id, "price": price, "retire_date": retire_date}
+        games[game_id] = {
+            "id": game_id,
+            "price": price,
+            "retire_date": retire_date,
+            "site_new": site_new,
+            "site_featured": site_featured,
+        }
 
     retiring = sum(1 for g in games.values() if g["retire_date"])
     print(f"  Clicked {click_count} times. Found {len(games)} games ({skipped} expired skipped). Retiring: {retiring}")
@@ -274,20 +316,29 @@ def run():
             ev       = calculate_ev(price, detail["overall_odds"], tiers)
             top_tier = max(tiers, key=lambda t: t["prize_value"]) if tiers else None
 
-            # EV change tracking — v1.1.0 fix
-            prev    = previous_lookup.get(int(game_id), {})
-            prev_ev = prev.get("ev")
-            if ev is not None and prev_ev is not None:
-                ev_change = round(ev - prev_ev, 4)
-                if ev_change > 0.001:
-                    ev_direction = "up"
-                elif ev_change < -0.001:
-                    ev_direction = "down"
-                else:
-                    ev_direction = "same"
+            # EV change tracking — v1.2.0
+            # A fresh up/down arrow is triggered whenever the score moves by
+            # more than the threshold. Once triggered, it keeps showing
+            # (with the date it was triggered) for EV_PERSIST_DAYS even on
+            # runs where the score holds steady, instead of reverting the
+            # very next run.
+            prev      = previous_lookup.get(int(game_id), {})
+            prev_ev   = prev.get("ev")
+            prev_dir  = prev.get("last_change_direction")
+            prev_date = prev.get("last_change_date")
+            today_str = build_time.strftime("%Y-%m-%d")
+
+            ev_change = round(ev - prev_ev, 4) if (ev is not None and prev_ev is not None) else None
+
+            if ev_change is not None and ev_change > 0.001:
+                ev_direction, ev_change_date = "up", today_str
+            elif ev_change is not None and ev_change < -0.001:
+                ev_direction, ev_change_date = "down", today_str
+            elif prev_dir in ("up", "down") and (days_since(prev_date, build_time.date()) or 999) <= EV_PERSIST_DAYS:
+                # No new move today — keep showing the still-recent one.
+                ev_direction, ev_change_date = prev_dir, prev_date
             else:
-                ev_change    = None
-                ev_direction = None
+                ev_direction, ev_change_date = None, None
 
             game = {
                 "game_number":          int(game_id),
@@ -298,11 +349,13 @@ def run():
                 "prize_tiers":          tiers,
                 "thumbnail_url":        detail["thumbnail_url"],
                 "status":               "active",
-                "is_new":               is_new,
+                "is_new":               stub.get("site_new", False),
+                "is_featured":          stub.get("site_featured", False),
                 "retire_date":          stub["retire_date"],
                 "expected_value":       ev,
                 "ev_change":            ev_change,
                 "ev_direction":         ev_direction,
+                "ev_change_date":       ev_change_date,
                 "health_label":         get_health_label(tiers),
                 "top_prize_value":      top_tier["prize_value"]  if top_tier else None,
                 "top_prize_remaining":  top_tier["remaining"]    if top_tier else (detail.get("top_remaining_header") or 0),
@@ -310,7 +363,7 @@ def run():
             }
 
             all_games.append(game)
-            dir_arrow = {"up": "↑", "down": "↓", "same": "→"}.get(ev_direction, "")
+            dir_arrow = {"up": " ↑", "down": " ↓"}.get(ev_direction, "")
             print(f"{detail['name']} | ${price} | EV={ev}{dir_arrow} | {'IMG' if detail['thumbnail_url'] else 'NO IMG'}")
 
         browser.close()
