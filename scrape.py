@@ -1,7 +1,12 @@
 """
-FL Scratch Ranks — Scraper v1.2.0
+FL Scratch Ranks — Scraper v1.3.0
 ====================================
 Changelog:
+  v1.3.0 - Ended-games history: when a tracked game disappears from the
+           active list because it's expired, its last known snapshot
+           (name, price, final EV, prize stats) is archived to
+           ended-games.json with an ended_date, instead of just being
+           dropped silently.
   v1.2.0 - EV up/down arrow now persists for EV_PERSIST_DAYS (14) after
            it's triggered, with the trigger date carried forward, instead
            of reverting to neutral on the very next run.
@@ -26,8 +31,9 @@ LIST_URL    = "https://floridalottery.com/games/scratch-offs"
 ENDING_URL  = "https://floridalottery.com/games/scratch-offs/games-ending"
 DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
+ENDED_FILE  = "ended-games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.2.0"
+VERSION     = "1.3.0"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
 
@@ -68,13 +74,67 @@ def load_previous_data():
                     }
                     for g in games
                 }
+                full = {g["game_number"]: g for g in games}
                 ids = {g["game_number"] for g in games}
                 print(f"  Loaded {len(ids)} existing game IDs from previous run.")
-                return ids, lookup
+                return ids, lookup, full
             except Exception:
                 pass
     print("  No previous games.json found.")
-    return set(), {}
+    return set(), {}, {}
+
+
+def load_ended_archive():
+    paths = [ENDED_FILE, "../website/ended-games.json"]
+    for path in paths:
+        if os.path.exists(path):
+            try:
+                with open(path) as f:
+                    data = json.load(f)
+                games = data.get("games", [])
+                print(f"  Loaded {len(games)} existing ended-game records.")
+                return games
+            except Exception:
+                pass
+    print("  No previous ended-games.json found — starting fresh.")
+    return []
+
+
+def archive_ended_games(previous_ids, previous_full, expired_ids_str, build_time):
+    """Any game we were tracking as active last run that has now expired
+    gets its last known snapshot frozen into the ended-games archive,
+    instead of silently vanishing from games.json."""
+    expired_ids = {int(x) for x in expired_ids_str}
+    already_ended = load_ended_archive()
+    already_ids = {g["game_number"] for g in already_ended}
+
+    newly_ended_ids = (previous_ids & expired_ids) - already_ids
+    if not newly_ended_ids:
+        print("  No newly-ended games to archive.")
+        return already_ended
+
+    today_str = build_time.strftime("%Y-%m-%d")
+    for gid in sorted(newly_ended_ids):
+        snapshot = dict(previous_full.get(gid, {"game_number": gid}))
+        snapshot["status"]     = "ended"
+        snapshot["ended_date"] = today_str
+        already_ended.append(snapshot)
+        print(f"  Archived ended game #{gid} — {snapshot.get('name', '?')}")
+
+    already_ended.sort(key=lambda g: g.get("ended_date", ""), reverse=True)
+    return already_ended
+
+
+def save_ended_archive(ended_games, build_time):
+    output = {
+        "last_updated":         build_time.isoformat(),
+        "last_updated_display": build_time.strftime("%-m.%-d.%y %-I%p").lower(),
+        "total_ended_games":    len(ended_games),
+        "games":                ended_games,
+    }
+    with open(ENDED_FILE, "w") as f:
+        json.dump(output, f, indent=2)
+    print(f"  Saved {len(ended_games)} total ended-game records to {ENDED_FILE}.")
 
 
 def get_ending_games(page):
@@ -276,7 +336,7 @@ def run():
     print(f"Build time (Eastern): {build_time.strftime('%Y-%m-%d %I:%M %p ET')}")
     print("=" * 60)
 
-    previous_ids, previous_lookup = load_previous_data()
+    previous_ids, previous_lookup, previous_full = load_previous_data()
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -289,6 +349,10 @@ def run():
             print("\nNo games found.")
             browser.close()
             return
+
+        print("\n[Step 1b] Checking for newly-ended games to archive...")
+        ended_games = archive_ended_games(previous_ids, previous_full, expired_ids, build_time)
+        save_ended_archive(ended_games, build_time)
 
         current_ids  = {int(gid) for gid in game_stubs.keys()}
         new_game_ids = current_ids - previous_ids
@@ -402,6 +466,7 @@ def run():
     print(f"   Retiring soon:             {games_retiring}")
     print(f"   With EV calculated:        {games_with_ev}")
     print(f"   With thumbnail image:      {games_with_img}")
+    print(f"   Total ended (archived):    {len(ended_games)}")
 
 
 if __name__ == "__main__":
