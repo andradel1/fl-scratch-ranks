@@ -201,9 +201,9 @@
       letter-spacing: 0.04em; text-transform: uppercase; z-index: 3;
     }
 
-    /* Rank medal */
+    /* Rank medal — moved to top-right per request; was top-left. */
     .rank-medal {
-      position: absolute; top: 8px; left: 8px;
+      position: absolute; top: 8px; right: 8px;
       width: 26px; height: 26px; border-radius: 50%;
       font-size: 11px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
@@ -226,10 +226,11 @@
       position: absolute; top: 0; left: 0;
     }
 
-    /* Price chip — sits on top of the real ticket image so it stays
-       legible over busy art, instead of the old low-contrast overlay
-       that competed with the artwork. */
+    /* Price chip — parked per request (2026-08-23): rank medal now takes
+       this top-right corner instead. Left in the markup/JS untouched so
+       it's a one-line flip to bring back — just toggle this display line. */
     .price-chip {
+      display: none;
       position: absolute; top: 8px; right: 8px; z-index: 2;
       background: rgba(255,255,255,0.94);
       color: #14532d; font-weight: 800; font-size: 12px;
@@ -607,6 +608,14 @@
           render();
         }
       }
+
+      // Close whichever card's Analysis & Prizes panel is open when
+      // clicking anywhere outside every card (clicks ON a card are
+      // already handled by toggleDetail itself, below).
+      if (openCardNum !== null && !e.target.closest('.game-card')) {
+        closeCard(openCardNum);
+        openCardNum = null;
+      }
     });
 
     // ── Search toggle ─────────────────────────────────
@@ -819,6 +828,7 @@
 
     // ── Render ────────────────────────────────────────
     function render() {
+      openCardNum = null; // re-render wipes old card DOM, so any "open" panel is gone with it
       const games = getFiltered();
       const list  = document.getElementById('game-list');
       const empty = document.getElementById('empty-state');
@@ -923,18 +933,48 @@
       }).join('');
     }
 
+    // Tracks which single card (by game_number) currently has its
+    // Analysis & Prizes panel open — null when none is open. Only one
+    // stays open at a time (accordion), and clicking outside every card
+    // closes it (see the document click listener above).
+    let openCardNum = null;
+
+    function closeCard(num) {
+      const panel = document.getElementById('panel-'+num);
+      const icon  = document.getElementById('icon-'+num);
+      const btn   = document.getElementById('btn-'+num);
+      if (!panel) return;
+      panel.classList.remove('open');
+      if (icon) icon.className = 'ti ti-chevron-down';
+      if (btn && btn.childNodes[1]) btn.childNodes[1].textContent = ' Analysis & prizes';
+    }
+
+    function openCardPanel(num) {
+      const panel = document.getElementById('panel-'+num);
+      const icon  = document.getElementById('icon-'+num);
+      const btn   = document.getElementById('btn-'+num);
+      if (!panel) return;
+      panel.classList.add('open');
+      if (icon) icon.className = 'ti ti-chevron-up';
+      if (btn && btn.childNodes[1]) btn.childNodes[1].textContent = ' Hide analysis';
+    }
+
     function toggleDetail(num, e) {
       // Don't toggle if clicking a link, button inside panel, or the toggle button itself
       if (e.target.tagName === 'A') return;
       if (e.target.closest('.detail-panel')) return;
       if (e.target.closest('.detail-toggle') && e.currentTarget !== document.getElementById('card-'+num)) return;
 
-      const panel = document.getElementById('panel-'+num);
-      const icon  = document.getElementById('icon-'+num);
-      const btn   = document.getElementById('btn-'+num);
-      const open  = panel.classList.toggle('open');
-      icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
-      btn.childNodes[1].textContent = open ? ' Hide analysis' : ' Analysis & prizes';
+      if (openCardNum === num) {
+        // Same card clicked again — close it.
+        closeCard(num);
+        openCardNum = null;
+      } else {
+        // A different card (or none) was open — close that one, open this one.
+        if (openCardNum !== null) closeCard(openCardNum);
+        openCardPanel(num);
+        openCardNum = num;
+      }
     }
   </script>
 
