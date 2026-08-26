@@ -1,7 +1,23 @@
 """
-FL Scratch Ranks — Scraper v1.3.0
+FL Scratch Ranks — Scraper v1.3.1
 ====================================
 Changelog:
+  v1.3.1 - Two bug fixes reported after v1.3.0 went live:
+           1) New/Featured badge detection was a substring regex across
+              the whole card's text, case-sensitive. That both (a) missed
+              real "New" badges rendered as mixed-case "New" in the DOM
+              with CSS text-transform:uppercase making them just *look*
+              all-caps, and (b) false-matched the literal word "new"
+              inside a game's own name (e.g. "Happy New Year 2026").
+              Now matches an element whose ENTIRE own text is exactly
+              "new"/"featured" (case-insensitive), not a substring.
+           2) Ended-games archiving only triggered off the games-ending
+              page's own date-parsed expired list, which depends on that
+              page's text parsing succeeding. Now primarily triggers off
+              a game simply disappearing from the active list at all
+              (previous run had it, this run doesn't), which is the more
+              reliable structural signal; the ending-page flag is kept
+              as a secondary/backup signal.
   v1.3.0 - Ended-games history: when a tracked game disappears from the
            active list because it's expired, its last known snapshot
            (name, price, final EV, prize stats) is archived to
@@ -33,7 +49,7 @@ DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 ENDED_FILE  = "ended-games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.3.0"
+VERSION     = "1.3.1"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
 
@@ -100,15 +116,23 @@ def load_ended_archive():
     return []
 
 
-def archive_ended_games(previous_ids, previous_full, expired_ids_str, build_time):
-    """Any game we were tracking as active last run that has now expired
-    gets its last known snapshot frozen into the ended-games archive,
-    instead of silently vanishing from games.json."""
+def archive_ended_games(previous_ids, current_ids, previous_full, expired_ids_str, build_time):
+    """Any game we were tracking as active last run that is NOT in this
+    run's active list gets its last known snapshot frozen into the
+    ended-games archive, instead of silently vanishing from games.json.
+
+    Primary signal: it simply disappeared from the active list
+    (previous_ids - current_ids) — this is the reliable, structural
+    signal and doesn't depend on the games-ending page's date text
+    parsing correctly. The ending-page's own expired_ids is unioned in
+    too, as a backup, in case a game is flagged expired there a day
+    before it actually drops off the main list."""
     expired_ids = {int(x) for x in expired_ids_str}
+    disappeared = previous_ids - current_ids
     already_ended = load_ended_archive()
     already_ids = {g["game_number"] for g in already_ended}
 
-    newly_ended_ids = (previous_ids & expired_ids) - already_ids
+    newly_ended_ids = (disappeared | (previous_ids & expired_ids)) - already_ids
     if not newly_ended_ids:
         print("  No newly-ended games to archive.")
         return already_ended
@@ -204,8 +228,6 @@ def get_games_from_list(page, expired_ids):
 
         price = None
         retire_date = None
-        site_new = False
-        site_featured = False
         card = link
         for level in range(4):
             card = card.parent
@@ -220,15 +242,28 @@ def get_games_from_list(page, expired_ids):
                 rm = re.search(r"Purchase by\s*([\d.]+)", card_text, re.IGNORECASE)
                 if rm:
                     retire_date = rm.group(1).strip()
-            # Read the site's own NEW / FEATURED badge text directly off the
-            # card, so our "New" flag lasts exactly as long as theirs does,
-            # instead of us guessing from a one-run ID diff.
-            if not site_new and re.search(r"\bNEW\b", card_text):
-                site_new = True
-            if not site_featured and re.search(r"\bFEATURED\b", card_text):
-                site_featured = True
             if price is not None:
                 break
+
+        # Site's own NEW / FEATURED badge — a separate, exact-text pass over
+        # the same card boundary used for price above, so our flags last
+        # exactly as long as the Lottery's own badges do. Matching on an
+        # element whose ENTIRE own text is just "new"/"featured" (rather
+        # than a substring search across the whole card's combined text)
+        # avoids false hits from a game's own name containing that word —
+        # e.g. "Happy New Year 2026" was tripping the old substring check —
+        # and is case-insensitive so it still matches if the real badge
+        # text is "New" in the DOM with CSS text-transform:uppercase making
+        # it merely *look* like all-caps on the page.
+        site_new = False
+        site_featured = False
+        if card is not None:
+            for el in card.find_all(["span", "div", "p", "small", "b", "strong"]):
+                own_text = el.get_text(strip=True).lower()
+                if own_text == "new":
+                    site_new = True
+                elif own_text == "featured":
+                    site_featured = True
 
         games[game_id] = {
             "id": game_id,
@@ -350,11 +385,12 @@ def run():
             browser.close()
             return
 
+        current_ids  = {int(gid) for gid in game_stubs.keys()}
+
         print("\n[Step 1b] Checking for newly-ended games to archive...")
-        ended_games = archive_ended_games(previous_ids, previous_full, expired_ids, build_time)
+        ended_games = archive_ended_games(previous_ids, current_ids, previous_full, expired_ids, build_time)
         save_ended_archive(ended_games, build_time)
 
-        current_ids  = {int(gid) for gid in game_stubs.keys()}
         new_game_ids = current_ids - previous_ids
         if new_game_ids:
             print(f"\n  NEW game(s): {sorted(new_game_ids)}")
