@@ -201,18 +201,22 @@
       letter-spacing: 0.04em; text-transform: uppercase; z-index: 3;
     }
 
-    /* Rank medal — moved to top-right per request; was top-left. */
+    /* Rank medal — moved to top-right per request; was top-left.
+       Bumped size/contrast + cursor:help since it now carries a
+       hover tooltip explaining what it means. */
     .rank-medal {
       position: absolute; top: 8px; right: 8px;
-      width: 26px; height: 26px; border-radius: 50%;
-      font-size: 11px; font-weight: 800;
+      width: 30px; height: 30px; border-radius: 50%;
+      font-size: 12px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
-      z-index: 2; color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      z-index: 2; color: white; box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      border: 2px solid rgba(255,255,255,0.85);
+      cursor: help;
     }
     .medal-1 { background: linear-gradient(135deg,#f59e0b,#d97706); }
     .medal-2 { background: linear-gradient(135deg,#9ca3af,#6b7280); }
     .medal-3 { background: linear-gradient(135deg,#cd7c2f,#92400e); }
-    .medal-n { background: rgba(0,0,0,0.4); font-size: 10px; }
+    .medal-n { background: rgba(0,0,0,0.72); font-size: 11px; }
 
     /* Ticket image — forced landscape */
     .ticket-wrap {
@@ -686,6 +690,14 @@
       btn.classList.add('on');
       render();
     }
+    function sortDescriptor() {
+      return {
+        ev:          'estimated value',
+        prizes:      'prizes remaining',
+        price_asc:   'price, low to high',
+        price_desc:  'price, high to low',
+      }[sortMode] || 'estimated value';
+    }
     function resetFilters() {
       priceFilter = 'all';
       sortMode    = 'ev';
@@ -850,6 +862,9 @@
         const bg      = grad(g.game_number);
         const mClass  = rank===1?'medal-1':rank===2?'medal-2':rank===3?'medal-3':'medal-n';
         const cClass  = rank===1?'rank1':rank===2?'rank2':rank===3?'rank3':'';
+        const rankTitle = rank<=3
+          ? `#${rank} of ${games.length} — top value pick, ranked by ${sortDescriptor()}`
+          : `Ranked #${rank} of ${games.length}, sorted by ${sortDescriptor()}`;
 
         const tierRows = (g.prize_tiers||[]).map(t => {
           const pct    = t.printed>0 ? t.remaining/t.printed : 0;
@@ -868,7 +883,7 @@
         <article class="game-card ${cClass}" id="card-${g.game_number}" onclick="toggleDetail(${g.game_number}, event)"  style="cursor:pointer">
           ${isRare ? '<div class="rare-banner">⭐ Rare Find</div>' : ''}
           <div class="ticket-wrap" style="background:${bg}">
-            <div class="rank-medal ${mClass}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
+            <div class="rank-medal ${mClass}" title="${rankTitle}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
             ${g.thumbnail_url ? `<img src="${g.thumbnail_url}" alt="${g.name} scratch-off ticket" onerror="this.style.display='none'; const w=this.parentElement; const c=w.querySelector('.price-chip'); if(c) c.style.display='none'; w.querySelector('.ticket-fallback').style.display='flex'">` : ''}
             ${g.thumbnail_url ? `<div class="price-chip">$${g.ticket_price}</div>` : ''}
             <div class="ticket-fallback" style="${g.thumbnail_url ? 'display:none' : ''}">
@@ -960,9 +975,11 @@
     }
 
     function toggleDetail(num, e) {
-      // Don't toggle if clicking a link, button inside panel, or the toggle button itself
+      // Don't toggle if clicking the one real link inside the panel
+      // (Learn how EV scoring works). Everything else inside the panel
+      // now closes it too, same as clicking outside — it used to be
+      // excluded, which made clicking inside the open panel a dead click.
       if (e.target.tagName === 'A') return;
-      if (e.target.closest('.detail-panel')) return;
       if (e.target.closest('.detail-toggle') && e.currentTarget !== document.getElementById('card-'+num)) return;
 
       if (openCardNum === num) {

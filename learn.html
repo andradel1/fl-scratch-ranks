@@ -180,33 +180,33 @@
     <p>An EV Score of <strong>76</strong> means you statistically get back <strong>$0.76</strong> for every $1 spent — across many tickets over time. A score of <strong>103</strong> means the remaining prizes are worth more than the cost of all remaining tickets combined.</p>
 
     <div class="example">
-      <div class="example-header">Hypothetical example: "Lucky 7s" — EV Score 103
-        <div class="example-note">Made-up numbers for illustration — not a real ticket, won't drift out of date.</div>
+      <div class="example-header"><span id="example-title">Loading today's #1 ranked game…</span>
+        <div class="example-note" id="example-note">Pulling live data from games.json.</div>
       </div>
       <div class="example-body">
         <div class="example-row">
           <span class="example-label">Ticket price</span>
-          <span class="example-value">$10</span>
+          <span class="example-value" id="ex-price">—</span>
         </div>
         <div class="example-row">
           <span class="example-label">Estimated tickets remaining</span>
-          <span class="example-value">~535,000</span>
+          <span class="example-value" id="ex-tickets">—</span>
         </div>
         <div class="example-row">
           <span class="example-label">Total prize value remaining</span>
-          <span class="example-value green">$5,530,570</span>
+          <span class="example-value green" id="ex-prizevalue">—</span>
         </div>
         <div class="example-row">
           <span class="example-label">Cost of all remaining tickets</span>
-          <span class="example-value">$5,350,000</span>
+          <span class="example-value" id="ex-cost">—</span>
         </div>
         <div class="example-row">
           <span class="example-label">Prize value exceeds cost by</span>
-          <span class="example-value gold">+$180,570</span>
+          <span class="example-value gold" id="ex-diff">—</span>
         </div>
         <div class="example-row">
           <span class="example-label">EV Score</span>
-          <span class="example-value gold">103 (above 100 = rare find)</span>
+          <span class="example-value gold" id="ex-score">—</span>
         </div>
       </div>
     </div>
@@ -334,6 +334,45 @@
     const open   = answer.classList.toggle('open');
     icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
   }
+
+  // Populate the EV Score example with today's real #1 ranked game,
+  // instead of a static number that would drift out of date. Computed
+  // the same way scrape.py computes it, so the walkthrough always
+  // matches what the rankings page actually shows.
+  fetch('/games.json')
+    .then(r => r.json())
+    .then(data => {
+      const games = data.games || [];
+      const top = games.find(g => g.rank === 1) || games[0];
+      if (!top) throw new Error('no games available');
+
+      const totalRemaining = (top.prize_tiers || []).reduce((s, t) => s + (t.remaining || 0), 0);
+      const estTickets     = Math.round(totalRemaining * top.overall_odds);
+      const totalPrizeVal  = (top.prize_tiers || []).reduce((s, t) => s + (t.prize_value || 0) * (t.remaining || 0), 0);
+      const costAll        = estTickets * top.ticket_price;
+      const diff           = totalPrizeVal - costAll;
+      const score          = Math.round((top.expected_value || 0) * 100);
+
+      const money = n => '$' + Math.round(n).toLocaleString('en-US');
+      const count = n => '~' + Math.round(n).toLocaleString('en-US');
+
+      document.getElementById('example-title').textContent =
+        `Today's #1 ranked game: "${top.name}" — EV Score ${score}`;
+      document.getElementById('example-note').textContent =
+        `Real, live data — #${top.rank} of ${games.length} active games. Refreshes daily, so this always matches today's actual top game.`;
+
+      document.getElementById('ex-price').textContent      = '$' + top.ticket_price;
+      document.getElementById('ex-tickets').textContent    = count(estTickets);
+      document.getElementById('ex-prizevalue').textContent = money(totalPrizeVal);
+      document.getElementById('ex-cost').textContent       = money(costAll);
+      document.getElementById('ex-diff').textContent       = (diff >= 0 ? '+' : '\u2212') + money(Math.abs(diff));
+      document.getElementById('ex-score').textContent      =
+        score + (score >= 100 ? ' (above 100 = rare find)' : " (today's highest-ranked score)");
+    })
+    .catch(() => {
+      document.getElementById('example-title').textContent = 'Live example unavailable right now';
+      document.getElementById('example-note').textContent  = 'Could not load games.json — try refreshing.';
+    });
 </script>
 
 </body>
