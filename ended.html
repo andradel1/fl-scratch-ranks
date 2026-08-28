@@ -64,14 +64,14 @@
     .ended-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
       box-shadow: var(--shadow); padding: 12px 14px;
-      display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center;
+      display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center;
     }
     .ended-thumb {
-      width: 56px; height: 56px; border-radius: var(--radius-sm); overflow: hidden;
+      width: 96px; height: 96px; border-radius: var(--radius-sm); overflow: hidden;
       background: #0f2d1e; flex-shrink: 0;
     }
     .ended-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-    .ended-name { font-size: 14px; font-weight: 800; }
+    .ended-name { font-size: 15px; font-weight: 800; }
     .ended-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
     .ended-badge {
       display: inline-flex; align-items: center; gap: 3px;
@@ -84,9 +84,9 @@
     .ended-ev-sub { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
 
     @media (max-width: 480px) {
-      .ended-card { grid-template-columns: 48px 1fr; }
+      .ended-card { grid-template-columns: 72px 1fr; }
       .ended-stats { grid-column: 1 / -1; text-align: left; display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
-      .ended-thumb { width: 48px; height: 48px; }
+      .ended-thumb { width: 72px; height: 72px; }
     }
   </style>
 </head>
