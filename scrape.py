@@ -1,7 +1,15 @@
 """
-FL Scratch Ranks — Scraper v1.3.1
+FL Scratch Ranks — Scraper v1.3.2
 ====================================
 Changelog:
+  v1.3.2 - The games-ending page paginates behind a "View More" button
+           just like the main list page, but only the main list's
+           scraper was clicking through it. The ending-games scraper
+           read whatever loaded on first paint and stopped there, so
+           any later-dated batch of expiring games past the first page
+           was silently never seen at all — e.g. a batch of 19 games
+           expiring months out. Extracted the click-through into a
+           shared helper and now use it on both pages.
   v1.3.1 - Two bug fixes reported after v1.3.0 went live:
            1) New/Featured badge detection was a substring regex across
               the whole card's text, case-sensitive. That both (a) missed
@@ -49,7 +57,7 @@ DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 ENDED_FILE  = "ended-games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.3.1"
+VERSION     = "1.3.2"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
 
@@ -161,10 +169,37 @@ def save_ended_archive(ended_games, build_time):
     print(f"  Saved {len(ended_games)} total ended-game records to {ENDED_FILE}.")
 
 
+def click_through_view_more(page, max_clicks=15):
+    """Some listing pages on this site paginate behind a 'View More'
+    button rather than showing everything at once. Click it repeatedly
+    until it's gone (or we hit max_clicks), so page.inner_text()/
+    page.content() afterward reflects the FULL list, not just the first
+    batch. Used on both the main game list and the games-ending page —
+    the latter was missing this entirely, which silently dropped any
+    later-dated batch of expiring games past the first page."""
+    click_count = 0
+    for _ in range(max_clicks):
+        try:
+            btn = page.get_by_text("View More", exact=True).first
+            if not btn.is_visible(timeout=3000):
+                break
+            btn.scroll_into_view_if_needed()
+            page.wait_for_timeout(400)
+            btn.click()
+            click_count += 1
+            page.wait_for_timeout(1800)
+        except Exception:
+            break
+    return click_count
+
+
 def get_ending_games(page):
     print("[Step 0] Loading games-ending page...")
     page.goto(ENDING_URL, wait_until="networkidle", timeout=30000)
     page.wait_for_timeout(3000)
+    clicks = click_through_view_more(page)
+    if clicks:
+        print(f"  Clicked 'View More' {clicks}x to load the full ending-games list.")
     text = page.inner_text("body")
     ending = {}
     row_pattern = re.compile(
@@ -192,19 +227,7 @@ def get_games_from_list(page, expired_ids):
     page.goto(LIST_URL, wait_until="networkidle", timeout=30000)
     page.wait_for_timeout(3000)
 
-    click_count = 0
-    for _ in range(15):
-        try:
-            btn = page.get_by_text("View More", exact=True).first
-            if not btn.is_visible(timeout=3000):
-                break
-            btn.scroll_into_view_if_needed()
-            page.wait_for_timeout(400)
-            btn.click()
-            click_count += 1
-            page.wait_for_timeout(1800)
-        except Exception:
-            break
+    click_count = click_through_view_more(page)
 
     html = page.content()
     soup = BeautifulSoup(html, "html.parser")
