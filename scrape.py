@@ -1,7 +1,15 @@
 """
-FL Scratch Ranks — Scraper v1.3.2
+FL Scratch Ranks — Scraper v1.3.3
 ====================================
 Changelog:
+  v1.3.3 - The scraper was already parsing BOTH the sales-end date and
+           the later redemption deadline from the games-ending page, but
+           only ever kept the sales-end date — redeem_end was computed
+           and then silently discarded every run. Now persisted as
+           redeem_by on both active retiring games and archived ended
+           games, and surfaced on the ended-games page ("sales ended X
+           · redeemable until Y") and as a hover tooltip on the active
+           retiring badge.
   v1.3.2 - The games-ending page paginates behind a "View More" button
            just like the main list page, but only the main list's
            scraper was clicking through it. The ending-games scraper
@@ -57,7 +65,7 @@ DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 ENDED_FILE  = "ended-games.json"
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.3.2"
+VERSION     = "1.3.3"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
 
@@ -124,7 +132,7 @@ def load_ended_archive():
     return []
 
 
-def archive_ended_games(previous_ids, current_ids, previous_full, expired_ids_str, build_time):
+def archive_ended_games(previous_ids, current_ids, previous_full, expired_ids_str, ending_data, build_time):
     """Any game we were tracking as active last run that is NOT in this
     run's active list gets its last known snapshot frozen into the
     ended-games archive, instead of silently vanishing from games.json.
@@ -134,7 +142,12 @@ def archive_ended_games(previous_ids, current_ids, previous_full, expired_ids_st
     signal and doesn't depend on the games-ending page's date text
     parsing correctly. The ending-page's own expired_ids is unioned in
     too, as a backup, in case a game is flagged expired there a day
-    before it actually drops off the main list."""
+    before it actually drops off the main list.
+
+    ending_data (from get_ending_games) carries redeem_end — the later
+    date through which an already-purchased ticket can still be
+    redeemed for a prize. Games sell through purchase_end, but winners
+    have until redeem_end to actually cash in — worth keeping both."""
     expired_ids = {int(x) for x in expired_ids_str}
     disappeared = previous_ids - current_ids
     already_ended = load_ended_archive()
@@ -150,6 +163,7 @@ def archive_ended_games(previous_ids, current_ids, previous_full, expired_ids_st
         snapshot = dict(previous_full.get(gid, {"game_number": gid}))
         snapshot["status"]     = "ended"
         snapshot["ended_date"] = today_str
+        snapshot["redeem_by"]  = ending_data.get(str(gid), {}).get("redeem_end")
         already_ended.append(snapshot)
         print(f"  Archived ended game #{gid} — {snapshot.get('name', '?')}")
 
@@ -411,7 +425,7 @@ def run():
         current_ids  = {int(gid) for gid in game_stubs.keys()}
 
         print("\n[Step 1b] Checking for newly-ended games to archive...")
-        ended_games = archive_ended_games(previous_ids, current_ids, previous_full, expired_ids, build_time)
+        ended_games = archive_ended_games(previous_ids, current_ids, previous_full, expired_ids, ending_data, build_time)
         save_ended_archive(ended_games, build_time)
 
         new_game_ids = current_ids - previous_ids
@@ -475,6 +489,7 @@ def run():
                 "is_new":               stub.get("site_new", False),
                 "is_featured":          stub.get("site_featured", False),
                 "retire_date":          stub["retire_date"],
+                "redeem_by":            ending_data.get(game_id, {}).get("redeem_end"),
                 "expected_value":       ev,
                 "ev_change":            ev_change,
                 "ev_direction":         ev_direction,

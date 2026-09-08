@@ -896,7 +896,7 @@
             <div class="card-header">
               <div class="card-title-group">
                 <div class="card-rank">#${rank} of ${games.length} games</div>
-                <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}${g.retire_date?'<span class="retire-badge">⏰ Last day '+g.retire_date+'</span>':''}</div>
+                <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}${g.retire_date?'<span class="retire-badge" title="'+(g.redeem_by ? 'Sales end '+g.retire_date+' — winning tickets redeemable until '+g.redeem_by : 'Sales end '+g.retire_date)+'">⏰ Last day '+g.retire_date+'</span>':''}</div>
                 <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price||'?'} ticket &nbsp;·&nbsp; ${g.overall_odds_display||'N/A'} odds</div>
               </div>
               <div class="health-wrap">

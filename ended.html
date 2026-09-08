@@ -137,6 +137,11 @@
       return Math.round(ev * 100).toString();
     }
     function fmtDate(iso) {
+      // Handles two input shapes: ISO "YYYY-MM-DD" (ended_date) parses
+      // cleanly below. Natural-language "Month D, YYYY" (redeem_by,
+      // straight from the Lottery's own page text) fails to parse as
+      // constructed and falls through to returning it unchanged —
+      // which is fine, since it's already human-readable as-is.
       if (!iso) return '';
       const d = new Date(iso + 'T12:00:00');
       if (isNaN(d)) return iso;
@@ -165,7 +170,7 @@
             </div>
             <div>
               <div class="ended-name">${g.name || 'Game #' + g.game_number}</div>
-              <div class="ended-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price || '?'} ticket &nbsp;·&nbsp; ended ${fmtDate(g.ended_date)}</div>
+              <div class="ended-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price || '?'} ticket &nbsp;·&nbsp; sales ended ${fmtDate(g.ended_date)}${g.redeem_by ? ` &nbsp;·&nbsp; redeemable until ${fmtDate(g.redeem_by)}` : ''}</div>
               <div class="ended-badge">🔒 Retired${g.rank ? ' · was #' + g.rank : ''}</div>
             </div>
             <div class="ended-stats">
