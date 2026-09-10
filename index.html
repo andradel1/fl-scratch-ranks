@@ -788,8 +788,25 @@
         }
       }
 
-      // Paragraph 4: Historical data coming soon
-      paras.push(`<span style="color:var(--text3);font-style:italic">📅 <strong>Coming soon:</strong> Last top prize claim date, tickets sold since last claim, and average daily redemption rate. These require historical tracking and will be added in a future update.</span>`);
+      // Paragraph 4: Real historical tracking (last claim, tickets sold since, redemption rate)
+      const fmtDate = iso => {
+        if (!iso) return '';
+        const d = new Date(iso + 'T12:00:00');
+        return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      };
+      if (g.avg_daily_redemption_rate == null) {
+        paras.push(`<span style="color:var(--text3);font-style:italic">📅 We're still building up tracking history for this game (started ${fmtDate(g.tracking_started)}) — check back soon for claim-date and redemption-rate stats.</span>`);
+      } else {
+        const rateText = `Tickets have sold at an average of <span class="highlight">${g.avg_daily_redemption_rate.toLocaleString()} per day</span> since we started tracking on ${fmtDate(g.tracking_started)} (${g.history_days_tracked} days of data).`;
+        if (g.last_top_prize_claim_date) {
+          const soldSince = g.tickets_sold_since_claim != null ? `<strong>~${g.tickets_sold_since_claim.toLocaleString()} tickets</strong> have sold` : 'tickets have continued selling';
+          paras.push(`<strong>Last top prize claimed:</strong> ${fmtDate(g.last_top_prize_claim_date)}. Since then, ${soldSince}. ${rateText}`);
+        } else if (g.claimed_before_tracking) {
+          paras.push(`<strong>Top prize claim history:</strong> at least one was claimed before we started tracking this game — we can't pin an exact date for that one. ${rateText}`);
+        } else {
+          paras.push(`<strong>Top prize claim history:</strong> none have been claimed since we started tracking — all ${g.top_prize_printed || ''} remain. ${rateText}`);
+        }
+      }
 
       // ── Stats grid ────────────────────────────────────
       const statsHtml = `
@@ -824,7 +841,12 @@
           </div>
           <div class="as-item">
             <div class="as-label">Last Claim Date</div>
-            <div class="as-value muted">Coming soon</div>
+            <div class="as-value ${g.last_top_prize_claim_date ? '' : 'muted'}">${
+              g.last_top_prize_claim_date ? fmtDate(g.last_top_prize_claim_date)
+              : g.claimed_before_tracking ? 'Before ' + fmtDate(g.tracking_started)
+              : g.avg_daily_redemption_rate != null ? 'None yet tracked'
+              : 'Building history…'
+            }</div>
           </div>
         </div>`;
 

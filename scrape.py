@@ -1,7 +1,17 @@
 """
-FL Scratch Ranks — Scraper v1.3.3
+FL Scratch Ranks — Scraper v1.4.0
 ====================================
 Changelog:
+  v1.4.0 - Real Stage 2: history.json now accumulates one entry per
+           game per day (top_prize_remaining, total_tickets_remaining),
+           appended forever rather than overwritten. From that, each
+           active game gets last_top_prize_claim_date,
+           tickets_sold_since_claim, and avg_daily_redemption_rate —
+           the exact three stats the site's own "Coming soon" note had
+           been promising. Backfilled retroactively by mining 49 days
+           of prior git history for games.json (back to 2026-07-16),
+           so this launches with real data on day one instead of
+           starting from zero.
   v1.3.3 - The scraper was already parsing BOTH the sales-end date and
            the later redemption deadline from the games-ending page, but
            only ever kept the sales-end date — redeem_end was computed
@@ -64,8 +74,10 @@ ENDING_URL  = "https://floridalottery.com/games/scratch-offs/games-ending"
 DETAIL_URL  = "https://floridalottery.com/games/scratch-offs/view?id={}"
 OUTPUT_FILE = "games.json"
 ENDED_FILE  = "ended-games.json"
+HISTORY_FILE = "history.json"
+MIN_DAYS_FOR_RATE = 5  # need at least this many tracked days before the redemption-rate average is meaningful
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.3.3"
+VERSION     = "1.4.0"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
 
@@ -116,7 +128,106 @@ def load_previous_data():
     return set(), {}, {}
 
 
-def load_ended_archive():
+def load_history():
+    """The accumulating daily history log. Unlike games.json (overwritten
+    every run) or ended-games.json (one snapshot per game), this is the
+    real Stage 2 piece: one entry per game per day, appended forever,
+    which last-claim-date / tickets-sold / redemption-rate all need and
+    can't be derived from a single day-over-day diff."""
+    if os.path.exists(HISTORY_FILE):
+        try:
+            with open(HISTORY_FILE) as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+
+def append_today_to_history(history, all_games, today_str):
+    """Adds one entry per active game for today, skipping games that
+    already have a same-day entry (so re-running the scraper twice in
+    one day doesn't create duplicate/noisy data points)."""
+    added = 0
+    for g in all_games:
+        key = str(g["game_number"])
+        entries = history.setdefault(key, [])
+        if entries and entries[-1]["date"] == today_str:
+            continue  # already recorded today
+        tiers = g.get("prize_tiers") or []
+        total_remaining = sum(t.get("remaining", 0) or 0 for t in tiers)
+        odds = g.get("overall_odds") or 0
+        total_tickets = round(total_remaining * odds) if odds else None
+        entries.append({
+            "date": today_str,
+            "top_prize_remaining": g.get("top_prize_remaining"),
+            "top_prize_printed": g.get("top_prize_printed"),
+            "total_tickets_remaining": total_tickets,
+        })
+        added += 1
+    print(f"  Appended today's entry for {added} games to history.json ({len(history)} games tracked total).")
+    return history
+
+
+def compute_history_stats(entries, top_prize_printed):
+    """Derives last-claim-date, tickets-sold-since-claim, and average
+    daily redemption rate from a game's accumulated daily entries.
+    Needs real history, not just yesterday-vs-today — that's the whole
+    point of tracking it at all."""
+    if not entries or len(entries) < 2:
+        return {
+            "last_top_prize_claim_date": None,
+            "claimed_before_tracking": None,
+            "tracking_started": entries[0]["date"] if entries else None,
+            "tickets_sold_since_claim": None,
+            "avg_daily_redemption_rate": None,
+            "history_days_tracked": len(entries),
+        }
+
+    first_entry = entries[0]
+    today_entry = entries[-1]
+
+    claim_date = None
+    for i in range(1, len(entries)):
+        prev_r, cur_r = entries[i - 1]["top_prize_remaining"], entries[i]["top_prize_remaining"]
+        if prev_r is not None and cur_r is not None and cur_r < prev_r:
+            claim_date = entries[i]["date"]  # keeps overwriting -> ends as the MOST RECENT claim in window
+
+    tickets_sold_since_claim = None
+    if claim_date:
+        claim_entry = next(e for e in entries if e["date"] == claim_date)
+        if claim_entry["total_tickets_remaining"] is not None and today_entry["total_tickets_remaining"] is not None:
+            tickets_sold_since_claim = claim_entry["total_tickets_remaining"] - today_entry["total_tickets_remaining"]
+
+    claimed_before_tracking = False
+    if claim_date is None and first_entry["top_prize_remaining"] is not None and top_prize_printed is not None:
+        claimed_before_tracking = (top_prize_printed - first_entry["top_prize_remaining"]) > 0
+
+    avg_rate = None
+    if len(entries) >= MIN_DAYS_FOR_RATE:
+        d0 = datetime.strptime(first_entry["date"], "%Y-%m-%d")
+        d1 = datetime.strptime(today_entry["date"], "%Y-%m-%d")
+        days_spanned = (d1 - d0).days
+        if days_spanned > 0 and first_entry["total_tickets_remaining"] is not None and today_entry["total_tickets_remaining"] is not None:
+            total_sold = first_entry["total_tickets_remaining"] - today_entry["total_tickets_remaining"]
+            avg_rate = round(total_sold / days_spanned)
+
+    return {
+        "last_top_prize_claim_date": claim_date,
+        "claimed_before_tracking": claimed_before_tracking,
+        "tracking_started": first_entry["date"],
+        "tickets_sold_since_claim": tickets_sold_since_claim,
+        "avg_daily_redemption_rate": avg_rate,
+        "history_days_tracked": len(entries),
+    }
+
+
+def save_history(history):
+    with open(HISTORY_FILE, "w") as f:
+        json.dump(history, f)
+    print(f"  Saved history.json ({len(history)} games).")
+
+
+
     paths = [ENDED_FILE, "../website/ended-games.json"]
     for path in paths:
         if os.path.exists(path):
@@ -509,6 +620,15 @@ def run():
     all_games.sort(key=lambda g: g["expected_value"] if g["expected_value"] is not None else -1, reverse=True)
     for i, g in enumerate(all_games, 1):
         g["rank"] = i
+
+    print("\n[Step 3] Updating history.json and computing derived stats...")
+    today_str = build_time.strftime("%Y-%m-%d")
+    history = load_history()
+    history = append_today_to_history(history, all_games, today_str)
+    for g in all_games:
+        stats = compute_history_stats(history.get(str(g["game_number"]), []), g.get("top_prize_printed"))
+        g.update(stats)
+    save_history(history)
 
     mo   = build_time.month
     dy   = build_time.day
