@@ -243,6 +243,22 @@ def save_history(history):
     return []
 
 
+def load_ended_archive():
+    paths = [ENDED_FILE, "../website/ended-games.json"]
+    for path in paths:
+        if os.path.exists(path):
+            try:
+                with open(path) as f:
+                    data = json.load(f)
+                games = data.get("games", [])
+                print(f"  Loaded {len(games)} existing ended-game records.")
+                return games
+            except Exception:
+                pass
+    print("  No previous ended-games.json found — starting fresh.")
+    return []
+
+
 def archive_ended_games(previous_ids, current_ids, previous_full, expired_ids_str, ending_data, build_time):
     """Any game we were tracking as active last run that is NOT in this
     run's active list gets its last known snapshot frozen into the
