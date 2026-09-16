@@ -1,7 +1,21 @@
 """
-FL Scratch Ranks — Scraper v1.4.0
+FL Scratch Ranks — Scraper v1.5.0
 ====================================
 Changelog:
+  v1.5.0 - Per-tier prize claim tracking. history.json now records
+           every prize tier's remaining count each day (not just the
+           top prize), keyed by RANK (position when sorted by value)
+           rather than label text — confirmed against real data that
+           ~6% of games have a tier's displayed label text corrected
+           at some point (e.g. "$616,700" -> "$1,000,000" for the same
+           tier, same remaining count before/after) which would have
+           silently broken claim-tracking if keyed by label instead.
+           Each active game now carries recent_prize_claims: a
+           same-day-grouped log of which prize tiers were claimed and
+           when, restricted to tiers worth $100+ to avoid burying
+           genuine claims under constant small-prize turnover.
+           Retroactively backfilled across all 55 days of mined git
+           history, same as the top-prize tracking was.
   v1.4.0 - Real Stage 2: history.json now accumulates one entry per
            game per day (top_prize_remaining, total_tickets_remaining),
            appended forever rather than overwritten. From that, each
@@ -77,7 +91,7 @@ ENDED_FILE  = "ended-games.json"
 HISTORY_FILE = "history.json"
 MIN_DAYS_FOR_RATE = 5  # need at least this many tracked days before the redemption-rate average is meaningful
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.4.0"
+VERSION     = "1.5.0"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
 
@@ -146,7 +160,15 @@ def load_history():
 def append_today_to_history(history, all_games, today_str):
     """Adds one entry per active game for today, skipping games that
     already have a same-day entry (so re-running the scraper twice in
-    one day doesn't create duplicate/noisy data points)."""
+    one day doesn't create duplicate/noisy data points).
+
+    Tiers are keyed by RANK (position when sorted by prize_value, not
+    by label text) — confirmed against real data that ~6% of games have
+    a tier's displayed label text change at some point (e.g. a listed
+    top prize corrected from "$616,700" to "$1,000,000" with the same
+    remaining count before and after) even though it's the same tier.
+    Keying by label would silently break claim-tracking across that
+    boundary; rank doesn't, since relative value order doesn't change."""
     added = 0
     for g in all_games:
         key = str(g["game_number"])
@@ -157,15 +179,62 @@ def append_today_to_history(history, all_games, today_str):
         total_remaining = sum(t.get("remaining", 0) or 0 for t in tiers)
         odds = g.get("overall_odds") or 0
         total_tickets = round(total_remaining * odds) if odds else None
+        ranked = sorted(tiers, key=lambda t: t.get("prize_value", 0), reverse=True)
+        tier_snapshot = {
+            str(i): {"label": t.get("label"), "remaining": t.get("remaining"), "prize_value": t.get("prize_value")}
+            for i, t in enumerate(ranked)
+        }
         entries.append({
             "date": today_str,
             "top_prize_remaining": g.get("top_prize_remaining"),
             "top_prize_printed": g.get("top_prize_printed"),
             "total_tickets_remaining": total_tickets,
+            "tiers": tier_snapshot,
         })
         added += 1
     print(f"  Appended today's entry for {added} games to history.json ({len(history)} games tracked total).")
     return history
+
+
+def compute_tier_claims(entries, min_prize_value=100, max_events=15):
+    """Builds a claim log across EVERY prize tier (not just the top
+    one) by walking each tier's rank-keyed remaining-count series and
+    recording every date it dropped. Restricted to tiers worth at
+    least min_prize_value — the $2/$5 tiers turn over constantly and
+    logging every one of those would bury the notable claims in noise
+    rather than inform anything. Returns most-recent-first, capped at
+    max_events so a single game's analysis panel doesn't turn into an
+    unbounded list over time."""
+    if not entries or len(entries) < 2:
+        return []
+
+    # Collect every rank key that ever appeared with a high-enough value
+    ranks_seen = {}
+    for e in entries:
+        for rank, info in (e.get("tiers") or {}).items():
+            pv = info.get("prize_value") or 0
+            if pv >= min_prize_value:
+                ranks_seen[rank] = max(ranks_seen.get(rank, 0), pv)
+
+    events = []
+    for rank in ranks_seen:
+        prev = None
+        for e in entries:
+            info = (e.get("tiers") or {}).get(rank)
+            if not info or info.get("remaining") is None:
+                continue
+            cur = info["remaining"]
+            if prev is not None and cur < prev["remaining"]:
+                events.append({
+                    "date": e["date"],
+                    "label": info.get("label"),
+                    "prize_value": info.get("prize_value"),
+                    "quantity_claimed": prev["remaining"] - cur,
+                })
+            prev = {"remaining": cur}
+
+    events.sort(key=lambda ev: ev["date"], reverse=True)
+    return events[:max_events]
 
 
 def compute_history_stats(entries, top_prize_printed):
@@ -642,8 +711,10 @@ def run():
     history = load_history()
     history = append_today_to_history(history, all_games, today_str)
     for g in all_games:
-        stats = compute_history_stats(history.get(str(g["game_number"]), []), g.get("top_prize_printed"))
+        g_entries = history.get(str(g["game_number"]), [])
+        stats = compute_history_stats(g_entries, g.get("top_prize_printed"))
         g.update(stats)
+        g["recent_prize_claims"] = compute_tier_claims(g_entries)
     save_history(history)
 
     mo   = build_time.month

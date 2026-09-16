@@ -25,7 +25,7 @@
       --border:     rgba(0,0,0,0.1);
       --text:       #111110;
       --text2:      #44433f;
-      --text3:      #88867f;
+      --text3:      #5f5e57;
       --radius:     14px;
       --radius-sm:  8px;
       --shadow:     0 2px 8px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
@@ -349,6 +349,21 @@
     .analysis-summary .highlight {
       color: var(--green); font-weight: 700;
     }
+    .claims-list {
+      background: var(--bg); border-radius: var(--radius-sm);
+      border: 1px solid var(--border); padding: 10px 14px;
+      max-height: 180px; overflow-y: auto;
+    }
+    .claim-row {
+      font-size: 12.5px; color: var(--text2); line-height: 1.7;
+      padding: 3px 0; border-bottom: 1px solid var(--border);
+    }
+    .claim-row:last-child { border-bottom: none; }
+    .claim-row .claim-date {
+      color: var(--text3); font-weight: 700; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .claim-row .highlight { color: var(--green); font-weight: 700; }
     .analysis-summary .highlight.gold { color: var(--gold); }
     .analysis-summary .highlight.red  { color: var(--red); }
 
@@ -850,6 +865,28 @@
           </div>
         </div>`;
 
+      // ── Recent prize claims (all tiers, not just top) ──
+      let claimsHtml = '';
+      if (g.recent_prize_claims && g.recent_prize_claims.length) {
+        // Group same-day claims across different tiers into one line
+        const byDate = {};
+        for (const c of g.recent_prize_claims) {
+          (byDate[c.date] = byDate[c.date] || []).push(c);
+        }
+        const rows = Object.keys(byDate).sort().reverse().map(date => {
+          const parts = byDate[date]
+            .sort((a, b) => b.prize_value - a.prize_value)
+            .map(c => `${c.quantity_claimed}× <span class="highlight">${c.label}</span>`)
+            .join(', ');
+          return `<div class="claim-row"><span class="claim-date">${fmtDate(date)}</span> — ${parts} claimed</div>`;
+        }).join('');
+        claimsHtml = `
+        <div class="analysis-wrap">
+          <div class="analysis-title">🏆 Recent Prize Claims</div>
+          <div class="claims-list">${rows}</div>
+        </div>`;
+      }
+
       return `
         <div class="analysis-wrap">
           <div class="analysis-title">📊 Game Analysis</div>
@@ -857,7 +894,8 @@
             ${paras.map(p => `<p>${p}</p>`).join('')}
           </div>
           ${statsHtml}
-        </div>`;
+        </div>
+        ${claimsHtml}`;
     }
 
     // ── Render ────────────────────────────────────────
@@ -994,6 +1032,17 @@
       panel.classList.add('open');
       if (icon) icon.className = 'ti ti-chevron-up';
       if (btn && btn.childNodes[1]) btn.childNodes[1].textContent = ' Hide analysis';
+
+      // Force the browser to actually show the TOP of what just opened.
+      // Without this, closing one panel above the fold while opening
+      // another at the same time can trigger the browser's automatic
+      // scroll-anchoring to overcorrect, landing on the panel's bottom
+      // edge instead of its start. Wait a frame so the layout shift
+      // from both changes has actually settled before we scroll.
+      requestAnimationFrame(() => {
+        const card = document.getElementById('card-'+num);
+        (card || panel).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
 
     function toggleDetail(num, e) {
