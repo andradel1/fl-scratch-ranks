@@ -1,8 +1,8 @@
 {
-  "version": "1.4.0",
-  "build_timestamp": "2026-09-15T11:23:32.728023-04:00",
-  "last_updated": "2026-09-15T11:23:32.728023-04:00",
-  "last_updated_display": "9.15.26 11am",
+  "version": "1.5.0",
+  "build_timestamp": "2026-09-15T21:27:55.249180-04:00",
+  "last_updated": "2026-09-15T21:27:55.249180-04:00",
+  "last_updated_display": "9.15.26 9pm",
   "total_active_games": 65,
   "new_games_count": 0,
   "retiring_games_count": 0,
@@ -94,7 +94,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.9318,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -107,7 +107,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 3617,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1555,
@@ -178,7 +179,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8861,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-04",
       "health_label": "excellent",
@@ -191,7 +192,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 10042,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1590,
@@ -262,7 +264,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8254,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-03",
       "health_label": "excellent",
@@ -275,7 +277,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 22682,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1627,
@@ -359,7 +362,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 41253,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1634,
@@ -442,7 +446,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8004,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -455,7 +459,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 46873,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1554,
@@ -568,7 +573,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7941,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -581,7 +586,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 6537,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1640,
@@ -682,7 +688,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7906,
-      "ev_change": 0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -695,7 +701,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 1461082,
       "avg_daily_redemption_rate": 55703,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1604,
@@ -761,7 +768,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 57691,
       "avg_daily_redemption_rate": 24160,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1642,
@@ -827,7 +835,8 @@
       "tracking_started": "2026-08-10",
       "tickets_sold_since_claim": 107011,
       "avg_daily_redemption_rate": 47882,
-      "history_days_tracked": 32
+      "history_days_tracked": 32,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1596,
@@ -922,7 +931,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7778,
-      "ev_change": 0.0006,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -935,7 +944,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 4986,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1553,
@@ -1030,7 +1040,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7769,
-      "ev_change": -0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -1043,7 +1053,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 6324,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1594,
@@ -1126,7 +1137,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7746,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -1139,7 +1150,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 12814,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1639,
@@ -1228,7 +1240,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7646,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -1241,7 +1253,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 2437859,
       "avg_daily_redemption_rate": 70730,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 5063,
@@ -1342,7 +1355,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7644,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -1355,7 +1368,8 @@
       "tracking_started": "2026-08-10",
       "tickets_sold_since_claim": 1261272,
       "avg_daily_redemption_rate": 80831,
-      "history_days_tracked": 32
+      "history_days_tracked": 32,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1613,
@@ -1469,7 +1483,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 2358,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1622,
@@ -1577,7 +1592,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": -15652294,
       "avg_daily_redemption_rate": -245492,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1630,
@@ -1672,7 +1688,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7584,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -1685,7 +1701,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 1725391,
       "avg_daily_redemption_rate": 44779,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1608,
@@ -1793,7 +1810,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 124719,
       "avg_daily_redemption_rate": 26008,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1607,
@@ -1828,7 +1846,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7497,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -1841,7 +1859,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 0,
       "avg_daily_redemption_rate": 61348,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1562,
@@ -1943,7 +1962,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 34697,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1518,
@@ -2057,7 +2077,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 110640,
       "avg_daily_redemption_rate": 2362,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1618,
@@ -2146,7 +2167,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7366,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -2159,7 +2180,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 30346,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1623,
@@ -2273,7 +2295,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 203964,
       "avg_daily_redemption_rate": 42389,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1635,
@@ -2374,7 +2397,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7316,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -2387,7 +2410,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 18259,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 5059,
@@ -2501,7 +2525,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 2183,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1621,
@@ -2609,7 +2634,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": -30306935,
       "avg_daily_redemption_rate": -463731,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1638,
@@ -2704,7 +2730,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7121,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -2717,7 +2743,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 3231428,
       "avg_daily_redemption_rate": 96327,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1527,
@@ -2812,7 +2839,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7109,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -2825,7 +2852,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 6231,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1641,
@@ -2914,7 +2942,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7108,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-09",
       "health_label": "excellent",
@@ -2927,7 +2955,8 @@
       "tracking_started": "2026-08-10",
       "tickets_sold_since_claim": 591325,
       "avg_daily_redemption_rate": 143502,
-      "history_days_tracked": 32
+      "history_days_tracked": 32,
+      "recent_prize_claims": []
     },
     {
       "game_number": 5055,
@@ -3035,7 +3064,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 2223,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1626,
@@ -3076,7 +3106,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7039,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -3089,7 +3119,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 0,
       "avg_daily_redemption_rate": 43317,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1633,
@@ -3184,7 +3215,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6959,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -3197,7 +3228,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 1211659,
       "avg_daily_redemption_rate": 51911,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1539,
@@ -3305,7 +3337,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 14153,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 5027,
@@ -3395,7 +3428,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 118526,
       "avg_daily_redemption_rate": 3160,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1617,
@@ -3550,7 +3584,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.692,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -3563,7 +3597,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 25080,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1632,
@@ -3664,7 +3699,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6906,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -3677,7 +3712,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 68694,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1628,
@@ -3754,7 +3790,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6889,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -3767,7 +3803,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 1906761,
       "avg_daily_redemption_rate": 33642,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1637,
@@ -3844,7 +3881,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6852,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-04",
       "health_label": "excellent",
@@ -3857,7 +3894,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 753471,
       "avg_daily_redemption_rate": 83018,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1593,
@@ -3965,7 +4003,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 3692,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1587,
@@ -4024,7 +4063,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6816,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -4037,7 +4076,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 6122,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1591,
@@ -4126,7 +4166,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6812,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-02",
       "health_label": "good",
@@ -4139,7 +4179,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 63877,
       "avg_daily_redemption_rate": 4759,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1605,
@@ -4240,7 +4281,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.676,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-02",
       "health_label": "good",
@@ -4253,7 +4294,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 339537,
       "avg_daily_redemption_rate": 25105,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1581,
@@ -4355,7 +4397,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 3876,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1524,
@@ -4444,7 +4487,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6707,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -4457,7 +4500,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 2263,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1569,
@@ -4565,7 +4609,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 5630,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1601,
@@ -4667,7 +4712,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 10298,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 5057,
@@ -4769,7 +4815,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 2798,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1616,
@@ -4882,7 +4929,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6599,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -4895,7 +4942,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 1996754,
       "avg_daily_redemption_rate": 51653,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1602,
@@ -4990,7 +5038,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6536,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -5003,7 +5051,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 7785,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1526,
@@ -5080,7 +5129,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.65,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-05",
       "health_label": "low",
@@ -5093,7 +5142,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 266092,
       "avg_daily_redemption_rate": 21497,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1631,
@@ -5188,7 +5238,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6477,
-      "ev_change": -0.0007,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-12",
       "health_label": "good",
@@ -5201,7 +5251,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 98632,
       "avg_daily_redemption_rate": 43540,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1566,
@@ -5290,7 +5341,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6349,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -5303,7 +5354,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 9476,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1557,
@@ -5398,7 +5450,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6324,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -5411,7 +5463,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 5071,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1629,
@@ -5488,7 +5541,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6278,
-      "ev_change": -0.0008,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -5501,7 +5554,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 34203,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 5060,
@@ -5584,7 +5638,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6245,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -5597,7 +5651,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 2494,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1600,
@@ -5680,7 +5735,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6222,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -5693,7 +5748,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 144239,
       "avg_daily_redemption_rate": 15574,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1615,
@@ -5788,7 +5844,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6209,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -5801,7 +5857,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 5901,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1636,
@@ -5878,7 +5935,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.615,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -5891,7 +5948,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 979004,
       "avg_daily_redemption_rate": 80495,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1567,
@@ -5980,7 +6038,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6145,
-      "ev_change": -0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -5993,7 +6051,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 10116,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1619,
@@ -6070,7 +6129,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.614,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -6083,7 +6142,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 1366787,
       "avg_daily_redemption_rate": -326576,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1582,
@@ -6172,7 +6232,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6129,
-      "ev_change": -0.0006,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-09",
       "health_label": "none",
@@ -6185,7 +6245,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 9361,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1552,
@@ -6275,7 +6336,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
       "avg_daily_redemption_rate": 3763,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1620,
@@ -6352,7 +6414,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6015,
-      "ev_change": -0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -6365,7 +6427,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 950578,
       "avg_daily_redemption_rate": 26878,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1583,
@@ -6448,7 +6511,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.5873,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -6461,7 +6524,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 437546,
       "avg_daily_redemption_rate": 34761,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     },
     {
       "game_number": 1599,
@@ -6544,7 +6608,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.5672,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -6557,7 +6621,8 @@
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 432379,
       "avg_daily_redemption_rate": 10681,
-      "history_days_tracked": 55
+      "history_days_tracked": 55,
+      "recent_prize_claims": []
     }
   ]
 }
