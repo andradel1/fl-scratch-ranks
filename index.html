@@ -41,7 +41,7 @@
 
     /* ── Header ───────────────────────────────────────── */
     .header {
-      background: linear-gradient(135deg, #0a3d2b 0%, #0f5c3e 60%, #1a7a52 100%);
+      background: linear-gradient(135deg, #0d4a35 0%, #117d4c 55%, #0e8f56 100%);
       color: white;
     }
     .header-top {
@@ -191,6 +191,11 @@
       overflow: hidden; cursor: pointer; transition: all 0.15s; position: relative;
     }
     .game-card:hover { border-color: var(--green); box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+    /* An open card claims the full grid row instead of staying boxed
+       into one column — otherwise, in the 2-column layout, an open
+       (tall) card sits next to its still-short neighbor and the row
+       stretches to match, leaving the neighbor looking broken. */
+    .game-card.card-open { grid-column: 1 / -1; }
     .game-card.rank1 { border-color: #f59e0b; border-width: 2px; }
     .game-card.rank2 { border-color: #9ca3af; border-width: 2px; }
     .game-card::before {
@@ -489,6 +494,7 @@
       <div class="header-meta">
         <a href="/learn.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;">❓ How it works</a>
         <a href="/ended.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;">📜 Ended Games</a>
+        <a href="/winnings.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;">🏆 My Winnings</a>
         <div class="live-dot"></div>
         <span id="updated-text" style="font-size:10px;color:rgba(255,255,255,0.55);margin-left:5px">Loading…</span>
       </div>
@@ -793,6 +799,12 @@
         paras.push(`With an EV score of <span class="highlight red">${score}</span>, this game has <strong>below-average value</strong> compared to other active Florida games right now. You statistically get back <span class="highlight red">${fmtCurrency(ev)}</span> per dollar spent on average.`);
       }
 
+      // Paragraph 1b: why the score moved, if it did
+      if (g.ev_direction && g.ev_change_reason) {
+        const arrow = g.ev_direction === 'up' ? '📈' : '📉';
+        paras.push(`${arrow} ${g.ev_change_reason}`);
+      }
+
       // Paragraph 2: Tickets and prize pool
       if (estTickets && costAllTickets) {
         const diffText = prizeDiff >= 0
@@ -978,7 +990,7 @@
             <div class="card-stats">
               <div class="cs">
                 <div class="cs-label">EV Score</div>
-                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ' <span style="color:#16a34a;font-size:13px">▲</span>' : g.ev_direction === 'down' ? ' <span style="color:#dc2626;font-size:13px">▼</span>' : ''}</div>
+                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ` <span style="color:#16a34a;font-size:13px;cursor:help" title="${g.ev_change_reason||''}">▲</span>` : g.ev_direction === 'down' ? ` <span style="color:#dc2626;font-size:13px;cursor:help" title="${g.ev_change_reason||''}">▼</span>` : ''}</div>
                 <div class="cs-sub">out of 100</div>
                 ${g.ev_direction && g.ev_change_date ? `<div class="cs-change">since ${fmtShortDate(g.ev_change_date)}</div>` : ''}
               </div>
@@ -1029,8 +1041,10 @@
       const panel = document.getElementById('panel-'+num);
       const icon  = document.getElementById('icon-'+num);
       const btn   = document.getElementById('btn-'+num);
+      const card  = document.getElementById('card-'+num);
       if (!panel) return;
       panel.classList.remove('open');
+      if (card) card.classList.remove('card-open');
       if (icon) icon.className = 'ti ti-chevron-down';
       if (btn && btn.childNodes[1]) btn.childNodes[1].textContent = ' Analysis & prizes';
     }
@@ -1039,8 +1053,10 @@
       const panel = document.getElementById('panel-'+num);
       const icon  = document.getElementById('icon-'+num);
       const btn   = document.getElementById('btn-'+num);
+      const card  = document.getElementById('card-'+num);
       if (!panel) return;
       panel.classList.add('open');
+      if (card) card.classList.add('card-open');
       if (icon) icon.className = 'ti ti-chevron-up';
       if (btn && btn.childNodes[1]) btn.childNodes[1].textContent = ' Hide analysis';
 

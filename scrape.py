@@ -1,7 +1,12 @@
 """
-FL Scratch Ranks — Scraper v1.5.0
+FL Scratch Ranks — Scraper v1.6.0
 ====================================
 Changelog:
+  v1.6.0 - Each game's EV up/down arrow now carries ev_change_reason, a
+           short data-grounded explanation using the claims already in
+           recent_prize_claims: names the specific prize claimed if the
+           score dropped, or notes that ticket sales outpaced claims if
+           it rose. No more unexplained arrows.
   v1.5.0 - Per-tier prize claim tracking. history.json now records
            every prize tier's remaining count each day (not just the
            top prize), keyed by RANK (position when sorted by value)
@@ -91,7 +96,7 @@ ENDED_FILE  = "ended-games.json"
 HISTORY_FILE = "history.json"
 MIN_DAYS_FOR_RATE = 5  # need at least this many tracked days before the redemption-rate average is meaningful
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.5.0"
+VERSION     = "1.6.0"
 
 EASTERN = timezone(timedelta(hours=-4))  # EDT
 
@@ -235,6 +240,31 @@ def compute_tier_claims(entries, min_prize_value=100, max_events=15):
 
     events.sort(key=lambda ev: ev["date"], reverse=True)
     return events[:max_events]
+
+
+def explain_ev_change(g):
+    """Generates a short, data-grounded reason the EV score moved,
+    using recent_prize_claims and ev_change_date (both already computed
+    on this game) rather than leaving the up/down arrow unexplained.
+    Returns None when there's nothing to say (no persisted direction)."""
+    direction = g.get("ev_direction")
+    change_date = g.get("ev_change_date")
+    if not direction or not change_date:
+        return None
+
+    claims = g.get("recent_prize_claims") or []
+    relevant = [c for c in claims if c["date"] >= change_date]
+
+    if direction == "down":
+        if relevant:
+            top = max(relevant, key=lambda c: c.get("prize_value") or 0)
+            extra = f" (plus {len(relevant)-1} other claim{'s' if len(relevant)-1 != 1 else ''})" if len(relevant) > 1 else ""
+            return f"A {top['label']} prize was claimed{extra} since {change_date} — that pulled the score down."
+        return f"Score dipped since {change_date}, though no single large claim stands out — likely several smaller claims adding up."
+    else:
+        if relevant:
+            return f"Some prizes were claimed since {change_date}, but ticket sales outpaced it — the remaining pool still got relatively richer."
+        return f"No notable prize claims since {change_date} — as tickets keep selling, the remaining prizes are split among fewer tickets, pushing the score up."
 
 
 def compute_history_stats(entries, top_prize_printed):
@@ -715,6 +745,7 @@ def run():
         stats = compute_history_stats(g_entries, g.get("top_prize_printed"))
         g.update(stats)
         g["recent_prize_claims"] = compute_tier_claims(g_entries)
+        g["ev_change_reason"] = explain_ev_change(g)
     save_history(history)
 
     mo   = build_time.month
