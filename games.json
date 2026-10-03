@@ -1,7 +1,7 @@
 {
-  "version": "1.5.0",
-  "build_timestamp": "2026-10-03T11:01:40.360953-04:00",
-  "last_updated": "2026-10-03T11:01:40.360953-04:00",
+  "version": "1.6.0",
+  "build_timestamp": "2026-10-03T11:26:00.826337-04:00",
+  "last_updated": "2026-10-03T11:26:00.826337-04:00",
   "last_updated_display": "10.3.26 11am",
   "total_active_games": 70,
   "new_games_count": 0,
@@ -199,7 +199,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1555,
@@ -270,9 +271,9 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8867,
-      "ev_change": -0.0029,
-      "ev_direction": "down",
-      "ev_change_date": "2026-10-03",
+      "ev_change": 0.0,
+      "ev_direction": null,
+      "ev_change_date": null,
       "health_label": "excellent",
       "top_prize_value": 25000000.0,
       "top_prize_remaining": 1,
@@ -375,7 +376,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 200
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1590,
@@ -446,7 +448,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8262,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-22",
       "health_label": "excellent",
@@ -551,7 +553,8 @@
           "prize_value": 10000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": "A $50,000 prize was claimed (plus 14 other claims) since 2026-09-22 \u2014 that pulled the score down."
     },
     {
       "game_number": 1627,
@@ -622,7 +625,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8065,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-19",
       "health_label": "excellent",
@@ -727,7 +730,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 826
         }
-      ]
+      ],
+      "ev_change_reason": "A $20,000 prize was claimed (plus 14 other claims) since 2026-09-19 \u2014 that pulled the score down."
     },
     {
       "game_number": 1634,
@@ -810,7 +814,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8054,
-      "ev_change": 0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -915,7 +919,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 171
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1647,
@@ -1010,7 +1015,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8037,
-      "ev_change": 0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -1115,7 +1120,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 443
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1646,
@@ -1216,9 +1222,9 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.795,
-      "ev_change": 0.0011,
-      "ev_direction": "up",
-      "ev_change_date": "2026-10-03",
+      "ev_change": 0.0,
+      "ev_direction": null,
+      "ev_change_date": null,
       "health_label": "excellent",
       "top_prize_value": 2000000.0,
       "top_prize_remaining": 6,
@@ -1321,7 +1327,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 213
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1554,
@@ -1434,9 +1441,9 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7921,
-      "ev_change": -0.0054,
-      "ev_direction": "down",
-      "ev_change_date": "2026-10-03",
+      "ev_change": 0.0,
+      "ev_direction": null,
+      "ev_change_date": null,
       "health_label": "low",
       "top_prize_value": 2000000.0,
       "top_prize_remaining": 1,
@@ -1539,7 +1546,8 @@
           "prize_value": 150.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1604,
@@ -1697,7 +1705,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 3811
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1642,
@@ -1855,7 +1864,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 1071
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1596,
@@ -1950,7 +1960,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7831,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -2055,7 +2065,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 5
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1553,
@@ -2150,7 +2161,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7794,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -2255,7 +2266,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1623,
@@ -2356,7 +2368,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7768,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -2461,7 +2473,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 7
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1594,
@@ -2544,7 +2557,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.776,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -2649,7 +2662,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1640,
@@ -2750,7 +2764,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7701,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-26",
       "health_label": "excellent",
@@ -2855,7 +2869,8 @@
           "prize_value": 5000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": "A $10,000 prize was claimed (plus 14 other claims) since 2026-09-26 \u2014 that pulled the score down."
     },
     {
       "game_number": 5063,
@@ -2956,7 +2971,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7688,
-      "ev_change": 0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -3061,7 +3076,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 15
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1639,
@@ -3150,7 +3166,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.766,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -3255,7 +3271,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 9
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1613,
@@ -3461,7 +3478,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 7
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1630,
@@ -3556,7 +3574,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7622,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -3661,7 +3679,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 15
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1622,
@@ -3756,7 +3775,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7595,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -3861,7 +3880,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 272
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1608,
@@ -3956,7 +3976,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.75,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -4061,7 +4081,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 129
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1607,
@@ -4201,7 +4222,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 65
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1562,
@@ -4290,7 +4312,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7475,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -4395,7 +4417,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 139
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1518,
@@ -4601,7 +4624,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 2
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1618,
@@ -4795,7 +4819,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 39
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1645,
@@ -4890,7 +4915,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7365,
-      "ev_change": 0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -4995,7 +5020,8 @@
           "prize_value": 5000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 5059,
@@ -5096,7 +5122,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.731,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -5201,7 +5227,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1641,
@@ -5290,7 +5317,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7188,
-      "ev_change": 0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -5395,7 +5422,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 108
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1621,
@@ -5490,7 +5518,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7141,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -5595,7 +5623,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 208
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1638,
@@ -5690,7 +5719,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7127,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -5795,7 +5824,8 @@
           "prize_value": 2000.0,
           "quantity_claimed": 4
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 5055,
@@ -5995,7 +6025,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 4
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1527,
@@ -6195,7 +6226,8 @@
           "prize_value": 2000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1635,
@@ -6296,7 +6328,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7107,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-29",
       "health_label": "excellent",
@@ -6401,7 +6433,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 10
         }
-      ]
+      ],
+      "ev_change_reason": "A $5,000 prize was claimed (plus 14 other claims) since 2026-09-29 \u2014 that pulled the score down."
     },
     {
       "game_number": 1626,
@@ -6442,7 +6475,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7038,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -6547,7 +6580,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 8
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1633,
@@ -6642,7 +6676,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6981,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -6747,7 +6781,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 2
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 5027,
@@ -6929,7 +6964,8 @@
           "prize_value": 400.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1644,
@@ -7024,7 +7060,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6931,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -7129,7 +7165,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 105
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1617,
@@ -7389,7 +7426,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 32
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1628,
@@ -7466,7 +7504,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6891,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -7571,7 +7609,8 @@
           "prize_value": 125.0,
           "quantity_claimed": 20
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1637,
@@ -7648,9 +7687,9 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6831,
-      "ev_change": -0.0018,
-      "ev_direction": "down",
-      "ev_change_date": "2026-10-03",
+      "ev_change": 0.0,
+      "ev_direction": null,
+      "ev_change_date": null,
       "health_label": "excellent",
       "top_prize_value": 50000.0,
       "top_prize_remaining": 7,
@@ -7753,7 +7792,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 63
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1587,
@@ -7812,7 +7852,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6823,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -7917,7 +7957,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 18
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1593,
@@ -8012,7 +8053,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6818,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -8117,7 +8158,8 @@
           "prize_value": 2000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1591,
@@ -8311,7 +8353,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1539,
@@ -8406,7 +8449,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6762,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -8511,7 +8554,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 43
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1605,
@@ -8717,7 +8761,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1524,
@@ -8806,7 +8851,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6719,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -8911,7 +8956,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 2
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1581,
@@ -9000,7 +9046,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6719,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -9105,7 +9151,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 7
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1601,
@@ -9194,7 +9241,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6676,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -9299,7 +9346,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 3
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 5057,
@@ -9388,7 +9436,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6669,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -9493,7 +9541,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 7
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1632,
@@ -9594,7 +9643,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6659,
-      "ev_change": -0.0007,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-26",
       "health_label": "good",
@@ -9699,7 +9748,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 2
         }
-      ]
+      ],
+      "ev_change_reason": "A $3,000 prize was claimed (plus 14 other claims) since 2026-09-26 \u2014 that pulled the score down."
     },
     {
       "game_number": 1569,
@@ -9794,7 +9844,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6644,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-26",
       "health_label": "none",
@@ -9899,7 +9949,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 4
         }
-      ]
+      ],
+      "ev_change_reason": "A $1,000 prize was claimed (plus 14 other claims) since 2026-09-26 \u2014 that pulled the score down."
     },
     {
       "game_number": 1616,
@@ -10012,7 +10063,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6555,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -10117,7 +10168,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 22
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1602,
@@ -10317,7 +10369,8 @@
           "prize_value": 1000.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1526,
@@ -10394,7 +10447,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6423,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-10-02",
       "health_label": "low",
@@ -10499,7 +10552,8 @@
           "prize_value": 400.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": "A $100,000 prize was claimed (plus 3 other claims) since 2026-10-02 \u2014 that pulled the score down."
     },
     {
       "game_number": 1631,
@@ -10594,9 +10648,9 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6364,
-      "ev_change": -0.0083,
-      "ev_direction": "down",
-      "ev_change_date": "2026-10-03",
+      "ev_change": 0.0,
+      "ev_direction": null,
+      "ev_change_date": null,
       "health_label": "none",
       "top_prize_value": 50000.0,
       "top_prize_remaining": 0,
@@ -10699,7 +10753,8 @@
           "prize_value": 400.0,
           "quantity_claimed": 4
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1566,
@@ -10893,7 +10948,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 10
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1557,
@@ -11093,7 +11149,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 5060,
@@ -11263,7 +11320,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 3
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1600,
@@ -11346,7 +11404,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6207,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -11451,7 +11509,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 37
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1643,
@@ -11528,7 +11587,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6203,
-      "ev_change": -0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -11633,7 +11692,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 23
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1615,
@@ -11728,7 +11788,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6191,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -11833,7 +11893,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 3
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1629,
@@ -11910,9 +11971,9 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6152,
-      "ev_change": -0.0012,
-      "ev_direction": "down",
-      "ev_change_date": "2026-10-03",
+      "ev_change": 0.0,
+      "ev_direction": null,
+      "ev_change_date": null,
       "health_label": "none",
       "top_prize_value": 1000000.0,
       "top_prize_remaining": 0,
@@ -12015,7 +12076,8 @@
           "prize_value": 500.0,
           "quantity_claimed": 15
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1636,
@@ -12092,7 +12154,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6135,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -12197,7 +12259,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1619,
@@ -12379,7 +12442,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1567,
@@ -12468,7 +12532,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6115,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -12573,7 +12637,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 30
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1552,
@@ -12755,7 +12820,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 8
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1582,
@@ -12844,7 +12910,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6036,
-      "ev_change": -0.0004,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-23",
       "health_label": "none",
@@ -12949,7 +13015,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 113
         }
-      ]
+      ],
+      "ev_change_reason": "A $1,000 prize was claimed (plus 14 other claims) since 2026-09-23 \u2014 that pulled the score down."
     },
     {
       "game_number": 1620,
@@ -13026,7 +13093,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.5918,
-      "ev_change": -0.0008,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -13131,7 +13198,8 @@
           "prize_value": 100.0,
           "quantity_claimed": 28
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1583,
@@ -13214,7 +13282,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.5867,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -13319,7 +13387,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 3
         }
-      ]
+      ],
+      "ev_change_reason": null
     },
     {
       "game_number": 1599,
@@ -13402,7 +13471,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.5643,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -13507,7 +13576,8 @@
           "prize_value": 200.0,
           "quantity_claimed": 1
         }
-      ]
+      ],
+      "ev_change_reason": null
     }
   ]
 }
