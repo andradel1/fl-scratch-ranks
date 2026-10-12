@@ -1,8 +1,8 @@
 {
   "version": "1.6.0",
-  "build_timestamp": "2026-10-11T12:20:58.884177-04:00",
-  "last_updated": "2026-10-11T12:20:58.884177-04:00",
-  "last_updated_display": "10.11.26 12pm",
+  "build_timestamp": "2026-10-12T00:31:57.364357-04:00",
+  "last_updated": "2026-10-12T00:31:57.364357-04:00",
+  "last_updated_display": "10.12.26 12am",
   "total_active_games": 70,
   "new_games_count": 0,
   "retiring_games_count": 0,
@@ -94,7 +94,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.9322,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -106,8 +106,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 2697,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2666,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -271,7 +271,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8888,
-      "ev_change": 0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -283,8 +283,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 9613,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 9504,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -448,7 +448,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8274,
-      "ev_change": 0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -460,8 +460,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 21941,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 21691,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -625,7 +625,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8074,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -637,8 +637,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 38571,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 38132,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -826,7 +826,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.806,
-      "ev_change": 0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -838,8 +838,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-09-21",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 56116,
-      "history_days_tracked": 21,
+      "avg_daily_redemption_rate": 53444,
+      "history_days_tracked": 22,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -1033,7 +1033,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.8012,
-      "ev_change": 0.0009,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -1045,8 +1045,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-09-21",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 106275,
-      "history_days_tracked": 21,
+      "avg_daily_redemption_rate": 101214,
+      "history_days_tracked": 22,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -1252,7 +1252,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7952,
-      "ev_change": 0.0005,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -1264,8 +1264,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 6168,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 6098,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -1411,7 +1411,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7896,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -1423,8 +1423,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 569151,
-      "avg_daily_redemption_rate": 22819,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 22560,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -1612,7 +1612,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7873,
-      "ev_change": 0.0008,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -1624,8 +1624,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 4674,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 4621,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -1771,7 +1771,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7868,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -1783,8 +1783,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-08-10",
       "tickets_sold_since_claim": 284307,
-      "avg_daily_redemption_rate": 41441,
-      "history_days_tracked": 58,
+      "avg_daily_redemption_rate": 40783,
+      "history_days_tracked": 59,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -1960,7 +1960,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7808,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-10-10",
       "health_label": "excellent",
@@ -1972,8 +1972,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 37705,
-      "avg_daily_redemption_rate": 43994,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 43494,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -2161,7 +2161,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7801,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -2173,8 +2173,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 6066,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 5997,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -2368,7 +2368,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7775,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -2380,8 +2380,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": -20054743,
-      "avg_daily_redemption_rate": -203138,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": -200830,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -2557,7 +2557,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7768,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -2569,8 +2569,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 11736,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 11603,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -2764,7 +2764,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7714,
-      "ev_change": 0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -2776,8 +2776,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 476579,
-      "avg_daily_redemption_rate": 49182,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 48623,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -2971,7 +2971,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7711,
-      "ev_change": 0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -2983,8 +2983,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-08-10",
       "tickets_sold_since_claim": 2432741,
-      "avg_daily_redemption_rate": 65829,
-      "history_days_tracked": 58,
+      "avg_daily_redemption_rate": 64784,
+      "history_days_tracked": 59,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -3166,7 +3166,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7663,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -3178,8 +3178,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 3480435,
-      "avg_daily_redemption_rate": 61576,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 60876,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -3367,7 +3367,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7641,
-      "ev_change": 0.0005,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -3379,8 +3379,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 2313211,
-      "avg_daily_redemption_rate": 38154,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 37720,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -3586,8 +3586,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 2254,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2228,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -3775,7 +3775,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.76,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -3787,8 +3787,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": -14550133,
-      "avg_daily_redemption_rate": -159458,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": -157646,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -3976,7 +3976,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7503,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -3988,8 +3988,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 594916,
-      "avg_daily_redemption_rate": 23640,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 23371,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -4129,8 +4129,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 0,
-      "avg_daily_redemption_rate": 60207,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 59522,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -4312,7 +4312,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7485,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -4324,8 +4324,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 33781,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 33397,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -4531,8 +4531,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 162936,
-      "avg_daily_redemption_rate": 2258,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2232,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -4714,7 +4714,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7383,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -4726,8 +4726,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 27144,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 26836,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -4921,7 +4921,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7311,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -4933,8 +4933,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 2080,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2056,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -5122,7 +5122,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7237,
-      "ev_change": 0.0004,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-10-06",
       "health_label": "excellent",
@@ -5134,8 +5134,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-09-21",
       "tickets_sold_since_claim": 561436,
-      "avg_daily_redemption_rate": 130413,
-      "history_days_tracked": 21,
+      "avg_daily_redemption_rate": 124203,
+      "history_days_tracked": 22,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -5317,7 +5317,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7227,
-      "ev_change": 0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -5329,8 +5329,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-08-10",
       "tickets_sold_since_claim": 2728464,
-      "avg_daily_redemption_rate": 117794,
-      "history_days_tracked": 58,
+      "avg_daily_redemption_rate": 115924,
+      "history_days_tracked": 59,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -5518,7 +5518,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7145,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -5530,8 +5530,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": -29111075,
-      "avg_daily_redemption_rate": -311399,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": -307860,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -5719,7 +5719,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7131,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -5731,8 +5731,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 4638431,
-      "avg_daily_redemption_rate": 83712,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 82761,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -5920,7 +5920,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7117,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -5932,8 +5932,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 2113,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2089,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -6133,8 +6133,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 5953,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 5886,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -6328,7 +6328,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7114,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-09-29",
       "health_label": "excellent",
@@ -6340,8 +6340,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 148045,
-      "avg_daily_redemption_rate": 16665,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 16475,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -6487,8 +6487,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 0,
-      "avg_daily_redemption_rate": 38091,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 37658,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -6676,7 +6676,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.7001,
-      "ev_change": 0.0004,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -6688,8 +6688,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 2181755,
-      "avg_daily_redemption_rate": 47548,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 47008,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -6859,7 +6859,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6938,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -6871,8 +6871,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 191019,
-      "avg_daily_redemption_rate": 3049,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 3014,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -7060,7 +7060,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6925,
-      "ev_change": 0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -7072,8 +7072,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-09-21",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 91014,
-      "history_days_tracked": 21,
+      "avg_daily_redemption_rate": 86680,
+      "history_days_tracked": 22,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -7333,8 +7333,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 24652,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 24372,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -7504,7 +7504,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6894,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -7516,8 +7516,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 2539921,
-      "avg_daily_redemption_rate": 30866,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 30515,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -7687,7 +7687,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6825,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "excellent",
@@ -7699,8 +7699,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 404642,
-      "avg_daily_redemption_rate": 74204,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 73361,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -7852,7 +7852,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6823,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -7864,8 +7864,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 5856,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 5790,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -8053,7 +8053,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6819,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -8065,8 +8065,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 3462,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 3423,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -8260,8 +8260,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 163032,
-      "avg_daily_redemption_rate": 4476,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 4425,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-10",
@@ -8467,7 +8467,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6799,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "up",
       "ev_change_date": "2026-10-06",
       "health_label": "good",
@@ -8479,8 +8479,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": -10272117,
-      "avg_daily_redemption_rate": -104805,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": -103614,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -8686,8 +8686,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 915699,
-      "avg_daily_redemption_rate": 24225,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 23950,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -8875,7 +8875,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6754,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -8887,8 +8887,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 14191,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 14030,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -9082,8 +9082,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 3689,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 3647,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -9265,7 +9265,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6717,
-      "ev_change": 0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -9277,8 +9277,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 2158,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2134,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -9472,8 +9472,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 8945,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 8843,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -9667,8 +9667,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 2713,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2683,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -9856,7 +9856,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6626,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -9868,8 +9868,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 4833,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 4778,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -10063,7 +10063,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6623,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -10075,8 +10075,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 882839,
-      "avg_daily_redemption_rate": 65948,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 65199,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -10276,8 +10276,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 6874,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 6796,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -10447,7 +10447,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.642,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-10-02",
       "health_label": "low",
@@ -10459,8 +10459,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 129585,
-      "avg_daily_redemption_rate": 20237,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 20007,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -10648,7 +10648,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6352,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -10660,8 +10660,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 107984,
-      "avg_daily_redemption_rate": 36209,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 35797,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -10843,7 +10843,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6325,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "good",
@@ -10855,8 +10855,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 9119,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 9015,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -11056,8 +11056,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 3803,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 3759,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -11245,8 +11245,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 2121,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 2097,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -11434,8 +11434,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 163497,
-      "avg_daily_redemption_rate": 13991,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 13832,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -11617,8 +11617,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-09-21",
       "tickets_sold_since_claim": 1343085,
-      "avg_daily_redemption_rate": 119281,
-      "history_days_tracked": 21,
+      "avg_daily_redemption_rate": 113601,
+      "history_days_tracked": 22,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -11806,7 +11806,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6185,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -11818,8 +11818,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 5404,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 5343,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -12001,8 +12001,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 463498,
-      "avg_daily_redemption_rate": -219162,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": -216671,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -12184,8 +12184,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 126086,
-      "avg_daily_redemption_rate": 71079,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 70272,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -12367,7 +12367,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.61,
-      "ev_change": -0.0003,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "none",
@@ -12379,8 +12379,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 9606,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 9497,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -12550,7 +12550,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6091,
-      "ev_change": -0.0002,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-10-10",
       "health_label": "none",
@@ -12562,8 +12562,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 31405,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 31048,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -12733,7 +12733,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.6032,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -12745,8 +12745,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 3560,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 3519,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -12928,7 +12928,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.598,
-      "ev_change": -0.0004,
+      "ev_change": 0.0,
       "ev_direction": "down",
       "ev_change_date": "2026-10-10",
       "health_label": "none",
@@ -12940,8 +12940,8 @@
       "claimed_before_tracking": true,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": null,
-      "avg_daily_redemption_rate": 9141,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 9037,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -13111,7 +13111,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.5871,
-      "ev_change": -0.0007,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -13123,8 +13123,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 1483810,
-      "avg_daily_redemption_rate": 24975,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 24691,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -13312,8 +13312,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 968925,
-      "avg_daily_redemption_rate": 30480,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 30134,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
@@ -13489,7 +13489,7 @@
       "retire_date": null,
       "redeem_by": null,
       "expected_value": 0.5635,
-      "ev_change": -0.0001,
+      "ev_change": 0.0,
       "ev_direction": null,
       "ev_change_date": null,
       "health_label": "low",
@@ -13501,8 +13501,8 @@
       "claimed_before_tracking": false,
       "tracking_started": "2026-07-16",
       "tickets_sold_since_claim": 632883,
-      "avg_daily_redemption_rate": 9793,
-      "history_days_tracked": 81,
+      "avg_daily_redemption_rate": 9682,
+      "history_days_tracked": 82,
       "recent_prize_claims": [
         {
           "date": "2026-10-11",
