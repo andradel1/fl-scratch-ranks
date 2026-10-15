@@ -330,6 +330,26 @@
     .cs-sub { font-size: 10px; color: var(--text3); margin-top: 1px; }
     .cs-change { font-size: 9px; color: var(--text3); margin-top: 2px; font-style: italic; }
 
+    /* Why the EV arrow moved — a specific one-liner right on the card face */
+    .ev-reason {
+      font-size: 12px; font-weight: 600; line-height: 1.35;
+      padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid transparent;
+    }
+    /* White fill so the chip stands out on the green / yellow / red card tints */
+    .ev-reason.up   { background: #ffffff; color: #14532d; border-color: #16a34a; border-left-width: 4px; }
+    .ev-reason.down { background: #ffffff; color: #7f1d1d; border-color: #dc2626; border-left-width: 4px; }
+
+    /* Odds in plain language ("1 in 4 (26%)") */
+    .card-odds { display: flex; flex-direction: column; font-size: 12px; }
+    .odds-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 10px; padding: 3px 2px; border-bottom: 1px dashed var(--border);
+    }
+    .odds-row:last-child { border-bottom: none; }
+    .odds-label { color: var(--text2); font-weight: 600; }
+    .odds-val { color: var(--text); font-weight: 800; text-align: right; }
+    .odds-val.muted { color: var(--text3); font-weight: 600; font-style: italic; }
+
     /* Detail toggle */
     .detail-toggle {
       display: inline-flex; align-items: center; gap: 5px;
@@ -614,6 +634,74 @@
       if (isNaN(d)) return '';
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
+    const escAttr = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+    // ── Odds in plain language ────────────────────────
+    // The lottery prints odds as "1:3.91", which most people can't read
+    // at a glance. It means 1 in 3.91 tickets wins a prize, i.e. about 26%.
+    function fmtOneIn(n) {
+      // Whole numbers read best ("1 in 4"), but below 3.5 rounding to a
+      // whole number would make the percent look wrong (1 in 3 isn't 34%).
+      if (n >= 3.5) return String(Math.round(n));
+      return n.toFixed(1);   // 2.93 -> "2.9"
+    }
+    function fmtAnyPrizeOdds(g) {
+      const o = g.overall_odds;
+      if (!o || o <= 0) return null;
+      return `1 in ${fmtOneIn(o)} (${Math.round(100 / o)}%)`;
+    }
+    function fmtBigOneIn(n) {
+      if (n >= 1e6) {
+        const m = n / 1e6;
+        return (m >= 100 ? String(Math.round(m)) : m.toFixed(1).replace(/\.0$/, '')) + ' million';
+      }
+      if (n >= 100) {
+        const p = Math.pow(10, Math.floor(Math.log10(n)) - 1);   // 2 significant figures
+        return (Math.round(n / p) * p).toLocaleString('en-US');
+      }
+      return String(Math.round(n));
+    }
+    // Chance at the top prize TODAY, using the same estimate the EV score
+    // uses: tickets left ≈ prizes left × overall odds.
+    function topPrizeInfo(g) {
+      const tiers = g.prize_tiers || [];
+      if (!tiers.length) return null;
+      const top = tiers.reduce((a, b) => b.prize_value > a.prize_value ? b : a);
+      if (!top.remaining) return { gone: true, top };
+      if (!g.overall_odds) return null;
+      const winnersLeft = tiers.reduce((s, t) => s + (t.remaining || 0), 0);
+      return { gone: false, top, oneIn: (winnersLeft * g.overall_odds) / top.remaining };
+    }
+
+    // ── Why the EV arrow moved (short, specific) ──────
+    // Built from the claims already in games.json, so it works without
+    // waiting on a scraper change. Same logic as the scraper's long reason.
+    function evReasonShort(g) {
+      const dir = g.ev_direction, since = g.ev_change_date;
+      if (!dir || !since) return null;
+      const claims = (g.recent_prize_claims || []).filter(c => c.date >= since);
+      if (dir === 'down') {
+        if (!claims.length) return `Falling: value dipped since ${fmtShortDate(since)}`;
+        const maxV  = Math.max(...claims.map(c => c.prize_value || 0));
+        const big   = claims.filter(c => (c.prize_value || 0) === maxV);
+        const qty   = big.reduce((s, c) => s + (c.quantity_claimed || 1), 0);
+        const dates = big.map(c => c.date).sort();
+        const what  = `${qty > 1 ? qty + ' × ' : ''}${big[0].label}`;
+        // games.json keeps only the latest 15 claims (prizes of $100+). If that
+        // list doesn't reach back to the change date, a bigger claim may have
+        // dropped off the end — so don't call this one "the" prize.
+        const all    = g.recent_prize_claims || [];
+        const oldest = all.reduce((m, c) => (c.date < m ? c.date : m), all[0].date);
+        const complete = all.length < 15 || since > oldest;
+        if (!complete) return `Falling: prizes claimed since ${fmtShortDate(since)}, including ${what}`;
+        const when = dates[0] === dates[dates.length - 1]
+          ? fmtShortDate(dates[0]) : 'since ' + fmtShortDate(dates[0]);
+        return `Falling: ${what} prize${qty > 1 ? 's' : ''} claimed ${when}`;
+      }
+      return claims.length
+        ? 'Rising: tickets selling faster than prizes are claimed'
+        : `Rising: no prizes claimed since ${fmtShortDate(since)}`;
+    }
 
     // ── Health badges ─────────────────────────────────
     const healthLabel = { excellent:'🟢 Excellent', good:'🟡 Good', low:'🟠 Low prizes', none:'🔴 No top prizes', unknown:'⚫ Unknown' };
@@ -802,7 +890,9 @@
       // Paragraph 1b: why the score moved, if it did
       if (g.ev_direction && g.ev_change_reason) {
         const arrow = g.ev_direction === 'up' ? '📈' : '📉';
-        paras.push(`${arrow} ${g.ev_change_reason}`);
+        // The scraper writes ISO dates (2026-10-13); show them as "Oct 13"
+        const reasonText = g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(d) || d);
+        paras.push(`${arrow} ${reasonText}`);
       }
 
       // Paragraph 2: Tickets and prize pool
@@ -811,6 +901,23 @@
           ? `<span class="highlight">$${Math.round(prizeDiff).toLocaleString()} more than it would cost</span>`
           : `<span class="highlight red">$${Math.round(Math.abs(prizeDiff)).toLocaleString()} less than it would cost</span>`;
         paras.push(`There are approximately <strong>${estTickets.toLocaleString()} tickets remaining</strong>. At $${price} per ticket, buying every remaining ticket would cost <strong>$${Math.round(costAllTickets).toLocaleString()}</strong>. The total value of remaining prizes is <strong>$${Math.round(totalPrizeValue).toLocaleString()}</strong> — ${diffText} to buy them all.`);
+      }
+
+      // Paragraph 2b: what the odds actually mean, in plain English
+      const anyOdds = fmtAnyPrizeOdds(g);
+      if (anyOdds && estTickets) {
+        const winMoreLeft = tiers.filter(t => t.prize_value > price).reduce((s,t) => s + t.remaining, 0);
+        const winMorePer100 = (winMoreLeft / estTickets) * 100;
+        const winnersLeft = tiers.reduce((s,t) => s + t.remaining, 0);
+        const winMoreTxt = winMorePer100 >= 1 ? `about ${Math.round(winMorePer100)}` : 'fewer than 1';
+        const smallTxt = winMoreLeft >= winnersLeft
+          ? `Every prize left in this game pays more than the $${price} ticket cost.`
+          : `Many of those wins are small: ${winMoreTxt} in every 100 tickets win more than the $${price} ticket cost.`;
+        const topInfo = topPrizeInfo(g);
+        const topTxt = topInfo && !topInfo.gone
+          ? ` The top prize is far rarer: roughly <span class="highlight">1 in ${fmtBigOneIn(topInfo.oneIn)}</span> tickets today.`
+          : '';
+        paras.push(`🎟️ <strong>What the odds mean:</strong> <span class="highlight">${anyOdds}</span> — about ${Math.round(100 / g.overall_odds)} out of every 100 tickets win <em>some</em> prize. ${smallTxt}${topTxt}`);
       }
 
       // Paragraph 3: Top prize status
@@ -874,8 +981,8 @@
             <div class="as-value">${pctRemain ? pctRemain+'%' : '—'}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">Overall Odds</div>
-            <div class="as-value">${g.overall_odds_display || '—'}</div>
+            <div class="as-label">Win Any Prize</div>
+            <div class="as-value">${anyOdds || g.overall_odds_display || '—'}</div>
           </div>
           <div class="as-item">
             <div class="as-label">Last Claim Date</div>
@@ -962,6 +1069,14 @@
           </tr>`;
         }).join('');
 
+        // Plain-language odds + the short "why did the arrow move" line
+        const anyOddsTxt   = fmtAnyPrizeOdds(g);
+        const topInfo      = topPrizeInfo(g);
+        const topOddsTxt   = !topInfo ? null : topInfo.gone ? 'all claimed' : '≈ 1 in ' + fmtBigOneIn(topInfo.oneIn);
+        const reasonShort  = evReasonShort(g);
+        const reasonFull   = g.ev_change_reason
+          ? g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(d) || d) : '';
+
         return `
         <article class="game-card ${cClass} ${hClass}" id="card-${g.game_number}" onclick="toggleDetail(${g.game_number}, event)"  style="cursor:pointer">
           ${isRare ? '<div class="rare-banner">⭐ Rare Find</div>' : ''}
@@ -980,7 +1095,7 @@
               <div class="card-title-group">
                 <div class="card-rank">#${rank} of ${games.length} games</div>
                 <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}${g.retire_date?'<span class="retire-badge" title="'+(g.redeem_by ? 'Sales end '+g.retire_date+' — winning tickets redeemable until '+g.redeem_by : 'Sales end '+g.retire_date)+'">⏰ Last day '+g.retire_date+'</span>':''}</div>
-                <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price||'?'} ticket &nbsp;·&nbsp; ${g.overall_odds_display||'N/A'} odds</div>
+                <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price||'?'} ticket</div>
               </div>
               <div class="health-wrap">
                 <div class="health-caption">Top Prizes</div>
@@ -1005,6 +1120,17 @@
                 <div class="cs-sub">remaining</div>
               </div>
             </div>
+            ${reasonShort ? `<div class="ev-reason ${g.ev_direction === 'up' ? 'up' : 'down'}" title="${escAttr(reasonFull)}">${g.ev_direction === 'up' ? '▲' : '▼'} ${reasonShort}</div>` : ''}
+            <div class="card-odds">
+              <div class="odds-row" title="About ${g.overall_odds ? Math.round(100 / g.overall_odds) : '?'} out of every 100 tickets win some prize. Many of those prizes are small.">
+                <span class="odds-label">Win any prize</span>
+                <span class="odds-val ${anyOddsTxt ? '' : 'muted'}">${anyOddsTxt || 'not available'}</span>
+              </div>
+              <div class="odds-row" title="Estimated from the top prizes and tickets still unsold today.">
+                <span class="odds-label">Win the top prize</span>
+                <span class="odds-val ${topOddsTxt && !topInfo.gone ? '' : 'muted'}">${topOddsTxt || 'not available'}</span>
+              </div>
+            </div>
             <button class="detail-toggle" id="btn-${g.game_number}" onclick="toggleDetail(${g.game_number},event)">
               <i class="ti ti-chevron-down" id="icon-${g.game_number}"></i> Analysis & prizes
             </button>
@@ -1024,6 +1150,8 @@
                 Play responsibly.
                 <br><br>
                 <a href="/learn.html" style="color:var(--green);font-weight:600;text-decoration:none;">❓ Learn how EV scoring works →</a>
+                &nbsp;&nbsp;
+                <a href="/learn.html#odds" style="color:var(--green);font-weight:600;text-decoration:none;">🎟️ What do the odds mean? →</a>
               </div>
             </div>
           </div>
@@ -1046,7 +1174,9 @@
       panel.classList.remove('open');
       if (card) card.classList.remove('card-open');
       if (icon) icon.className = 'ti ti-chevron-down';
-      if (btn && btn.childNodes[1]) btn.childNodes[1].textContent = ' Analysis & prizes';
+      // lastChild is the label's text node (childNodes[1] is the <i> icon,
+      // which is why the label used to double up after closing a card)
+      if (btn && btn.lastChild) btn.lastChild.textContent = ' Analysis & prizes';
     }
 
     function openCardPanel(num) {
@@ -1058,7 +1188,7 @@
       panel.classList.add('open');
       if (card) card.classList.add('card-open');
       if (icon) icon.className = 'ti ti-chevron-up';
-      if (btn && btn.childNodes[1]) btn.childNodes[1].textContent = ' Hide analysis';
+      if (btn && btn.lastChild) btn.lastChild.textContent = ' Hide analysis';
 
       // Force the browser to actually show the TOP of what just opened.
       // Without this, closing one panel above the fold while opening

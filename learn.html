@@ -216,6 +216,39 @@
     </div>
   </div>
 
+  <!-- Odds section -->
+  <div class="section" id="odds">
+    <div class="section-title">🎟️ What do the odds mean?</div>
+    <p>The Florida Lottery prints odds like <strong>"1:3.91"</strong>. Read that as <strong>"1 in 3.91"</strong>: out of every 3.91 tickets, about 1 wins a prize. That is roughly <strong>1 in 4</strong>, or about <strong>26 out of every 100</strong> tickets. This site shows it that way: <strong>1 in 4 (26%)</strong>.</p>
+    <p>A quick way to convert: divide 100 by the second number. 1:2 is 50%, 1:4 is 25%, 1:5 is 20%, 1:10 is 10%.</p>
+
+    <div class="callout gold">
+      <strong>Two catches.</strong> First, "any prize" includes tiny wins, and some only give back the price of the ticket, so winning is not the same as coming out ahead. Second, the odds are an average over many tickets. "1 in 4" does not mean every fourth ticket wins. You can lose ten in a row or win twice in a row.
+    </div>
+
+    <p>The <strong>top prize</strong> is a different, much smaller number. We estimate it from how many top prizes and tickets are left today, so it changes as the game sells.</p>
+
+    <div class="example">
+      <div class="example-header"><span id="odds-title">Loading today's #1 ranked game…</span>
+        <div class="example-note">Real, live numbers from the current #1 game.</div>
+      </div>
+      <div class="example-body">
+        <div class="example-row">
+          <span class="example-label">Win any prize</span>
+          <span class="example-value" id="od-any">—</span>
+        </div>
+        <div class="example-row">
+          <span class="example-label">Win more than the ticket cost</span>
+          <span class="example-value" id="od-more">—</span>
+        </div>
+        <div class="example-row">
+          <span class="example-label">Win the top prize</span>
+          <span class="example-value gold" id="od-top">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Section 3 -->
   <div class="section">
     <div class="section-title">🧮 The math (optional reading)</div>
@@ -230,7 +263,7 @@
       = Expected value per dollar × 100
     </div>
 
-    <p>Florida updates prize counts daily as winning tickets are claimed at retailers. Our scraper reads the official Florida Lottery website every morning at 7am and recalculates every score using the freshest available numbers.</p>
+    <p>Florida updates prize counts daily as winning tickets are claimed at retailers. Our scraper reads the official Florida Lottery website every morning and recalculates every score using the freshest available numbers.</p>
   </div>
 
   <!-- Section 4 -->
@@ -274,7 +307,7 @@
         Where does the data come from? <i class="ti ti-chevron-down"></i>
       </div>
       <div class="faq-a">
-        Directly from the official Florida Lottery website (floridalottery.com). Florida is required by law to publish remaining prize counts for every active game. We read this data every morning at 7am and recalculate all scores automatically.
+        Directly from the official Florida Lottery website (floridalottery.com). Florida is required by law to publish remaining prize counts for every active game. We read this data every morning and recalculate all scores automatically.
       </div>
     </div>
 
@@ -289,10 +322,13 @@
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        What does the ↑ or ↓ arrow next to the score mean? <i class="ti ti-chevron-down"></i>
+        What does the ▲ or ▼ arrow next to the score mean? <i class="ti ti-chevron-down"></i>
       </div>
       <div class="faq-a">
-        That shows whether the EV score went up or down since yesterday's update. A green ↑ means the game got better value (usually because tickets are selling faster than prizes are being claimed). A red ↓ means a prize was claimed and the value dropped slightly.
+        The arrow shows which way the score last moved, and the date is when it moved. Each arrow comes with a line on the card saying why.<br><br>
+        <strong>▼ Falling, for example "$50,000 prize claimed Sep 2":</strong> a big prize left the game, so the money still up for grabs shrank faster than the number of tickets left.<br><br>
+        <strong>▲ Rising:</strong> tickets are selling faster than prizes are being claimed, so the prizes still out there are spread across fewer tickets.<br><br>
+        No arrow means we have not recorded a change in that game's score yet.
       </div>
     </div>
 
@@ -368,10 +404,31 @@
       document.getElementById('ex-diff').textContent       = (diff >= 0 ? '+' : '\u2212') + money(Math.abs(diff));
       document.getElementById('ex-score').textContent      =
         score + (score >= 100 ? ' (above 100 = rare find)' : " (today's highest-ranked score)");
+
+      // ── Odds example, same math as the rankings page ──
+      const oneIn = n => n >= 3.5 ? String(Math.round(n)) : n.toFixed(1);
+      const bigOneIn = n => {
+        if (n >= 1e6) { const m = n / 1e6; return (m >= 100 ? String(Math.round(m)) : m.toFixed(1).replace(/\.0$/, '')) + ' million'; }
+        if (n >= 100) { const p = Math.pow(10, Math.floor(Math.log10(n)) - 1); return (Math.round(n / p) * p).toLocaleString('en-US'); }
+        return String(Math.round(n));
+      };
+      const tiers = top.prize_tiers || [];
+      const topTier = tiers.reduce((a, b) => b.prize_value > a.prize_value ? b : a, tiers[0]);
+      const moreLeft = tiers.filter(t => t.prize_value > top.ticket_price).reduce((s, t) => s + (t.remaining || 0), 0);
+      const morePer100 = estTickets ? (moreLeft / estTickets) * 100 : 0;
+
+      document.getElementById('odds-title').textContent = `Today's #1 ranked game: "${top.name}" ($${top.ticket_price} ticket)`;
+      document.getElementById('od-any').textContent  =
+        `1 in ${oneIn(top.overall_odds)} (${Math.round(100 / top.overall_odds)}%)`;
+      document.getElementById('od-more').textContent =
+        morePer100 >= 1 ? `about ${Math.round(morePer100)} in 100 tickets` : 'fewer than 1 in 100 tickets';
+      document.getElementById('od-top').textContent  =
+        !topTier || !topTier.remaining ? 'all claimed' : '≈ 1 in ' + bigOneIn(estTickets / topTier.remaining);
     })
     .catch(() => {
       document.getElementById('example-title').textContent = 'Live example unavailable right now';
       document.getElementById('example-note').textContent  = 'Could not load games.json — try refreshing.';
+      document.getElementById('odds-title').textContent    = 'Live example unavailable right now';
     });
 </script>
 

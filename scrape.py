@@ -1,7 +1,10 @@
 """
-FL Scratch Ranks — Scraper v1.6.0
+FL Scratch Ranks — Scraper v1.6.1
 ====================================
 Changelog:
+  v1.6.1 - Eastern time is now real America/New_York instead of a fixed
+           UTC-4, so timestamps and the date boundary stay correct after
+           clocks fall back on Nov 1 (and spring forward in March).
   v1.6.0 - Each game's EV up/down arrow now carries ev_change_reason, a
            short data-grounded explanation using the claims already in
            recent_prize_claims: names the specific prize claimed if the
@@ -96,9 +99,18 @@ ENDED_FILE  = "ended-games.json"
 HISTORY_FILE = "history.json"
 MIN_DAYS_FOR_RATE = 5  # need at least this many tracked days before the redemption-rate average is meaningful
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.6.0"
+VERSION     = "1.6.1"
 
-EASTERN = timezone(timedelta(hours=-4))  # EDT
+# Real Eastern time, so timestamps and day boundaries stay correct when
+# clocks fall back on Nov 1 (a fixed UTC-4 would be an hour off all winter).
+# The GitHub runner (Ubuntu) ships the tz database; the fixed-offset
+# fallback only exists so a machine without it still runs, not to be relied on.
+try:
+    from zoneinfo import ZoneInfo
+    EASTERN = ZoneInfo("America/New_York")
+except Exception:
+    EASTERN = timezone(timedelta(hours=-4))
+    print("WARNING: America/New_York tz data not found; using fixed UTC-4.")
 
 # How long an EV up/down arrow keeps showing after it's triggered, even on
 # runs where the score doesn't move again. v1.2.0.
@@ -631,7 +643,7 @@ def run():
     build_time = datetime.now(EASTERN)
     print("=" * 60)
     print(f"FL Scratch Ranks — Scraper v{VERSION}")
-    print(f"Build time (Eastern): {build_time.strftime('%Y-%m-%d %I:%M %p ET')}")
+    print(f"Build time (Eastern): {build_time.strftime('%Y-%m-%d %I:%M %p %Z')}")
     print("=" * 60)
 
     previous_ids, previous_lookup, previous_full = load_previous_data()
