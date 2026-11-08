@@ -636,6 +636,21 @@
     }
     const escAttr = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+    const PAGE_BUILD = '2026-11-07';   // bump when this file changes; shown in the footer
+
+    // The lottery posts each day's prize counts overnight, and they describe
+    // the PREVIOUS day's redemptions. Our snapshots are stamped with the day
+    // the scraper ran, so an entry dated Oct 16 is really what was claimed on
+    // Oct 15. Every date that says WHEN prizes were claimed goes through this.
+    function dayBefore(iso) {
+      if (!iso) return iso;
+      const d = new Date(iso + 'T12:00:00');
+      if (isNaN(d)) return iso;
+      d.setDate(d.getDate() - 1);
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+
     // ── Odds in plain language ────────────────────────
     // The lottery prints odds as "1:3.91", which most people can't read
     // at a glance. It means 1 in 3.91 tickets wins a prize, i.e. about 26%.
@@ -681,7 +696,7 @@
       if (!dir || !since) return null;
       const claims = (g.recent_prize_claims || []).filter(c => c.date >= since);
       if (dir === 'down') {
-        if (!claims.length) return `Falling: value dipped since ${fmtShortDate(since)}`;
+        if (!claims.length) return `Falling: value dipped since ${fmtShortDate(dayBefore(since))}`;
         const maxV  = Math.max(...claims.map(c => c.prize_value || 0));
         const big   = claims.filter(c => (c.prize_value || 0) === maxV);
         const qty   = big.reduce((s, c) => s + (c.quantity_claimed || 1), 0);
@@ -693,14 +708,14 @@
         const all    = g.recent_prize_claims || [];
         const oldest = all.reduce((m, c) => (c.date < m ? c.date : m), all[0].date);
         const complete = all.length < 15 || since > oldest;
-        if (!complete) return `Falling: prizes claimed since ${fmtShortDate(since)}, including ${what}`;
+        if (!complete) return `Falling: prizes claimed since ${fmtShortDate(dayBefore(since))}, including ${what}`;
         const when = dates[0] === dates[dates.length - 1]
-          ? fmtShortDate(dates[0]) : 'since ' + fmtShortDate(dates[0]);
+          ? fmtShortDate(dayBefore(dates[0])) : 'since ' + fmtShortDate(dayBefore(dates[0]));
         return `Falling: ${what} prize${qty > 1 ? 's' : ''} claimed ${when}`;
       }
       return claims.length
         ? 'Rising: tickets selling faster than prizes are claimed'
-        : `Rising: no prizes claimed since ${fmtShortDate(since)}`;
+        : `Rising: no prizes claimed since ${fmtShortDate(dayBefore(since))}`;
     }
 
     // ── Health badges ─────────────────────────────────
@@ -774,7 +789,9 @@
         }
         const ver = data.version || '';
         const vi  = document.getElementById('version-info');
-        if (vi && ver) vi.textContent = 'v' + ver;
+        // "v1.6.1" is the scraper that wrote the data; "page" is this file.
+        // Together they show at a glance which versions are really live.
+        if (vi) vi.textContent = (ver ? 'v' + ver + ' · ' : '') + 'page ' + PAGE_BUILD;
 
         const withTop = allGames.filter(g => g.top_prize_remaining > 0);
         document.getElementById('stat-active').textContent  = allGames.length;
@@ -891,7 +908,7 @@
       if (g.ev_direction && g.ev_change_reason) {
         const arrow = g.ev_direction === 'up' ? '📈' : '📉';
         // The scraper writes ISO dates (2026-10-13); show them as "Oct 13"
-        const reasonText = g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(d) || d);
+        const reasonText = g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(dayBefore(d)) || d);
         paras.push(`${arrow} ${reasonText}`);
       }
 
@@ -945,7 +962,7 @@
         const rateText = `Tickets have sold at an average of <span class="highlight">${g.avg_daily_redemption_rate.toLocaleString()} per day</span> since we started tracking on ${fmtDate(g.tracking_started)} (${g.history_days_tracked} days of data).`;
         if (g.last_top_prize_claim_date) {
           const soldSince = g.tickets_sold_since_claim != null ? `<strong>~${g.tickets_sold_since_claim.toLocaleString()} tickets</strong> have sold` : 'tickets have continued selling';
-          paras.push(`<strong>Last top prize claimed:</strong> ${fmtDate(g.last_top_prize_claim_date)}. Since then, ${soldSince}. ${rateText}`);
+          paras.push(`<strong>Last top prize claimed:</strong> ${fmtDate(dayBefore(g.last_top_prize_claim_date))}. Since then, ${soldSince}. ${rateText}`);
         } else if (g.claimed_before_tracking) {
           paras.push(`<strong>Top prize claim history:</strong> at least one was claimed before we started tracking this game — we can't pin an exact date for that one. ${rateText}`);
         } else {
@@ -987,7 +1004,7 @@
           <div class="as-item">
             <div class="as-label">Last Claim Date</div>
             <div class="as-value ${g.last_top_prize_claim_date ? '' : 'muted'}">${
-              g.last_top_prize_claim_date ? fmtDate(g.last_top_prize_claim_date)
+              g.last_top_prize_claim_date ? fmtDate(dayBefore(g.last_top_prize_claim_date))
               : g.claimed_before_tracking ? 'Before ' + fmtDate(g.tracking_started)
               : g.avg_daily_redemption_rate != null ? 'None yet tracked'
               : 'Building history…'
@@ -1008,11 +1025,12 @@
             .sort((a, b) => b.prize_value - a.prize_value)
             .map(c => `${c.quantity_claimed}× <span class="highlight">${c.label}</span>`)
             .join(', ');
-          return `<div class="claim-row"><span class="claim-date">${fmtDate(date)}</span> — ${parts} claimed</div>`;
+          return `<div class="claim-row"><span class="claim-date">${fmtDate(dayBefore(date))}</span> — ${parts} claimed</div>`;
         }).join('');
         claimsHtml = `
         <div class="analysis-wrap">
           <div class="analysis-title">🏆 Recent Prize Claims</div>
+          <div style="font-size:11px;color:var(--text3);margin:-4px 0 6px">Dates are the day each prize was claimed. The lottery posts those numbers the next morning.</div>
           <div class="claims-list">${rows}</div>
         </div>`;
       }
@@ -1075,7 +1093,7 @@
         const topOddsTxt   = !topInfo ? null : topInfo.gone ? 'all claimed' : '≈ 1 in ' + fmtBigOneIn(topInfo.oneIn);
         const reasonShort  = evReasonShort(g);
         const reasonFull   = g.ev_change_reason
-          ? g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(d) || d) : '';
+          ? g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(dayBefore(d)) || d) : '';
 
         return `
         <article class="game-card ${cClass} ${hClass}" id="card-${g.game_number}" onclick="toggleDetail(${g.game_number}, event)"  style="cursor:pointer">
@@ -1107,7 +1125,7 @@
                 <div class="cs-label">EV Score</div>
                 <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ` <span style="color:#16a34a;font-size:13px;cursor:help" title="${g.ev_change_reason||''}">▲</span>` : g.ev_direction === 'down' ? ` <span style="color:#dc2626;font-size:13px;cursor:help" title="${g.ev_change_reason||''}">▼</span>` : ''}</div>
                 <div class="cs-sub">out of 100</div>
-                ${g.ev_direction && g.ev_change_date ? `<div class="cs-change">since ${fmtShortDate(g.ev_change_date)}</div>` : ''}
+                ${g.ev_direction && g.ev_change_date ? `<div class="cs-change">since ${fmtShortDate(dayBefore(g.ev_change_date))}</div>` : ''}
               </div>
               <div class="cs">
                 <div class="cs-label">Per $1 spent</div>
