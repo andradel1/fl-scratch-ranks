@@ -1,7 +1,11 @@
 """
-FL Scratch Ranks — Scraper v1.6.1
+FL Scratch Ranks — Scraper v1.6.2
 ====================================
 Changelog:
+  v1.6.2 - Fix: running the scraper twice on the same day (e.g. a manual
+           "Run workflow") wiped any EV arrow that was set earlier that
+           day, because "0 days since the change" was treated as "no
+           date". Arrows now persist correctly on same-day re-runs.
   v1.6.1 - Eastern time is now real America/New_York instead of a fixed
            UTC-4, so timestamps and the date boundary stay correct after
            clocks fall back on Nov 1 (and spring forward in March).
@@ -99,7 +103,7 @@ ENDED_FILE  = "ended-games.json"
 HISTORY_FILE = "history.json"
 MIN_DAYS_FOR_RATE = 5  # need at least this many tracked days before the redemption-rate average is meaningful
 BASE_URL    = "https://floridalottery.com"
-VERSION     = "1.6.1"
+VERSION     = "1.6.2"
 
 # Real Eastern time, so timestamps and day boundaries stay correct when
 # clocks fall back on Nov 1 (a fixed UTC-4 would be an hour off all winter).
@@ -704,12 +708,15 @@ def run():
             today_str = build_time.strftime("%Y-%m-%d")
 
             ev_change = round(ev - prev_ev, 4) if (ev is not None and prev_ev is not None) else None
+            # Days since the stored arrow was set. NOTE: 0 is a valid answer
+            # (same-day re-run) and must not be treated like "no date".
+            days_held = days_since(prev_date, build_time.date())
 
             if ev_change is not None and ev_change > 0.001:
                 ev_direction, ev_change_date = "up", today_str
             elif ev_change is not None and ev_change < -0.001:
                 ev_direction, ev_change_date = "down", today_str
-            elif prev_dir in ("up", "down") and (days_since(prev_date, build_time.date()) or 999) <= EV_PERSIST_DAYS:
+            elif prev_dir in ("up", "down") and days_held is not None and days_held <= EV_PERSIST_DAYS:
                 # No new move today — keep showing the still-recent one.
                 ev_direction, ev_change_date = prev_dir, prev_date
             else:

@@ -1961,8 +1961,8 @@
       "redeem_by": null,
       "expected_value": 0.7801,
       "ev_change": 0.0,
-      "ev_direction": null,
-      "ev_change_date": null,
+      "ev_direction": "down",
+      "ev_change_date": "2026-11-07",
       "health_label": "excellent",
       "top_prize_value": 2000000.0,
       "top_prize_remaining": 4,
@@ -2066,7 +2066,7 @@
           "quantity_claimed": 5
         }
       ],
-      "ev_change_reason": null
+      "ev_change_reason": "A $2,000,000 prize was claimed (plus 4 other claims) since 2026-11-07 \u2014 that pulled the score down."
     },
     {
       "game_number": 1623,
@@ -10661,8 +10661,8 @@
       "redeem_by": null,
       "expected_value": 0.6503,
       "ev_change": 0.0,
-      "ev_direction": null,
-      "ev_change_date": null,
+      "ev_direction": "down",
+      "ev_change_date": "2026-11-07",
       "health_label": "good",
       "top_prize_value": 150000.0,
       "top_prize_remaining": 1,
@@ -10766,7 +10766,7 @@
           "quantity_claimed": 81
         }
       ],
-      "ev_change_reason": null
+      "ev_change_reason": "A $3,000 prize was claimed (plus 4 other claims) since 2026-11-07 \u2014 that pulled the score down."
     },
     {
       "game_number": 1539,
