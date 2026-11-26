@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Florida Scratch-Off Ranks — Best Florida Scratch-Off Tickets Today</title>
-  <meta name="description" content="Find the best Florida scratch-off tickets ranked by expected value and remaining prizes. Updated daily from official Florida Lottery data.">
+  <title data-i18n="page.title">Florida Scratch-Off Ranks — Best Florida Scratch-Off Tickets Today</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Find the best Florida scratch-off tickets ranked by expected value and remaining prizes. Updated daily from official Florida Lottery data.">
+  <script src="/i18n.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -507,14 +508,15 @@
           <div class="logo-icon">🎰</div>
           <div>
             <div class="logo-name">Florida Scratch-Off Ranks</div>
-            <div style="font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px">Florida Lottery Analytics</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px" data-i18n="hdr.sub">Florida Lottery Analytics</div>
           </div>
         </a>
+        <div data-lang-switch></div>
       </div>
       <div class="header-meta">
-        <a href="/learn.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;">❓ How it works</a>
-        <a href="/ended.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;">📜 Ended Games</a>
-        <a href="/winnings.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;">🏆 My Winnings</a>
+        <a href="/learn.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;" data-i18n="nav.how">❓ How it works</a>
+        <a href="/ended.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;" data-i18n="nav.ended">📜 Ended Games</a>
+        <a href="/winnings.html" style="font-size:11px;color:rgba(255,255,255,0.7);text-decoration:none;margin-right:10px;border:1px solid rgba(255,255,255,0.25);padding:3px 10px;border-radius:99px;" data-i18n="nav.winnings">🏆 My Winnings</a>
         <div class="live-dot"></div>
         <span id="updated-text" style="font-size:10px;color:rgba(255,255,255,0.55);margin-left:5px">Loading…</span>
       </div>
@@ -523,15 +525,15 @@
       <div class="stats-bar-inner">
         <div class="stat-item">
           <div class="stat-num" id="stat-active">—</div>
-          <div class="stat-label">Active<br>Games</div>
+          <div class="stat-label" data-i18n-html="stat.active">Active<br>Games</div>
         </div>
         <div class="stat-item">
           <div class="stat-num" id="stat-prizes">—</div>
-          <div class="stat-label">Top Prizes<br>Left</div>
+          <div class="stat-label" data-i18n-html="stat.top">Top Prizes<br>Left</div>
         </div>
         <div class="stat-item">
           <div class="stat-num gold" id="stat-ev">—</div>
-          <div class="stat-label">Best Estimated<br>Value (EV)</div>
+          <div class="stat-label" data-i18n-html="stat.ev">Best Estimated<br>Value (EV)</div>
         </div>
       </div>
     </div>
@@ -542,11 +544,11 @@
     <div class="controls-inner">
 
       <!-- Price filter -->
-      <div class="controls-label">Price</div>
+      <div class="controls-label" data-i18n="ctl.price">Price</div>
       <div class="price-btns">
-        <button class="price-btn on"  data-price="all" onclick="setPrice(this)">All</button>
-        <button class="price-btn new-btn" data-price="new" onclick="setPrice(this)">⭐ New</button>
-        <button class="price-btn" data-price="expiring" onclick="setPrice(this)" style="border-color:#fecaca;" id="expiring-btn">⏰ Expiring</button>
+        <button class="price-btn on"  data-price="all" onclick="setPrice(this)" data-i18n="ctl.all">All</button>
+        <button class="price-btn new-btn" data-price="new" onclick="setPrice(this)" data-i18n="ctl.new">⭐ New</button>
+        <button class="price-btn" data-price="expiring" onclick="setPrice(this)" style="border-color:#fecaca;" id="expiring-btn" data-i18n="ctl.expiring">⏰ Expiring</button>
         <button class="price-btn" data-price="1"  onclick="setPrice(this)">$1</button>
         <button class="price-btn" data-price="2"  onclick="setPrice(this)">$2</button>
         <button class="price-btn" data-price="3"  onclick="setPrice(this)">$3</button>
@@ -556,22 +558,22 @@
         <button class="price-btn" data-price="30" onclick="setPrice(this)">$30</button>
         <button class="price-btn" data-price="50" onclick="setPrice(this)">$50</button>
         <!-- Search icon after $50 -->
-        <button class="search-icon-btn" id="search-toggle" onclick="toggleSearch()" title="Search by game name">
+        <button class="search-icon-btn" id="search-toggle" onclick="toggleSearch()" title="Search by game name" data-i18n-attr="title:ctl.searchTitle">
           <i class="ti ti-search"></i>
         </button>
       </div>
       <!-- Search field — slides open when toggled -->
       <div class="search-field-wrap" id="search-wrap">
-        <input type="text" id="search" placeholder="Type a game name…" oninput="render()">
+        <input type="text" id="search" placeholder="Type a game name…" data-i18n-attr="placeholder:ctl.searchPh" oninput="render()">
       </div>
 
       <!-- Sort -->
-      <div class="controls-label">Sort by</div>
+      <div class="controls-label" data-i18n="ctl.sort">Sort by</div>
       <div class="sort-btns">
-        <button class="sort-btn on" data-sort="ev"         onclick="setSort(this)">Best Value</button>
-        <button class="sort-btn"   data-sort="prizes"      onclick="setSort(this)">Most Prizes</button>
-        <button class="sort-btn"   data-sort="price_asc"   onclick="setSort(this)">Price ↑</button>
-        <button class="sort-btn"   data-sort="price_desc"  onclick="setSort(this)">Price ↓</button>
+        <button class="sort-btn on" data-sort="ev"         onclick="setSort(this)" data-i18n="ctl.sortEv">Best Value</button>
+        <button class="sort-btn"   data-sort="prizes"      onclick="setSort(this)" data-i18n="ctl.sortPrizes">Most Prizes</button>
+        <button class="sort-btn"   data-sort="price_asc"   onclick="setSort(this)" data-i18n="ctl.sortPriceUp">Price ↑</button>
+        <button class="sort-btn"   data-sort="price_desc"  onclick="setSort(this)" data-i18n="ctl.sortPriceDown">Price ↓</button>
       </div>
 
     </div>
@@ -582,24 +584,24 @@
     <div class="results-label" id="results-label">Loading games…</div>
     <div class="game-list" id="game-list"></div>
     <div class="empty" id="empty-state" style="display:none">
-      No games match your filters.
-      <button onclick="resetFilters()">Reset all filters</button>
+      <span data-i18n="empty.none">No games match your filters.</span>
+      <button onclick="resetFilters()" data-i18n="empty.reset">Reset all filters</button>
     </div>
   </main>
 
   <!-- Footer -->
   <div class="footer">
-    <div class="edu-note">
+    <div class="edu-note" data-i18n-html="foot.edu">
       <strong>The Florida Lottery</strong> offers various draw games and scratch-off tickets.
       Proceeds support education programs throughout Florida, including the
       <strong>Bright Futures Scholarship Program.</strong>
     </div>
     <div class="disclaimer">
-      Data sourced from <a href="https://floridalottery.com" target="_blank" rel="noopener">floridalottery.com</a>
+      <span data-i18n-html="foot.disclaimer">Data sourced from <a href="https://floridalottery.com" target="_blank" rel="noopener">floridalottery.com</a>
       for informational purposes only. Not affiliated with the Florida Lottery.
       Scratch-off tickets are games of chance — expected value is a statistical average,
       not a guaranteed return. Play responsibly.
-      Problem gambling helpline: <strong>1-888-ADMIT-IT</strong>. Must be 18+.
+      Problem gambling helpline: <strong>1-888-ADMIT-IT</strong>. Must be 18+.</span>
       <span class="version-badge" id="version-info"></span>
     </div>
   </div>
@@ -610,33 +612,28 @@
     let sortMode    = 'ev';
 
     // ── Formatting ────────────────────────────────────
+    // Everything that depends on language (words, dates, number styles) goes
+    // through I18N (i18n.js), so the page can switch language without reloading.
+    const tx = (key, vars) => I18N.t(key, vars);
+    I18N.init();
+
     function fmtScore(ev) {
       if (ev == null) return '—';
       return Math.round(ev * 100).toString();
     }
     function fmtCurrency(val) {
       if (val == null) return '—';
-      return '$' + parseFloat(val).toFixed(2);
+      return I18N.fmt.money2(parseFloat(val));
     }
     function fmtNum(n) {
       if (n == null) return '—';
-      return parseInt(n).toLocaleString();
+      return I18N.fmt.num(parseInt(n));
     }
-    function fmtLarge(n) {
-      if (n == null) return '—';
-      if (n >= 1000000) return '$' + (n/1000000).toFixed(1) + 'M';
-      if (n >= 1000)    return '$' + (n/1000).toFixed(0) + 'K';
-      return '$' + n.toLocaleString();
-    }
-    function fmtShortDate(isoDate) {
-      if (!isoDate) return '';
-      const d = new Date(isoDate + 'T12:00:00');
-      if (isNaN(d)) return '';
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
+    function fmtLarge(n) { return I18N.fmt.large(n); }
+    function fmtShortDate(isoDate) { return I18N.fmt.shortDate(isoDate); }
     const escAttr = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-    const PAGE_BUILD = '2026-11-07';   // bump when this file changes; shown in the footer
+    const PAGE_BUILD = '2026-11-26';   // bump when this file changes; shown in the footer
 
     // The lottery posts each day's prize counts overnight, and they describe
     // the PREVIOUS day's redemptions. Our snapshots are stamped with the day
@@ -654,27 +651,12 @@
     // ── Odds in plain language ────────────────────────
     // The lottery prints odds as "1:3.91", which most people can't read
     // at a glance. It means 1 in 3.91 tickets wins a prize, i.e. about 26%.
-    function fmtOneIn(n) {
-      // Whole numbers read best ("1 in 4"), but below 3.5 rounding to a
-      // whole number would make the percent look wrong (1 in 3 isn't 34%).
-      if (n >= 3.5) return String(Math.round(n));
-      return n.toFixed(1);   // 2.93 -> "2.9"
-    }
+    const fmtOneIn    = n => I18N.fmt.oneIn(n);
+    const fmtBigOneIn = n => I18N.fmt.bigOneIn(n);
     function fmtAnyPrizeOdds(g) {
       const o = g.overall_odds;
       if (!o || o <= 0) return null;
-      return `1 in ${fmtOneIn(o)} (${Math.round(100 / o)}%)`;
-    }
-    function fmtBigOneIn(n) {
-      if (n >= 1e6) {
-        const m = n / 1e6;
-        return (m >= 100 ? String(Math.round(m)) : m.toFixed(1).replace(/\.0$/, '')) + ' million';
-      }
-      if (n >= 100) {
-        const p = Math.pow(10, Math.floor(Math.log10(n)) - 1);   // 2 significant figures
-        return (Math.round(n / p) * p).toLocaleString('en-US');
-      }
-      return String(Math.round(n));
+      return tx('odds.oneIn', { n: fmtOneIn(o), pct: Math.round(100 / o) });
     }
     // Chance at the top prize TODAY, using the same estimate the EV score
     // uses: tickets left ≈ prizes left × overall odds.
@@ -696,30 +678,53 @@
       if (!dir || !since) return null;
       const claims = (g.recent_prize_claims || []).filter(c => c.date >= since);
       if (dir === 'down') {
-        if (!claims.length) return `Falling: value dipped since ${fmtShortDate(dayBefore(since))}`;
+        if (!claims.length) return tx('why.downDip', { date: fmtShortDate(dayBefore(since)) });
         const maxV  = Math.max(...claims.map(c => c.prize_value || 0));
         const big   = claims.filter(c => (c.prize_value || 0) === maxV);
         const qty   = big.reduce((s, c) => s + (c.quantity_claimed || 1), 0);
         const dates = big.map(c => c.date).sort();
-        const what  = `${qty > 1 ? qty + ' × ' : ''}${big[0].label}`;
+        const label = I18N.fmt.prizeLabel(big[0].label);
         // games.json keeps only the latest 15 claims (prizes of $100+). If that
         // list doesn't reach back to the change date, a bigger claim may have
         // dropped off the end — so don't call this one "the" prize.
         const all    = g.recent_prize_claims || [];
         const oldest = all.reduce((m, c) => (c.date < m ? c.date : m), all[0].date);
         const complete = all.length < 15 || since > oldest;
-        if (!complete) return `Falling: prizes claimed since ${fmtShortDate(dayBefore(since))}, including ${what}`;
-        const when = dates[0] === dates[dates.length - 1]
-          ? fmtShortDate(dayBefore(dates[0])) : 'since ' + fmtShortDate(dayBefore(dates[0]));
-        return `Falling: ${what} prize${qty > 1 ? 's' : ''} claimed ${when}`;
+        if (!complete) {
+          return tx('why.downIncl', { date: fmtShortDate(dayBefore(since)), what: (qty > 1 ? qty + ' × ' : '') + label });
+        }
+        const sameDay = dates[0] === dates[dates.length - 1];
+        return tx('why.downClaim', { qty, label, date: fmtShortDate(dayBefore(dates[0])), since: !sameDay });
       }
       return claims.length
-        ? 'Rising: tickets selling faster than prizes are claimed'
-        : `Rising: no prizes claimed since ${fmtShortDate(dayBefore(since))}`;
+        ? tx('why.upSelling')
+        : tx('why.upNone', { date: fmtShortDate(dayBefore(since)) });
+    }
+
+    // The longer explanation shown in tooltips and in the analysis text.
+    // English uses the sentence the scraper writes. Other languages rebuild the
+    // same sentence from the data, because the scraper only writes English.
+    function reasonLong(g) {
+      if (!g.ev_direction) return '';
+      if (I18N.lang === 'en') {
+        // The scraper writes ISO dates (2026-10-13); show them as "Oct 13"
+        return g.ev_change_reason
+          ? g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(dayBefore(d)) || d)
+          : '';
+      }
+      if (!g.ev_change_date) return '';
+      const date = fmtShortDate(dayBefore(g.ev_change_date));
+      const relevant = (g.recent_prize_claims || []).filter(c => c.date >= g.ev_change_date);
+      if (g.ev_direction === 'down') {
+        if (!relevant.length) return tx('why.long.dipped', { date });
+        const top = relevant.reduce((m, c) => ((c.prize_value || 0) > (m.prize_value || 0) ? c : m), relevant[0]);
+        return tx('why.long.down', { label: I18N.fmt.prizeLabel(top.label), others: relevant.length - 1, date });
+      }
+      return relevant.length ? tx('why.long.upClaims', { date }) : tx('why.long.upNone', { date });
     }
 
     // ── Health badges ─────────────────────────────────
-    const healthLabel = { excellent:'🟢 Excellent', good:'🟡 Good', low:'🟠 Low prizes', none:'🔴 No top prizes', unknown:'⚫ Unknown' };
+    const healthText  = key => tx('health.' + (key in { excellent:1, good:1, low:1, none:1 } ? key : 'unknown'));
     const healthClass = { excellent:'h-excellent', good:'h-good', low:'h-low', none:'h-none', unknown:'h-unknown' };
 
     // ── Ticket bg gradients ───────────────────────────
@@ -772,20 +777,30 @@
     }
 
     // ── Load data ─────────────────────────────────────
+    let lastUpdated = null;   // Date of the last scrape, once loaded
+    let dataReady   = false;
+    let loadFailed  = false;
+
+    // Header pieces that say something in words (so they must follow the language)
+    function renderChrome() {
+      document.getElementById('updated-text').textContent =
+        lastUpdated ? tx('hdr.updated', { date: lastUpdated }) : tx('hdr.loading');
+      if (!dataReady && !loadFailed) {
+        document.getElementById('results-label').textContent = tx('c.loadingGames');
+      }
+    }
+    function showLoadError() {
+      document.getElementById('game-list').innerHTML = '<div class="empty">' + tx('load.fail') + '</div>';
+    }
+    renderChrome();
+
     fetch('games.json')
       .then(r => r.json())
       .then(data => {
         allGames = data.games || [];
         if (data.last_updated) {
           const d = new Date(data.last_updated);
-          const mo = d.getMonth()+1;
-          const dy = d.getDate();
-          const yr = String(d.getFullYear()).slice(2);
-          let hr = d.getHours();
-          const ampm = hr >= 12 ? 'pm' : 'am';
-          hr = hr % 12 || 12;
-          document.getElementById('updated-text').textContent =
-            `Update ${mo}.${dy}.${yr} ${hr}${ampm}`;
+          if (!isNaN(d)) lastUpdated = d;
         }
         const ver = data.version || '';
         const vi  = document.getElementById('version-info');
@@ -798,21 +813,22 @@
         document.getElementById('stat-prizes').textContent  = withTop.length;
         const best = allGames.find(g => g.expected_value != null);
         document.getElementById('stat-ev').textContent = best ? fmtScore(best.expected_value) : '—';
+        dataReady = true;
+        renderChrome();
         render();
       })
       .catch(() => {
-        document.getElementById('game-list').innerHTML = `
-          <div class="empty">
-            <p><strong>Could not load game data.</strong></p>
-            <p style="margin-top:8px;font-size:13px">
-              Run a local server:<br><br>
-              <code style="background:var(--bg);padding:4px 8px;border-radius:6px;font-size:12px">
-                python -m http.server 8080
-              </code><br><br>
-              Then open <strong>http://localhost:8080</strong>
-            </p>
-          </div>`;
+        loadFailed = true;
+        showLoadError();
       });
+
+    // Switching language: redraw everything that was built from code.
+    // (Static labels were already swapped by I18N itself.)
+    I18N.onChange(() => {
+      renderChrome();
+      if (loadFailed) showLoadError();
+      else if (dataReady) render();
+    });
 
     // ── Filters ───────────────────────────────────────
     function setPrice(btn) {
@@ -828,12 +844,7 @@
       render();
     }
     function sortDescriptor() {
-      return {
-        ev:          'estimated value',
-        prizes:      'prizes remaining',
-        price_asc:   'price, low to high',
-        price_desc:  'price, high to low',
-      }[sortMode] || 'estimated value';
+      return tx('sort.' + (['ev', 'prizes', 'price_asc', 'price_desc'].includes(sortMode) ? sortMode : 'ev'));
     }
     function resetFilters() {
       priceFilter = 'all';
@@ -864,6 +875,7 @@
 
     // ── Analysis text generator ───────────────────────
     function buildAnalysis(g) {
+      const F          = I18N.fmt;
       const price      = g.ticket_price || 0;
       const ev         = g.expected_value;
       const score      = ev != null ? Math.round(ev * 100) : null;
@@ -885,56 +897,50 @@
       const avgPerTicket    = estTickets ? totalPrizeValue / estTickets : null;
 
       // Percent of game remaining
-      const topPrinted  = topTier ? topTier.printed : 0;
       const totalPrinted = tiers.length ? tiers.reduce((s,t) => s + t.printed, 0) : 0;
       const totalRemain  = tiers.length ? tiers.reduce((s,t) => s + t.remaining, 0) : 0;
       const pctRemain    = totalPrinted ? ((totalRemain / totalPrinted) * 100).toFixed(1) : null;
+      const pctRemainTxt = pctRemain ? F.num(parseFloat(pctRemain), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : null;
 
-      // ── Plain English summary paragraphs ──────────────
+      // ── Plain-language summary paragraphs ─────────────
       let paras = [];
 
       // Paragraph 1: The verdict
-      if (isRare) {
-        paras.push(`<strong>Rare find:</strong> This game has crossed into unusual territory — the total value of remaining prizes is <span class="highlight">higher than the cost of all remaining tickets</span>. For every $${price} you spend, you statistically get back <span class="highlight">${fmtCurrency(ev)}</span> on average. That almost never happens in scratch-offs.`);
-      } else if (score >= 75) {
-        paras.push(`<strong>Strong game:</strong> With an EV score of <span class="highlight">${score}</span>, this is one of the better-value $${price} tickets available in Florida right now. For every dollar you spend, you statistically get back <span class="highlight">${fmtCurrency(ev)}</span> on average.`);
-      } else if (score >= 60) {
-        paras.push(`This is a <strong>fair-value</strong> game with an EV score of <span class="highlight">${score}</span>. For every dollar you spend, you statistically get back <span class="highlight">${fmtCurrency(ev)}</span> on average — close to typical for a $${price} scratch-off.`);
-      } else if (score != null) {
-        paras.push(`With an EV score of <span class="highlight red">${score}</span>, this game has <strong>below-average value</strong> compared to other active Florida games right now. You statistically get back <span class="highlight red">${fmtCurrency(ev)}</span> per dollar spent on average.`);
-      }
+      const evTxt = fmtCurrency(ev);
+      if (isRare)            paras.push(tx('an.rare',   { price, ev: evTxt }));
+      else if (score >= 75)  paras.push(tx('an.strong', { score, price, ev: evTxt }));
+      else if (score >= 60)  paras.push(tx('an.fair',   { score, price, ev: evTxt }));
+      else if (score != null) paras.push(tx('an.below', { score, ev: evTxt }));
 
       // Paragraph 1b: why the score moved, if it did
-      if (g.ev_direction && g.ev_change_reason) {
-        const arrow = g.ev_direction === 'up' ? '📈' : '📉';
-        // The scraper writes ISO dates (2026-10-13); show them as "Oct 13"
-        const reasonText = g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(dayBefore(d)) || d);
-        paras.push(`${arrow} ${reasonText}`);
+      const why = reasonLong(g);
+      if (g.ev_direction && why) {
+        paras.push(`${g.ev_direction === 'up' ? '📈' : '📉'} ${why}`);
       }
 
       // Paragraph 2: Tickets and prize pool
       if (estTickets && costAllTickets) {
         const diffText = prizeDiff >= 0
-          ? `<span class="highlight">$${Math.round(prizeDiff).toLocaleString()} more than it would cost</span>`
-          : `<span class="highlight red">$${Math.round(Math.abs(prizeDiff)).toLocaleString()} less than it would cost</span>`;
-        paras.push(`There are approximately <strong>${estTickets.toLocaleString()} tickets remaining</strong>. At $${price} per ticket, buying every remaining ticket would cost <strong>$${Math.round(costAllTickets).toLocaleString()}</strong>. The total value of remaining prizes is <strong>$${Math.round(totalPrizeValue).toLocaleString()}</strong> — ${diffText} to buy them all.`);
+          ? tx('an.diffMore', { amt: F.money(prizeDiff) })
+          : tx('an.diffLess', { amt: F.money(Math.abs(prizeDiff)) });
+        paras.push(tx('an.pool', {
+          tickets: F.num(estTickets), price, cost: F.money(costAllTickets),
+          prize: F.money(totalPrizeValue), diff: diffText,
+        }));
       }
 
-      // Paragraph 2b: what the odds actually mean, in plain English
+      // Paragraph 2b: what the odds actually mean, in plain language
       const anyOdds = fmtAnyPrizeOdds(g);
       if (anyOdds && estTickets) {
         const winMoreLeft = tiers.filter(t => t.prize_value > price).reduce((s,t) => s + t.remaining, 0);
         const winMorePer100 = (winMoreLeft / estTickets) * 100;
         const winnersLeft = tiers.reduce((s,t) => s + t.remaining, 0);
-        const winMoreTxt = winMorePer100 >= 1 ? `about ${Math.round(winMorePer100)}` : 'fewer than 1';
         const smallTxt = winMoreLeft >= winnersLeft
-          ? `Every prize left in this game pays more than the $${price} ticket cost.`
-          : `Many of those wins are small: ${winMoreTxt} in every 100 tickets win more than the $${price} ticket cost.`;
+          ? tx('an.oddsAllMore', { price })
+          : tx('an.oddsSmall', { fewer: winMorePer100 < 1, n: Math.round(winMorePer100), price });
         const topInfo = topPrizeInfo(g);
-        const topTxt = topInfo && !topInfo.gone
-          ? ` The top prize is far rarer: roughly <span class="highlight">1 in ${fmtBigOneIn(topInfo.oneIn)}</span> tickets today.`
-          : '';
-        paras.push(`🎟️ <strong>What the odds mean:</strong> <span class="highlight">${anyOdds}</span> — about ${Math.round(100 / g.overall_odds)} out of every 100 tickets win <em>some</em> prize. ${smallTxt}${topTxt}`);
+        const topTxt = topInfo && !topInfo.gone ? tx('an.oddsTop', { one: fmtBigOneIn(topInfo.oneIn) }) : '';
+        paras.push(tx('an.odds', { any: anyOdds, n: Math.round(100 / g.overall_odds), small: smallTxt, top: topTxt }));
       }
 
       // Paragraph 3: Top prize status
@@ -942,73 +948,72 @@
         const topRemain = topTier.remaining;
         const topVal    = fmtLarge(topTier.prize_value);
         if (topRemain === 0) {
-          paras.push(`The <strong>top prize of ${topVal}</strong> has been fully claimed — all ${topTier.printed} top prizes are gone. This game is still active, but its highest prize is no longer available.`);
+          paras.push(tx('an.top0', { val: topVal, printed: topTier.printed }));
         } else if (topRemain === 1) {
-          paras.push(`There is <strong>only 1 top prize of ${topVal} remaining</strong> out of the original ${topTier.printed}. If you're playing for the top prize, this game still has one left — but act quickly.`);
+          paras.push(tx('an.top1', { val: topVal, printed: topTier.printed }));
         } else {
-          paras.push(`There are <strong>${topRemain} top prizes of ${topVal} still available</strong> out of the original ${topTier.printed} printed. That means ${Math.round((topRemain/topTier.printed)*100)}% of top prizes are still in play.`);
+          paras.push(tx('an.topN', { n: topRemain, val: topVal, printed: topTier.printed, pct: Math.round((topRemain/topTier.printed)*100) }));
         }
       }
 
       // Paragraph 4: Real historical tracking (last claim, tickets sold since, redemption rate)
-      const fmtDate = iso => {
-        if (!iso) return '';
-        const d = new Date(iso + 'T12:00:00');
-        return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      };
+      const fmtDate = iso => F.date(iso, true);
       if (g.avg_daily_redemption_rate == null) {
-        paras.push(`<span style="color:var(--text3);font-style:italic">📅 We're still building up tracking history for this game (started ${fmtDate(g.tracking_started)}) — check back soon for claim-date and redemption-rate stats.</span>`);
+        paras.push(tx('an.building', { date: fmtDate(g.tracking_started) }));
       } else {
-        const rateText = `Tickets have sold at an average of <span class="highlight">${g.avg_daily_redemption_rate.toLocaleString()} per day</span> since we started tracking on ${fmtDate(g.tracking_started)} (${g.history_days_tracked} days of data).`;
+        const rateText = tx('an.rate', {
+          rate: F.num(g.avg_daily_redemption_rate), date: fmtDate(g.tracking_started), days: g.history_days_tracked,
+        });
         if (g.last_top_prize_claim_date) {
-          const soldSince = g.tickets_sold_since_claim != null ? `<strong>~${g.tickets_sold_since_claim.toLocaleString()} tickets</strong> have sold` : 'tickets have continued selling';
-          paras.push(`<strong>Last top prize claimed:</strong> ${fmtDate(dayBefore(g.last_top_prize_claim_date))}. Since then, ${soldSince}. ${rateText}`);
+          const sold = g.tickets_sold_since_claim != null
+            ? tx('an.soldN', { n: F.num(g.tickets_sold_since_claim) })
+            : tx('an.soldNone');
+          paras.push(tx('an.lastTop', { date: fmtDate(dayBefore(g.last_top_prize_claim_date)), sold, rate: rateText }));
         } else if (g.claimed_before_tracking) {
-          paras.push(`<strong>Top prize claim history:</strong> at least one was claimed before we started tracking this game — we can't pin an exact date for that one. ${rateText}`);
+          paras.push(tx('an.preTrack', { rate: rateText }));
         } else {
-          paras.push(`<strong>Top prize claim history:</strong> none have been claimed since we started tracking — all ${g.top_prize_printed || ''} remain. ${rateText}`);
+          paras.push(tx('an.noClaim', { printed: g.top_prize_printed || '', rate: rateText }));
         }
       }
 
       // ── Stats grid ────────────────────────────────────
+      const lastClaimTxt = g.last_top_prize_claim_date ? fmtDate(dayBefore(g.last_top_prize_claim_date))
+        : g.claimed_before_tracking ? tx('st.before', { date: fmtDate(g.tracking_started) })
+        : g.avg_daily_redemption_rate != null ? tx('st.none')
+        : tx('st.building');
       const statsHtml = `
         <div class="analysis-stats">
           <div class="as-item">
-            <div class="as-label">Ticket Price</div>
+            <div class="as-label">${tx('st.price')}</div>
             <div class="as-value">$${price}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">Est. Tickets Left</div>
-            <div class="as-value">${estTickets ? estTickets.toLocaleString() : '—'}</div>
+            <div class="as-label">${tx('st.tickets')}</div>
+            <div class="as-value">${estTickets ? F.num(estTickets) : '—'}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">Prize Pool Left</div>
-            <div class="as-value green">$${Math.round(totalPrizeValue).toLocaleString()}</div>
+            <div class="as-label">${tx('st.pool')}</div>
+            <div class="as-value green">${F.money(totalPrizeValue)}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">Cost of All Left</div>
-            <div class="as-value">${costAllTickets ? '$'+Math.round(costAllTickets).toLocaleString() : '—'}</div>
+            <div class="as-label">${tx('st.cost')}</div>
+            <div class="as-value">${costAllTickets ? F.money(costAllTickets) : '—'}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">Avg Per Ticket</div>
+            <div class="as-label">${tx('st.avg')}</div>
             <div class="as-value blue">${avgPerTicket ? fmtCurrency(avgPerTicket) : '—'}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">% of Game Left</div>
-            <div class="as-value">${pctRemain ? pctRemain+'%' : '—'}</div>
+            <div class="as-label">${tx('st.pct')}</div>
+            <div class="as-value">${pctRemainTxt ? pctRemainTxt + '%' : '—'}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">Win Any Prize</div>
+            <div class="as-label">${tx('st.any')}</div>
             <div class="as-value">${anyOdds || g.overall_odds_display || '—'}</div>
           </div>
           <div class="as-item">
-            <div class="as-label">Last Claim Date</div>
-            <div class="as-value ${g.last_top_prize_claim_date ? '' : 'muted'}">${
-              g.last_top_prize_claim_date ? fmtDate(dayBefore(g.last_top_prize_claim_date))
-              : g.claimed_before_tracking ? 'Before ' + fmtDate(g.tracking_started)
-              : g.avg_daily_redemption_rate != null ? 'None yet tracked'
-              : 'Building history…'
-            }</div>
+            <div class="as-label">${tx('st.lastClaim')}</div>
+            <div class="as-value ${g.last_top_prize_claim_date ? '' : 'muted'}">${lastClaimTxt}</div>
           </div>
         </div>`;
 
@@ -1021,23 +1026,22 @@
           (byDate[c.date] = byDate[c.date] || []).push(c);
         }
         const rows = Object.keys(byDate).sort().reverse().map(date => {
-          const parts = byDate[date]
-            .sort((a, b) => b.prize_value - a.prize_value)
-            .map(c => `${c.quantity_claimed}× <span class="highlight">${c.label}</span>`)
-            .join(', ');
-          return `<div class="claim-row"><span class="claim-date">${fmtDate(dayBefore(date))}</span> — ${parts} claimed</div>`;
+          const day = byDate[date].sort((a, b) => b.prize_value - a.prize_value);
+          const parts = day.map(c => `${c.quantity_claimed}× <span class="highlight">${F.prizeLabel(c.label)}</span>`).join(', ');
+          const n = day.reduce((s, c) => s + (c.quantity_claimed || 1), 0);
+          return `<div class="claim-row">${tx('cl.row', { date: `<span class="claim-date">${fmtDate(dayBefore(date))}</span>`, parts, n })}</div>`;
         }).join('');
         claimsHtml = `
         <div class="analysis-wrap">
-          <div class="analysis-title">🏆 Recent Prize Claims</div>
-          <div style="font-size:11px;color:var(--text3);margin:-4px 0 6px">Dates are the day each prize was claimed. The lottery posts those numbers the next morning.</div>
+          <div class="analysis-title">${tx('cl.title')}</div>
+          <div style="font-size:11px;color:var(--text3);margin:-4px 0 6px">${tx('cl.note')}</div>
           <div class="claims-list">${rows}</div>
         </div>`;
       }
 
       return `
         <div class="analysis-wrap">
-          <div class="analysis-title">📊 Game Analysis</div>
+          <div class="analysis-title">${tx('an.title')}</div>
           <div class="analysis-summary">
             ${paras.map(p => `<p>${p}</p>`).join('')}
           </div>
@@ -1054,9 +1058,7 @@
       const empty = document.getElementById('empty-state');
       const label = document.getElementById('results-label');
 
-      label.textContent = games.length
-        ? `Showing ${games.length} active Florida scratch-off game${games.length!==1?'s':''}, ranked by estimated value`
-        : '';
+      label.textContent = games.length ? tx('res.showing', { n: games.length }) : '';
 
       if (!games.length) { list.innerHTML=''; empty.style.display='block'; return; }
       empty.style.display = 'none';
@@ -1066,20 +1068,18 @@
         const isRare  = g.expected_value != null && g.expected_value >= 1.0;
         const score   = fmtScore(g.expected_value);
         const hClass  = healthClass[g.health_label] || 'h-unknown';
-        const hLabel  = healthLabel[g.health_label] || 'Unknown';
+        const hLabel  = healthText(g.health_label);
         const bg      = grad(g.game_number);
         const mClass  = rank===1?'medal-1':rank===2?'medal-2':rank===3?'medal-3':'medal-n';
         const cClass  = rank===1?'rank1':rank===2?'rank2':rank===3?'rank3':'';
-        const rankTitle = rank<=3
-          ? `#${rank} of ${games.length} — top value pick, ranked by ${sortDescriptor()}`
-          : `Ranked #${rank} of ${games.length}, sorted by ${sortDescriptor()}`;
+        const rankTitle = tx(rank<=3 ? 'card.rankTop' : 'card.rankOther', { rank, total: games.length, by: sortDescriptor() });
 
         const tierRows = (g.prize_tiers||[]).map(t => {
           const pct    = t.printed>0 ? t.remaining/t.printed : 0;
           const pctPct = Math.round(pct*100);
           const bar    = pct>0.4?'bar-green':pct>0.1?'bar-yellow':'bar-red';
           return `<tr>
-            <td>${t.label}</td>
+            <td>${I18N.fmt.prizeLabel(t.label)}</td>
             <td>${fmtNum(t.printed)}</td>
             <td>${fmtNum(t.remaining)}</td>
             <td><span class="bar-wrap"><span class="bar-fill ${bar}" style="width:${pctPct}%"></span></span>
@@ -1090,17 +1090,19 @@
         // Plain-language odds + the short "why did the arrow move" line
         const anyOddsTxt   = fmtAnyPrizeOdds(g);
         const topInfo      = topPrizeInfo(g);
-        const topOddsTxt   = !topInfo ? null : topInfo.gone ? 'all claimed' : '≈ 1 in ' + fmtBigOneIn(topInfo.oneIn);
+        const topOddsTxt   = !topInfo ? null : topInfo.gone ? tx('c.allClaimed') : tx('odds.topOneIn', { n: fmtBigOneIn(topInfo.oneIn) });
         const reasonShort  = evReasonShort(g);
-        const reasonFull   = g.ev_change_reason
-          ? g.ev_change_reason.replace(/\d{4}-\d{2}-\d{2}/g, d => fmtShortDate(dayBefore(d)) || d) : '';
+        const reasonFull   = reasonLong(g);
+        const saleEnds     = g.retire_date
+          ? tx('card.saleEnds', { date: I18N.fmt.retire(g.retire_date), redeem: g.redeem_by ? I18N.fmt.date(g.redeem_by, true) : '' })
+          : '';
 
         return `
         <article class="game-card ${cClass} ${hClass}" id="card-${g.game_number}" onclick="toggleDetail(${g.game_number}, event)"  style="cursor:pointer">
-          ${isRare ? '<div class="rare-banner">⭐ Rare Find</div>' : ''}
+          ${isRare ? `<div class="rare-banner">${tx('card.rare')}</div>` : ''}
           <div class="ticket-wrap" style="background:${bg}">
-            <div class="rank-medal ${mClass}" title="${rankTitle}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
-            ${g.thumbnail_url ? `<img src="${g.thumbnail_url}" alt="${g.name} scratch-off ticket" onerror="this.style.display='none'; const w=this.parentElement; const c=w.querySelector('.price-chip'); if(c) c.style.display='none'; w.querySelector('.ticket-fallback').style.display='flex'">` : ''}
+            <div class="rank-medal ${mClass}" title="${escAttr(rankTitle)}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
+            ${g.thumbnail_url ? `<img src="${g.thumbnail_url}" alt="${escAttr(tx('card.alt', { name: g.name }))}" onerror="this.style.display='none'; const w=this.parentElement; const c=w.querySelector('.price-chip'); if(c) c.style.display='none'; w.querySelector('.ticket-fallback').style.display='flex'">` : ''}
             ${g.thumbnail_url ? `<div class="price-chip">$${g.ticket_price}</div>` : ''}
             <div class="ticket-fallback" style="${g.thumbnail_url ? 'display:none' : ''}">
               <div class="fb-price">${g.ticket_price?'$'+g.ticket_price:''}</div>
@@ -1111,65 +1113,62 @@
           <div class="card-body">
             <div class="card-header">
               <div class="card-title-group">
-                <div class="card-rank">#${rank} of ${games.length} games</div>
-                <div class="card-name">${g.is_new?'<span class="new-badge">✦ New</span>':''}${g.name}${g.retire_date?'<span class="retire-badge" title="'+(g.redeem_by ? 'Sales end '+g.retire_date+' — winning tickets redeemable until '+g.redeem_by : 'Sales end '+g.retire_date)+'">⏰ Last day '+g.retire_date+'</span>':''}</div>
-                <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; $${g.ticket_price||'?'} ticket</div>
+                <div class="card-rank">${tx('card.rankOf', { rank, total: games.length })}</div>
+                <div class="card-name">${g.is_new?`<span class="new-badge">${tx('card.new')}</span>`:''}${g.name}${g.retire_date?`<span class="retire-badge" title="${escAttr(saleEnds)}">${tx('card.lastDay', { date: I18N.fmt.retire(g.retire_date) })}</span>`:''}</div>
+                <div class="card-meta">#${g.game_number} &nbsp;·&nbsp; ${tx('card.ticketPrice', { p: '$' + (g.ticket_price||'?') })}</div>
               </div>
               <div class="health-wrap">
-                <div class="health-caption">Top Prizes</div>
+                <div class="health-caption">${tx('card.topPrizesCap')}</div>
                 <span class="health-badge ${hClass}">${hLabel}</span>
               </div>
             </div>
             <div class="card-stats">
               <div class="cs">
-                <div class="cs-label">EV Score</div>
-                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ` <span style="color:#16a34a;font-size:13px;cursor:help" title="${g.ev_change_reason||''}">▲</span>` : g.ev_direction === 'down' ? ` <span style="color:#dc2626;font-size:13px;cursor:help" title="${g.ev_change_reason||''}">▼</span>` : ''}</div>
-                <div class="cs-sub">out of 100</div>
-                ${g.ev_direction && g.ev_change_date ? `<div class="cs-change">since ${fmtShortDate(dayBefore(g.ev_change_date))}</div>` : ''}
+                <div class="cs-label">${tx('card.evScore')}</div>
+                <div class="cs-value ${isRare?'gold':'green'}">${score}${g.ev_direction === 'up' ? ` <span style="color:#16a34a;font-size:13px;cursor:help" title="${escAttr(reasonFull)}">▲</span>` : g.ev_direction === 'down' ? ` <span style="color:#dc2626;font-size:13px;cursor:help" title="${escAttr(reasonFull)}">▼</span>` : ''}</div>
+                <div class="cs-sub">${tx('card.outOf')}</div>
+                ${g.ev_direction && g.ev_change_date ? `<div class="cs-change">${tx('card.since', { date: fmtShortDate(dayBefore(g.ev_change_date)) })}</div>` : ''}
               </div>
               <div class="cs">
-                <div class="cs-label">Per $1 spent</div>
+                <div class="cs-label">${tx('card.perDollar')}</div>
                 <div class="cs-value blue">${g.expected_value!=null?fmtCurrency(g.expected_value):'—'}</div>
-                <div class="cs-sub">avg return</div>
+                <div class="cs-sub">${tx('card.avgReturn')}</div>
               </div>
               <div class="cs">
-                <div class="cs-label">Top prizes</div>
+                <div class="cs-label">${tx('card.topPrizes')}</div>
                 <div class="cs-value">${g.top_prize_remaining}<span style="font-size:12px;font-weight:500;color:var(--text3)"> / ${g.top_prize_printed}</span></div>
-                <div class="cs-sub">remaining</div>
+                <div class="cs-sub">${tx('card.remaining')}</div>
               </div>
             </div>
             ${reasonShort ? `<div class="ev-reason ${g.ev_direction === 'up' ? 'up' : 'down'}" title="${escAttr(reasonFull)}">${g.ev_direction === 'up' ? '▲' : '▼'} ${reasonShort}</div>` : ''}
             <div class="card-odds">
-              <div class="odds-row" title="About ${g.overall_odds ? Math.round(100 / g.overall_odds) : '?'} out of every 100 tickets win some prize. Many of those prizes are small.">
-                <span class="odds-label">Win any prize</span>
-                <span class="odds-val ${anyOddsTxt ? '' : 'muted'}">${anyOddsTxt || 'not available'}</span>
+              <div class="odds-row" title="${escAttr(tx('card.winAnyTip', { n: g.overall_odds ? Math.round(100 / g.overall_odds) : '?' }))}">
+                <span class="odds-label">${tx('card.winAny')}</span>
+                <span class="odds-val ${anyOddsTxt ? '' : 'muted'}">${anyOddsTxt || tx('c.na')}</span>
               </div>
-              <div class="odds-row" title="Estimated from the top prizes and tickets still unsold today.">
-                <span class="odds-label">Win the top prize</span>
-                <span class="odds-val ${topOddsTxt && !topInfo.gone ? '' : 'muted'}">${topOddsTxt || 'not available'}</span>
+              <div class="odds-row" title="${escAttr(tx('card.winTopTip'))}">
+                <span class="odds-label">${tx('card.winTop')}</span>
+                <span class="odds-val ${topOddsTxt && !topInfo.gone ? '' : 'muted'}">${topOddsTxt || tx('c.na')}</span>
               </div>
             </div>
             <button class="detail-toggle" id="btn-${g.game_number}" onclick="toggleDetail(${g.game_number},event)">
-              <i class="ti ti-chevron-down" id="icon-${g.game_number}"></i> Analysis & prizes
+              <i class="ti ti-chevron-down" id="icon-${g.game_number}"></i> ${tx('card.btnOpen')}
             </button>
             <div class="detail-panel" id="panel-${g.game_number}">
               ${buildAnalysis(g)}
-              <div class="analysis-divider">Prize breakdown</div>
+              <div class="analysis-divider">${tx('card.breakdown')}</div>
               ${tierRows ? `
                 <table class="prize-table">
-                  <thead><tr><th>Prize</th><th>Printed</th><th>Remaining</th><th>% Left</th></tr></thead>
+                  <thead><tr><th>${tx('tbl.prize')}</th><th>${tx('tbl.printed')}</th><th>${tx('tbl.remaining')}</th><th>${tx('tbl.left')}</th></tr></thead>
                   <tbody>${tierRows}</tbody>
-                </table>` : '<p style="font-size:13px;color:var(--text3)">Prize details not available.</p>'
+                </table>` : `<p style="font-size:13px;color:var(--text3)">${tx('card.noDetail')}</p>`
               }
               <div class="detail-note">
-                EV score of <strong>${score}</strong> = statistically getting back
-                <strong>${fmtCurrency(g.expected_value)}</strong> per $1 spent across many tickets.
-                This is a long-run average, not a guarantee on any single ticket.
-                Play responsibly.
+                ${tx('note.body', { score, ev: fmtCurrency(g.expected_value) })}
                 <br><br>
-                <a href="/learn.html" style="color:var(--green);font-weight:600;text-decoration:none;">❓ Learn how EV scoring works →</a>
+                <a href="/learn.html" style="color:var(--green);font-weight:600;text-decoration:none;">${tx('note.learnEv')}</a>
                 &nbsp;&nbsp;
-                <a href="/learn.html#odds" style="color:var(--green);font-weight:600;text-decoration:none;">🎟️ What do the odds mean? →</a>
+                <a href="/learn.html#odds" style="color:var(--green);font-weight:600;text-decoration:none;">${tx('note.learnOdds')}</a>
               </div>
             </div>
           </div>
@@ -1194,7 +1193,7 @@
       if (icon) icon.className = 'ti ti-chevron-down';
       // lastChild is the label's text node (childNodes[1] is the <i> icon,
       // which is why the label used to double up after closing a card)
-      if (btn && btn.lastChild) btn.lastChild.textContent = ' Analysis & prizes';
+      if (btn && btn.lastChild) btn.lastChild.textContent = ' ' + tx('card.btnOpen');
     }
 
     function openCardPanel(num) {
@@ -1206,7 +1205,7 @@
       panel.classList.add('open');
       if (card) card.classList.add('card-open');
       if (icon) icon.className = 'ti ti-chevron-up';
-      if (btn && btn.lastChild) btn.lastChild.textContent = ' Hide analysis';
+      if (btn && btn.lastChild) btn.lastChild.textContent = ' ' + tx('card.btnClose');
 
       // Force the browser to actually show the TOP of what just opened.
       // Without this, closing one panel above the fold while opening

@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>My Winnings — Florida Scratch-Off Ranks</title>
-  <meta name="description" content="Your personal log of scratch-off wins — saved as a file you commit to the repo, same as the site's own data.">
+  <title data-i18n="win.titleTag">My Winnings — Florida Scratch-Off Ranks</title>
+  <meta name="description" data-i18n-attr="content:win.metaDesc" content="Your personal log of scratch-off wins — saved as a file you commit to the repo, same as the site's own data.">
+  <script src="/i18n.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -121,79 +122,87 @@
         <div class="logo-icon">🎰</div>
         <div class="logo-name">Florida Scratch-Off Ranks</div>
       </a>
-      <a href="/" class="back-link">← Back to rankings</a>
+      <div class="hdr-right">
+        <a href="/" class="back-link" data-i18n="c.back">← Back to rankings</a>
+        <div data-lang-switch></div>
+      </div>
     </div>
   </header>
 
   <div class="content">
-    <div class="page-title">🏆 My Winnings</div>
-    <div class="page-subtitle">Your personal log — not public site data, just yours.</div>
+    <div class="page-title" data-i18n="win.title">🏆 My Winnings</div>
+    <div class="page-subtitle" data-i18n="win.sub">Your personal log — not public site data, just yours.</div>
 
-    <div class="instructions">
+    <div class="instructions" data-i18n-html="win.how">
       <strong>How this works:</strong> this page has no server of its own, so it can't save directly to the repo like the automated scraper does. Add entries below, then click <strong>"Download my-winnings.json"</strong> and drop that file into your project folder, same as every other file update — commit and push as usual.
     </div>
 
     <div class="card">
-      <div class="card-title">📊 Summary</div>
+      <div class="card-title" data-i18n="win.summary">📊 Summary</div>
       <div class="summary-grid">
         <div class="summary-item">
           <div class="summary-value green" id="sum-won">$0</div>
-          <div class="summary-label">Total Won</div>
+          <div class="summary-label" data-i18n="win.totalWon">Total Won</div>
         </div>
         <div class="summary-item">
           <div class="summary-value red" id="sum-spent">$0</div>
-          <div class="summary-label">Total Spent</div>
+          <div class="summary-label" data-i18n="win.totalSpent">Total Spent</div>
         </div>
         <div class="summary-item">
           <div class="summary-value" id="sum-net">$0</div>
-          <div class="summary-label">Net</div>
+          <div class="summary-label" data-i18n="win.net">Net</div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">➕ Add an Entry</div>
-      <label for="f-game">Game</label>
+      <div class="card-title" data-i18n="win.add">➕ Add an Entry</div>
+      <label for="f-game" data-i18n="win.game">Game</label>
       <select id="f-game">
         <option value="">Loading games…</option>
       </select>
 
       <div class="row2">
         <div>
-          <label for="f-date">Date</label>
+          <label for="f-date" data-i18n="win.date">Date</label>
           <input type="date" id="f-date">
         </div>
         <div>
-          <label for="f-spent">Amount Spent</label>
-          <input type="number" id="f-spent" min="0" step="0.01" placeholder="auto-fills from ticket price">
+          <label for="f-spent" data-i18n="win.spent">Amount Spent</label>
+          <input type="number" id="f-spent" min="0" step="0.01" placeholder="auto-fills from ticket price" data-i18n-attr="placeholder:win.spentPh">
         </div>
       </div>
 
-      <label for="f-won">Amount Won</label>
+      <label for="f-won" data-i18n="win.won">Amount Won</label>
       <input type="number" id="f-won" min="0" step="0.01" placeholder="0.00">
 
-      <label for="f-notes">Notes (optional)</label>
-      <textarea id="f-notes" placeholder="e.g. second prize on the ticket, bought at..."></textarea>
+      <label for="f-notes" data-i18n="win.notes">Notes (optional)</label>
+      <textarea id="f-notes" placeholder="e.g. second prize on the ticket, bought at..." data-i18n-attr="placeholder:win.notesPh"></textarea>
 
-      <button class="btn btn-primary" onclick="addEntry()"><i class="ti ti-plus"></i> Add Entry</button>
+      <button class="btn btn-primary" onclick="addEntry()"><i class="ti ti-plus"></i> <span data-i18n="win.addBtn">Add Entry</span></button>
     </div>
 
     <div class="card">
-      <div class="card-title">📜 History</div>
+      <div class="card-title" data-i18n="win.history">📜 History</div>
       <div id="entry-list" class="entry-list">
         <div class="empty-note">No entries yet — add your first win above.</div>
       </div>
-      <button class="btn btn-download" onclick="downloadFile()"><i class="ti ti-download"></i> Download my-winnings.json</button>
+      <button class="btn btn-download" onclick="downloadFile()"><i class="ti ti-download"></i> <span data-i18n="win.download">Download my-winnings.json</span></button>
     </div>
   </div>
 
   <script>
+    const tx = (k, v) => I18N.t(k, v);
+    I18N.init();
+
     let entries = [];
     let games = [];
+    let gamesLoaded = false;
+    let gamesFailed = false;
 
     function fmtMoney(n) {
       const sign = n < 0 ? '-' : '';
-      return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return sign + I18N.fmt.money2(Math.abs(n));
     }
 
     function renderSummary() {
@@ -210,7 +219,7 @@
     function renderList() {
       const list = document.getElementById('entry-list');
       if (!entries.length) {
-        list.innerHTML = '<div class="empty-note">No entries yet — add your first win above.</div>';
+        list.innerHTML = `<div class="empty-note">${tx('win.empty')}</div>`;
         return;
       }
       const sorted = [...entries].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -219,15 +228,33 @@
         return `
         <div class="entry-row">
           <div>
-            <div class="entry-main">${e.game_name || 'Unknown game'}</div>
+            <div class="entry-main">${e.game_name || tx('win.unknown')}</div>
             <div class="entry-sub">${e.date || ''}${e.notes ? ' — ' + e.notes : ''}</div>
           </div>
           <div style="display:flex;align-items:center;">
             <div class="entry-amount ${net >= 0 ? 'win' : 'loss'}">${fmtMoney(net)}</div>
-            <button class="entry-remove" onclick="removeEntry('${e.id}')" title="Remove"><i class="ti ti-x"></i></button>
+            <button class="entry-remove" onclick="removeEntry('${e.id}')" title="${tx('win.remove')}"><i class="ti ti-x"></i></button>
           </div>
         </div>`;
       }).join('');
+    }
+
+    // The game dropdown is built from code, so it is rebuilt when the language
+    // changes. The selected game is kept.
+    function renderGameOptions() {
+      const select = document.getElementById('f-game');
+      const keep = select.value;
+      if (gamesFailed) {
+        select.innerHTML = `<option value="">${tx('win.loadFail')}</option>`;
+        return;
+      }
+      if (!gamesLoaded) {
+        select.innerHTML = `<option value="">${tx('c.loadingGames')}</option>`;
+        return;
+      }
+      select.innerHTML = `<option value="">${tx('win.select')}</option>` +
+        games.map(g => `<option value="${g.game_number}" data-price="${g.ticket_price}">${g.name} ($${g.ticket_price})</option>`).join('');
+      select.value = keep;
     }
 
     function render() {
@@ -243,8 +270,10 @@
       const won = parseFloat(document.getElementById('f-won').value) || 0;
       const notes = document.getElementById('f-notes').value.trim();
 
-      if (!gameSelect.value && !gameName) {
-        alert('Pick a game first.');
+      // A game must be chosen. (The placeholder option's text is not a game
+      // name, and it changes with the language, so it must never be saved.)
+      if (!gameSelect.value) {
+        alert(tx('win.pickGame'));
         return;
       }
 
@@ -278,6 +307,18 @@
       URL.revokeObjectURL(url);
     }
 
+    // Auto-fill the price when a game is picked
+    document.getElementById('f-game').addEventListener('change', () => {
+      const select = document.getElementById('f-game');
+      const opt = select.options[select.selectedIndex];
+      const price = opt?.dataset?.price;
+      if (price) document.getElementById('f-spent').value = price;
+    });
+
+    render();
+    renderGameOptions();
+    I18N.onChange(() => { render(); renderGameOptions(); });
+
     // Load existing entries (if the file already exists on the live site)
     fetch('/my-winnings.json')
       .then(r => r.ok ? r.json() : { entries: [] })
@@ -289,17 +330,12 @@
       .then(r => r.json())
       .then(data => {
         games = data.games || [];
-        const select = document.getElementById('f-game');
-        select.innerHTML = '<option value="">Select a game…</option>' +
-          games.map(g => `<option value="${g.game_number}" data-price="${g.ticket_price}">${g.name} ($${g.ticket_price})</option>`).join('');
-        select.addEventListener('change', () => {
-          const opt = select.options[select.selectedIndex];
-          const price = opt?.dataset?.price;
-          if (price) document.getElementById('f-spent').value = price;
-        });
+        gamesLoaded = true;
+        renderGameOptions();
       })
       .catch(() => {
-        document.getElementById('f-game').innerHTML = '<option value="">Could not load games — type a name isn\'t supported here, try reloading</option>';
+        gamesFailed = true;
+        renderGameOptions();
       });
 
     document.getElementById('f-date').value = new Date().toISOString().slice(0,10);

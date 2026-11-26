@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How It Works — Florida Scratch-Off Ranks</title>
-  <meta name="description" content="Learn how Florida Scratch-Off Ranks calculates expected value and ranks scratch-off tickets. Understand the math behind smarter lottery play.">
+  <title data-i18n="learn.titleTag">How It Works — Florida Scratch-Off Ranks</title>
+  <meta name="description" data-i18n-attr="content:learn.metaDesc" content="Learn how Florida Scratch-Off Ranks calculates expected value and ranks scratch-off tickets. Understand the math behind smarter lottery play.">
+  <script src="/i18n.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -151,33 +152,36 @@
       <div class="logo-icon">🎰</div>
       <span class="logo-name">Florida Scratch-Off Ranks</span>
     </a>
-    <a href="/" class="back-link">
-      <i class="ti ti-arrow-left"></i> Back to rankings
-    </a>
+    <div class="hdr-right">
+      <a href="/" class="back-link">
+        <i class="ti ti-arrow-left"></i> <span data-i18n="c.backText">Back to rankings</span>
+      </a>
+      <div data-lang-switch></div>
+    </div>
   </div>
 </div>
 
 <div class="content">
 
-  <div class="page-title">How It Works</div>
-  <div class="page-subtitle">Understanding the math behind smarter scratch-off play</div>
+  <div class="page-title" data-i18n="learn.title">How It Works</div>
+  <div class="page-subtitle" data-i18n="learn.sub">Understanding the math behind smarter scratch-off play</div>
 
   <!-- Section 1 -->
   <div class="section">
-    <div class="section-title">🎯 The simple version</div>
-    <p>Not all scratch-off tickets are equal. Some have much better odds than others — and those odds change every single day as prizes are claimed.</p>
-    <p>Florida is required by law to publish exactly how many prizes remain in each game, updated daily. We read that data every morning and rank all active games from best to worst using a simple score.</p>
+    <div class="section-title" data-i18n="learn.s1.title">🎯 The simple version</div>
+    <p data-i18n-html="learn.s1.p1">Not all scratch-off tickets are equal. Some have much better odds than others — and those odds change every single day as prizes are claimed.</p>
+    <p data-i18n-html="learn.s1.p2">Florida is required by law to publish exactly how many prizes remain in each game, updated daily. We read that data every morning and rank all active games from best to worst using a simple score.</p>
 
-    <div class="callout green">
+    <div class="callout green" data-i18n-html="learn.s1.rule">
       <strong>The rule:</strong> Only play the game at the top of the list. That's the one where your dollar goes furthest right now, based on today's remaining prizes.
     </div>
   </div>
 
   <!-- Section 2 -->
   <div class="section">
-    <div class="section-title">📊 What the EV Score means</div>
-    <p>EV stands for <strong>Expected Value</strong>. The score tells you how many cents you get back on average for every dollar you spend.</p>
-    <p>An EV Score of <strong>76</strong> means you statistically get back <strong>$0.76</strong> for every $1 spent — across many tickets over time. A score of <strong>103</strong> means the remaining prizes are worth more than the cost of all remaining tickets combined.</p>
+    <div class="section-title" data-i18n="learn.s2.title">📊 What the EV Score means</div>
+    <p data-i18n-html="learn.s2.p1">EV stands for <strong>Expected Value</strong>. The score tells you how many cents you get back on average for every dollar you spend.</p>
+    <p data-i18n-html="learn.s2.p2">An EV Score of <strong>76</strong> means you statistically get back <strong>$0.76</strong> for every $1 spent — across many tickets over time. A score of <strong>103</strong> means the remaining prizes are worth more than the cost of all remaining tickets combined.</p>
 
     <div class="example">
       <div class="example-header"><span id="example-title">Loading today's #1 ranked game…</span>
@@ -185,64 +189,64 @@
       </div>
       <div class="example-body">
         <div class="example-row">
-          <span class="example-label">Ticket price</span>
+          <span class="example-label" data-i18n="learn.ex.price">Ticket price</span>
           <span class="example-value" id="ex-price">—</span>
         </div>
         <div class="example-row">
-          <span class="example-label">Estimated tickets remaining</span>
+          <span class="example-label" data-i18n="learn.ex.tickets">Estimated tickets remaining</span>
           <span class="example-value" id="ex-tickets">—</span>
         </div>
         <div class="example-row">
-          <span class="example-label">Total prize value remaining</span>
+          <span class="example-label" data-i18n="learn.ex.prize">Total prize value remaining</span>
           <span class="example-value green" id="ex-prizevalue">—</span>
         </div>
         <div class="example-row">
-          <span class="example-label">Cost of all remaining tickets</span>
+          <span class="example-label" data-i18n="learn.ex.cost">Cost of all remaining tickets</span>
           <span class="example-value" id="ex-cost">—</span>
         </div>
         <div class="example-row">
-          <span class="example-label">Prize value exceeds cost by</span>
+          <span class="example-label" data-i18n="learn.ex.diff">Prize value exceeds cost by</span>
           <span class="example-value gold" id="ex-diff">—</span>
         </div>
         <div class="example-row">
-          <span class="example-label">EV Score</span>
+          <span class="example-label" data-i18n="learn.ex.score">EV Score</span>
           <span class="example-value gold" id="ex-score">—</span>
         </div>
       </div>
     </div>
 
-    <div class="callout gold">
+    <div class="callout gold" data-i18n-html="learn.s2.callout">
       <strong>Score above 100?</strong> That's rare. It means if you could buy every remaining ticket, you'd be guaranteed to profit. Card counters in casinos use the same type of math — and casinos ban them for it.
     </div>
   </div>
 
   <!-- Odds section -->
   <div class="section" id="odds">
-    <div class="section-title">🎟️ What do the odds mean?</div>
-    <p>The Florida Lottery prints odds like <strong>"1:3.91"</strong>. Read that as <strong>"1 in 3.91"</strong>: out of every 3.91 tickets, about 1 wins a prize. That is roughly <strong>1 in 4</strong>, or about <strong>26 out of every 100</strong> tickets. This site shows it that way: <strong>1 in 4 (26%)</strong>.</p>
-    <p>A quick way to convert: divide 100 by the second number. 1:2 is 50%, 1:4 is 25%, 1:5 is 20%, 1:10 is 10%.</p>
+    <div class="section-title" data-i18n="learn.odds.title">🎟️ What do the odds mean?</div>
+    <p data-i18n-html="learn.odds.p1">The Florida Lottery prints odds like <strong>"1:3.91"</strong>. Read that as <strong>"1 in 3.91"</strong>: out of every 3.91 tickets, about 1 wins a prize. That is roughly <strong>1 in 4</strong>, or about <strong>26 out of every 100</strong> tickets. This site shows it that way: <strong>1 in 4 (26%)</strong>.</p>
+    <p data-i18n-html="learn.odds.p2">A quick way to convert: divide 100 by the second number. 1:2 is 50%, 1:4 is 25%, 1:5 is 20%, 1:10 is 10%.</p>
 
-    <div class="callout gold">
+    <div class="callout gold" data-i18n-html="learn.odds.callout">
       <strong>Two catches.</strong> First, "any prize" includes tiny wins, and some only give back the price of the ticket, so winning is not the same as coming out ahead. Second, the odds are an average over many tickets. "1 in 4" does not mean every fourth ticket wins. You can lose ten in a row or win twice in a row.
     </div>
 
-    <p>The <strong>top prize</strong> is a different, much smaller number. We estimate it from how many top prizes and tickets are left today, so it changes as the game sells.</p>
+    <p data-i18n-html="learn.odds.p3">The <strong>top prize</strong> is a different, much smaller number. We estimate it from how many top prizes and tickets are left today, so it changes as the game sells.</p>
 
     <div class="example">
       <div class="example-header"><span id="odds-title">Loading today's #1 ranked game…</span>
-        <div class="example-note">Real, live numbers from the current #1 game.</div>
+        <div class="example-note" data-i18n="learn.odds.note">Real, live numbers from the current #1 game.</div>
       </div>
       <div class="example-body">
         <div class="example-row">
-          <span class="example-label">Win any prize</span>
+          <span class="example-label" data-i18n="learn.odds.any">Win any prize</span>
           <span class="example-value" id="od-any">—</span>
         </div>
         <div class="example-row">
-          <span class="example-label">Win more than the ticket cost</span>
+          <span class="example-label" data-i18n="learn.odds.more">Win more than the ticket cost</span>
           <span class="example-value" id="od-more">—</span>
         </div>
         <div class="example-row">
-          <span class="example-label">Win the top prize</span>
+          <span class="example-label" data-i18n="learn.odds.top">Win the top prize</span>
           <span class="example-value gold" id="od-top">—</span>
         </div>
       </div>
@@ -251,10 +255,10 @@
 
   <!-- Section 3 -->
   <div class="section">
-    <div class="section-title">🧮 The math (optional reading)</div>
-    <p>You don't need to understand this to use the rankings. But if you're curious:</p>
+    <div class="section-title" data-i18n="learn.s3.title">🧮 The math (optional reading)</div>
+    <p data-i18n-html="learn.s3.p1">You don't need to understand this to use the rankings. But if you're curious:</p>
 
-    <div class="callout">
+    <div class="callout" data-i18n-html="learn.s3.callout">
       <strong>Step 1 — Total remaining tickets</strong><br>
       = Total remaining prize winners ÷ (1 ÷ overall odds)<br><br>
       <strong>Step 2 — Expected value per dollar</strong><br>
@@ -263,68 +267,68 @@
       = Expected value per dollar × 100
     </div>
 
-    <p>Florida updates prize counts daily as winning tickets are claimed at retailers. Our scraper reads the official Florida Lottery website every morning and recalculates every score using the freshest available numbers.</p>
+    <p data-i18n-html="learn.s3.p2">Florida updates prize counts daily as winning tickets are claimed at retailers. Our scraper reads the official Florida Lottery website every morning and recalculates every score using the freshest available numbers.</p>
   </div>
 
   <!-- Section 4 -->
   <div class="section">
-    <div class="section-title">⚡ How to use this site</div>
+    <div class="section-title" data-i18n="learn.s4.title">⚡ How to use this site</div>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <div class="step-text"><strong>Check the rankings daily.</strong> The #1 game changes as prizes are claimed. A game that's great today may drop tomorrow.</div>
+        <div class="step-text" data-i18n-html="learn.s4.1"><strong>Check the rankings daily.</strong> The #1 game changes as prizes are claimed. A game that's great today may drop tomorrow.</div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <div class="step-text"><strong>Filter by your budget.</strong> Use the price buttons to only see $1, $5, $10 games — whatever fits your budget.</div>
+        <div class="step-text" data-i18n-html="learn.s4.2"><strong>Filter by your budget.</strong> Use the price buttons to only see $1, $5, $10 games — whatever fits your budget.</div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <div class="step-text"><strong>Check the prize health badge.</strong> 🟢 Excellent means most top prizes are still available. 🔴 No top prizes means the big money is already gone — avoid these even if the EV looks decent.</div>
+        <div class="step-text" data-i18n-html="learn.s4.3"><strong>Check the prize health badge.</strong> 🟢 Excellent means most top prizes are still available. 🔴 No top prizes means the big money is already gone — avoid these even if the EV looks decent.</div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
-        <div class="step-text"><strong>Watch for retiring games.</strong> Games marked ⏰ Buy by [date] are being discontinued. Once they're gone, they're gone — along with any unclaimed prizes.</div>
+        <div class="step-text" data-i18n-html="learn.s4.4"><strong>Watch for retiring games.</strong> Games marked ⏰ Buy by [date] are being discontinued. Once they're gone, they're gone — along with any unclaimed prizes.</div>
       </div>
     </div>
   </div>
 
   <!-- Section 5 -->
   <div class="section">
-    <div class="section-title">❓ Frequently Asked Questions</div>
+    <div class="section-title" data-i18n="learn.faq.title">❓ Frequently Asked Questions</div>
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        Does a high EV score guarantee I'll win? <i class="ti ti-chevron-down"></i>
+        <span data-i18n="learn.faq.q1">Does a high EV score guarantee I'll win?</span> <i class="ti ti-chevron-down"></i>
       </div>
-      <div class="faq-a">
+      <div class="faq-a" data-i18n-html="learn.faq.a1">
         No. EV is a statistical average across thousands of tickets, not a promise on any single ticket. Even the best-ranked game mostly sells losing tickets. The score just tells you which game gives you the best statistical return over many plays.
       </div>
     </div>
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        Where does the data come from? <i class="ti ti-chevron-down"></i>
+        <span data-i18n="learn.faq.q2">Where does the data come from?</span> <i class="ti ti-chevron-down"></i>
       </div>
-      <div class="faq-a">
+      <div class="faq-a" data-i18n-html="learn.faq.a2">
         Directly from the official Florida Lottery website (floridalottery.com). Florida is required by law to publish remaining prize counts for every active game. We read this data every morning and recalculate all scores automatically. The lottery posts each day's prize counts overnight, so every claim date on this site is the day the prize was actually claimed, one day before the morning update that showed it.
       </div>
     </div>
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        Why does the score change daily? <i class="ti ti-chevron-down"></i>
+        <span data-i18n="learn.faq.q3">Why does the score change daily?</span> <i class="ti ti-chevron-down"></i>
       </div>
-      <div class="faq-a">
+      <div class="faq-a" data-i18n-html="learn.faq.a3">
         Because prizes get claimed every day. As winning tickets are redeemed at retailers, Florida updates their remaining prize counts. When a big prize gets claimed, the EV score for that game usually drops. When mostly small prizes are claimed, the score can actually rise slightly.
       </div>
     </div>
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        What does the ▲ or ▼ arrow next to the score mean? <i class="ti ti-chevron-down"></i>
+        <span data-i18n="learn.faq.q4">What does the ▲ or ▼ arrow next to the score mean?</span> <i class="ti ti-chevron-down"></i>
       </div>
-      <div class="faq-a">
+      <div class="faq-a" data-i18n-html="learn.faq.a4">
         The arrow shows which way the score last moved, and the date is when it moved. Each arrow comes with a line on the card saying why.<br><br>
         <strong>▼ Falling, for example "$50,000 prize claimed Sep 2":</strong> a big prize left the game, so the money still up for grabs shrank faster than the number of tickets left.<br><br>
         <strong>▲ Rising:</strong> tickets are selling faster than prizes are being claimed, so the prizes still out there are spread across fewer tickets.<br><br>
@@ -334,18 +338,18 @@
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        What does "Buy by [date]" mean? <i class="ti ti-chevron-down"></i>
+        <span data-i18n="learn.faq.q5">What does "Buy by [date]" mean?</span> <i class="ti ti-chevron-down"></i>
       </div>
-      <div class="faq-a">
+      <div class="faq-a" data-i18n-html="learn.faq.a5">
         Florida sometimes sets an end-sale date for older games. After that date, retailers can no longer sell those tickets. If a game you like has a retirement date coming up soon, any remaining prizes become harder to find — but the EV math may actually improve as fewer tickets remain.
       </div>
     </div>
 
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        Is this site affiliated with the Florida Lottery? <i class="ti ti-chevron-down"></i>
+        <span data-i18n="learn.faq.q6">Is this site affiliated with the Florida Lottery?</span> <i class="ti ti-chevron-down"></i>
       </div>
-      <div class="faq-a">
+      <div class="faq-a" data-i18n-html="learn.faq.a6">
         No. Florida Scratch-Off Ranks is an independent informational site. We use publicly available data from floridalottery.com for informational purposes only. We are not affiliated with, endorsed by, or operated by the Florida Lottery.
       </div>
     </div>
@@ -353,13 +357,13 @@
   </div>
 
   <!-- Responsible gambling -->
-  <div class="callout red">
+  <div class="callout red" data-i18n-html="learn.responsible">
     <strong>Play responsibly.</strong> Scratch-off tickets are games of chance. No strategy guarantees a win. If gambling is affecting your life, call the Florida Problem Gambling Helpline: <strong>1-888-ADMIT-IT</strong>. Must be 18+ to play.
   </div>
 
 </div>
 
-<div class="footer">
+<div class="footer" data-i18n-html="learn.footer">
   Data sourced from floridalottery.com for informational purposes only. Not affiliated with the Florida Lottery.
 </div>
 
@@ -371,64 +375,82 @@
     icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
   }
 
-  // Populate the EV Score example with today's real #1 ranked game,
-  // instead of a static number that would drift out of date. Computed
-  // the same way scrape.py computes it, so the walkthrough always
-  // matches what the rankings page actually shows.
+  const tx = (k, v) => I18N.t(k, v);
+  I18N.init();
+
+  // The live examples are built from real data, so they are redrawn (not just
+  // relabeled) when the language changes.
+  let exampleGames = null;
+  let exampleFailed = false;
+
+  function renderExamples() {
+    const $ = id => document.getElementById(id);
+    if (exampleFailed) {
+      $('example-title').textContent = tx('learn.unavailable');
+      $('example-note').textContent  = tx('learn.unavailableNote');
+      $('odds-title').textContent    = tx('learn.unavailable');
+      return;
+    }
+    if (!exampleGames) {
+      $('example-title').textContent = tx('learn.exLoadingTitle');
+      $('example-note').textContent  = tx('learn.exLoadingNote');
+      $('odds-title').textContent    = tx('learn.exLoadingTitle');
+      return;
+    }
+
+    // Populate the EV Score example with today's real #1 ranked game,
+    // instead of a static number that would drift out of date. Computed
+    // the same way scrape.py computes it, so the walkthrough always
+    // matches what the rankings page actually shows.
+    const F = I18N.fmt;
+    const games = exampleGames;
+    const top = games.find(g => g.rank === 1) || games[0];
+
+    const totalRemaining = (top.prize_tiers || []).reduce((s, t) => s + (t.remaining || 0), 0);
+    const estTickets     = Math.round(totalRemaining * top.overall_odds);
+    const totalPrizeVal  = (top.prize_tiers || []).reduce((s, t) => s + (t.prize_value || 0) * (t.remaining || 0), 0);
+    const costAll        = estTickets * top.ticket_price;
+    const diff           = totalPrizeVal - costAll;
+    const score          = Math.round((top.expected_value || 0) * 100);
+
+    $('example-title').textContent = tx('learn.exTitle', { name: top.name, score });
+    $('example-note').textContent  = tx('learn.exNote', { rank: top.rank, total: games.length });
+
+    $('ex-price').textContent      = '$' + top.ticket_price;
+    $('ex-tickets').textContent    = '~' + F.num(Math.round(estTickets));
+    $('ex-prizevalue').textContent = F.money(totalPrizeVal);
+    $('ex-cost').textContent       = F.money(costAll);
+    $('ex-diff').textContent       = (diff >= 0 ? '+' : '−') + F.money(Math.abs(diff));
+    $('ex-score').textContent      = score + tx(score >= 100 ? 'learn.exAbove' : 'learn.exTop');
+
+    // ── Odds example, same math as the rankings page ──
+    const tiers = top.prize_tiers || [];
+    const topTier = tiers.reduce((a, b) => b.prize_value > a.prize_value ? b : a, tiers[0]);
+    const moreLeft = tiers.filter(t => t.prize_value > top.ticket_price).reduce((s, t) => s + (t.remaining || 0), 0);
+    const morePer100 = estTickets ? (moreLeft / estTickets) * 100 : 0;
+
+    $('odds-title').textContent = tx('learn.oddsTitle', { name: top.name, price: '$' + top.ticket_price });
+    $('od-any').textContent  = tx('odds.oneIn', { n: F.oneIn(top.overall_odds), pct: Math.round(100 / top.overall_odds) });
+    $('od-more').textContent = morePer100 >= 1 ? tx('learn.moreN', { n: Math.round(morePer100) }) : tx('learn.moreFew');
+    $('od-top').textContent  = !topTier || !topTier.remaining
+      ? tx('c.allClaimed')
+      : tx('odds.topOneIn', { n: F.bigOneIn(estTickets / topTier.remaining) });
+  }
+
+  renderExamples();
+  I18N.onChange(renderExamples);
+
   fetch('/games.json')
     .then(r => r.json())
     .then(data => {
       const games = data.games || [];
-      const top = games.find(g => g.rank === 1) || games[0];
-      if (!top) throw new Error('no games available');
-
-      const totalRemaining = (top.prize_tiers || []).reduce((s, t) => s + (t.remaining || 0), 0);
-      const estTickets     = Math.round(totalRemaining * top.overall_odds);
-      const totalPrizeVal  = (top.prize_tiers || []).reduce((s, t) => s + (t.prize_value || 0) * (t.remaining || 0), 0);
-      const costAll        = estTickets * top.ticket_price;
-      const diff           = totalPrizeVal - costAll;
-      const score          = Math.round((top.expected_value || 0) * 100);
-
-      const money = n => '$' + Math.round(n).toLocaleString('en-US');
-      const count = n => '~' + Math.round(n).toLocaleString('en-US');
-
-      document.getElementById('example-title').textContent =
-        `Today's #1 ranked game: "${top.name}" — EV Score ${score}`;
-      document.getElementById('example-note').textContent =
-        `Real, live data — #${top.rank} of ${games.length} active games. Refreshes daily, so this always matches today's actual top game.`;
-
-      document.getElementById('ex-price').textContent      = '$' + top.ticket_price;
-      document.getElementById('ex-tickets').textContent    = count(estTickets);
-      document.getElementById('ex-prizevalue').textContent = money(totalPrizeVal);
-      document.getElementById('ex-cost').textContent       = money(costAll);
-      document.getElementById('ex-diff').textContent       = (diff >= 0 ? '+' : '\u2212') + money(Math.abs(diff));
-      document.getElementById('ex-score').textContent      =
-        score + (score >= 100 ? ' (above 100 = rare find)' : " (today's highest-ranked score)");
-
-      // ── Odds example, same math as the rankings page ──
-      const oneIn = n => n >= 3.5 ? String(Math.round(n)) : n.toFixed(1);
-      const bigOneIn = n => {
-        if (n >= 1e6) { const m = n / 1e6; return (m >= 100 ? String(Math.round(m)) : m.toFixed(1).replace(/\.0$/, '')) + ' million'; }
-        if (n >= 100) { const p = Math.pow(10, Math.floor(Math.log10(n)) - 1); return (Math.round(n / p) * p).toLocaleString('en-US'); }
-        return String(Math.round(n));
-      };
-      const tiers = top.prize_tiers || [];
-      const topTier = tiers.reduce((a, b) => b.prize_value > a.prize_value ? b : a, tiers[0]);
-      const moreLeft = tiers.filter(t => t.prize_value > top.ticket_price).reduce((s, t) => s + (t.remaining || 0), 0);
-      const morePer100 = estTickets ? (moreLeft / estTickets) * 100 : 0;
-
-      document.getElementById('odds-title').textContent = `Today's #1 ranked game: "${top.name}" ($${top.ticket_price} ticket)`;
-      document.getElementById('od-any').textContent  =
-        `1 in ${oneIn(top.overall_odds)} (${Math.round(100 / top.overall_odds)}%)`;
-      document.getElementById('od-more').textContent =
-        morePer100 >= 1 ? `about ${Math.round(morePer100)} in 100 tickets` : 'fewer than 1 in 100 tickets';
-      document.getElementById('od-top').textContent  =
-        !topTier || !topTier.remaining ? 'all claimed' : '≈ 1 in ' + bigOneIn(estTickets / topTier.remaining);
+      if (!games.length) throw new Error('no games available');
+      exampleGames = games;
+      renderExamples();
     })
     .catch(() => {
-      document.getElementById('example-title').textContent = 'Live example unavailable right now';
-      document.getElementById('example-note').textContent  = 'Could not load games.json — try refreshing.';
-      document.getElementById('odds-title').textContent    = 'Live example unavailable right now';
+      exampleFailed = true;
+      renderExamples();
     });
 </script>
 
