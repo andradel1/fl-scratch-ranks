@@ -222,9 +222,11 @@
     'c.loadingGames': 'Carregando jogos…',
     'c.allClaimed': 'todos resgatados',
     'c.na': 'indisponível',
+    // The site name. Shown in every page header; the tab titles below repeat it.
+    'brand': 'Classificações de Raspadinha da Flórida',
 
     // ── rankings page: static ──
-    'page.title': 'Florida Scratch-Off Ranks — As melhores raspadinhas da Flórida hoje',
+    'page.title': 'Classificações de Raspadinha da Flórida — As melhores raspadinhas hoje',
     'meta.desc': 'Encontre as melhores raspadinhas da Flórida, classificadas por valor esperado e prêmios restantes. Atualizado diariamente com dados oficiais da Loteria da Flórida.',
     'hdr.sub': 'Análises da Loteria da Flórida',
     'nav.how': '❓ Como funciona',
@@ -398,7 +400,7 @@
 
     // ── Ended games ──
     'ended.title': '📜 Jogos encerrados',
-    'ended.titleTag': 'Jogos encerrados — Florida Scratch-Off Ranks',
+    'ended.titleTag': 'Jogos encerrados — Classificações de Raspadinha da Flórida',
     'ended.metaDesc': 'Arquivo de raspadinhas aposentadas da Flórida — pontuação VE final e estatísticas de prêmios do último registro antes de cada jogo encerrar.',
     'ended.empty': 'Nenhum jogo encerrou desde que este arquivo começou a ser registrado. Volte depois que o próximo jogo for aposentado.',
     'ended.loading': 'Carregando arquivo…',
@@ -415,8 +417,8 @@
     'ended.gameN': 'Jogo #{n}',
 
     // ── How it works ──
-    'learn.titleTag': 'Como funciona — Florida Scratch-Off Ranks',
-    'learn.metaDesc': 'Veja como o Florida Scratch-Off Ranks calcula o valor esperado e classifica as raspadinhas. Entenda a matemática por trás de jogar com mais inteligência.',
+    'learn.titleTag': 'Como funciona — Classificações de Raspadinha da Flórida',
+    'learn.metaDesc': 'Veja como o site Classificações de Raspadinha da Flórida calcula o valor esperado e classifica as raspadinhas. Entenda a matemática por trás de jogar com mais inteligência.',
     'learn.title': 'Como funciona',
     'learn.sub': 'Entenda a matemática por trás de jogar raspadinhas com mais inteligência',
     'learn.s1.title': '🎯 A versão simples',
@@ -463,7 +465,7 @@
     'learn.faq.q5': 'O que significa "Último dia [data]"?',
     'learn.faq.a5': 'A Flórida às vezes define uma data final de vendas para jogos mais antigos. Depois dessa data, as lojas não podem mais vender esses bilhetes. Se um jogo de que você gosta tem uma data de encerramento próxima, os prêmios restantes ficam mais difíceis de encontrar — mas a matemática do VE pode até melhorar, já que restam menos bilhetes.',
     'learn.faq.q6': 'Este site tem vínculo com a Loteria da Flórida?',
-    'learn.faq.a6': 'Não. O Florida Scratch-Off Ranks é um site informativo independente. Usamos dados públicos de floridalottery.com apenas para fins informativos. Não temos vínculo com a Loteria da Flórida, nem somos endossados ou operados por ela.',
+    'learn.faq.a6': 'Não. O site Classificações de Raspadinha da Flórida é independente e apenas informativo. Usamos dados públicos de floridalottery.com apenas para fins informativos. Não temos vínculo com a Loteria da Flórida, nem somos endossados ou operados por ela.',
     'learn.responsible': '<strong>Jogue com responsabilidade.</strong> Raspadinhas são jogos de azar. Nenhuma estratégia garante vitória. Se o jogo está afetando a sua vida, ligue para a linha de ajuda para jogo problemático da Flórida: <strong>1-888-ADMIT-IT</strong>. Apenas para maiores de 18 anos.',
     'learn.footer': 'Dados obtidos de floridalottery.com apenas para fins informativos. Sem vínculo com a Loteria da Flórida.',
     'learn.exLoadingTitle': 'Carregando o jogo nº 1 de hoje…',
@@ -479,7 +481,7 @@
     'learn.unavailableNote': 'Não foi possível carregar games.json — tente atualizar a página.',
 
     // ── My Winnings ──
-    'win.titleTag': 'Meus ganhos — Florida Scratch-Off Ranks',
+    'win.titleTag': 'Meus ganhos — Classificações de Raspadinha da Flórida',
     'win.metaDesc': 'Seu registro pessoal de ganhos com raspadinhas — salvo como um arquivo que você envia ao repositório, igual aos dados do próprio site.',
     'win.title': '🏆 Meus ganhos',
     'win.sub': 'Seu registro pessoal — não são dados públicos do site, são só seus.',

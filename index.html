@@ -76,6 +76,9 @@
       letter-spacing: -0.02em;
       line-height: 1.1;
     }
+    /* The Portuguese site name is longer; a slightly smaller size on phones
+       keeps it to two lines instead of three. */
+    html[lang^="pt"] .logo-name { font-size: clamp(18px, 4.7vw, 32px); }
     .header-meta {
       display: flex;
       align-items: center;
@@ -507,7 +510,7 @@
         <a href="/" class="logo">
           <div class="logo-icon">🎰</div>
           <div>
-            <div class="logo-name">Florida Scratch-Off Ranks</div>
+            <div class="logo-name" data-i18n="brand">Florida Scratch-Off Ranks</div>
             <div style="font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px" data-i18n="hdr.sub">Florida Lottery Analytics</div>
           </div>
         </a>
@@ -633,7 +636,7 @@
     function fmtShortDate(isoDate) { return I18N.fmt.shortDate(isoDate); }
     const escAttr = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-    const PAGE_BUILD = '2026-11-26';   // bump when this file changes; shown in the footer
+    const PAGE_BUILD = '2026-11-26.2';   // bump when this file changes; shown in the footer
 
     // The lottery posts each day's prize counts overnight, and they describe
     // the PREVIOUS day's redemptions. Our snapshots are stamped with the day
