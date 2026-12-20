@@ -12,7 +12,8 @@
      browser's language list decides, and anything unsupported falls back to English.
 
    ADDING ANOTHER LANGUAGE (e.g. Spanish)
-   1. Add an entry to LANGS:  es: { short: 'ES', name: 'Español', locale: 'es-US', htmlLang: 'es' }
+   1. Add an entry to LANGS:  es: { short: 'ES', name: 'Español', locale: 'es-US', htmlLang: 'es', flag: FLAGS.es }
+      (the Spain flag is already drawn in FLAGS below)
    2. Add DICT.es by copying DICT.pt and translating the values. A key that is
       missing falls back to English, so a partial translation never breaks a page.
    3. Date and number formatting follow LANGS[x].locale. The small helpers at the
@@ -25,9 +26,33 @@
 
   var STORAGE_KEY = 'fsr-lang';
 
+  // Flags for the switcher, drawn as small inline pictures (not emoji) so they look
+  // the same on every phone and PC. US = English, Brazil = Portuguese (BR), Spain = Spanish.
+  function svgUri(body) {
+    return 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">' + body + '</svg>');
+  }
+  var usStripes = '';
+  for (var si = 0; si < 13; si++) {
+    usStripes += '<rect y="' + (si * 20 / 13).toFixed(3) + '" width="20" height="' + (20 / 13 + 0.02).toFixed(3) +
+                 '" fill="' + (si % 2 ? '#fff' : '#B22234') + '"/>';
+  }
+  var usStars = '';
+  for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) {
+    usStars += '<circle cx="' + (1.7 + c * 2.8) + '" cy="' + (1.9 + r * 3) + '" r=".6" fill="#fff"/>';
+  }
+  var FLAGS = {
+    en: svgUri(usStripes + '<rect width="9" height="10.77" fill="#3C3B6E"/>' + usStars),
+    pt: svgUri('<rect width="20" height="20" fill="#009B3A"/>' +
+               '<polygon points="10,2.2 18.6,10 10,17.8 1.4,10" fill="#FEDF00"/>' +
+               '<circle cx="10" cy="10" r="4.3" fill="#002776"/>' +
+               '<path d="M5.9 9.3Q10 8 14.1 10.9" stroke="#fff" stroke-width=".9" fill="none"/>'),
+    es: svgUri('<rect width="20" height="20" fill="#AA151B"/><rect y="5" width="20" height="10" fill="#F1BF00"/>')
+  };
+
   var LANGS = {
-    en: { short: 'EN', name: 'English',   locale: 'en-US', htmlLang: 'en' },
-    pt: { short: 'PT', name: 'Português', locale: 'pt-BR', htmlLang: 'pt-BR' }
+    en: { short: 'EN', name: 'English',   locale: 'en-US', htmlLang: 'en',    flag: FLAGS.en },
+    pt: { short: 'PT', name: 'Português', locale: 'pt-BR', htmlLang: 'pt-BR', flag: FLAGS.pt }
   };
 
   // ──────────────────────────────────────────────────────────────────────
@@ -585,7 +610,7 @@
   }
 
   // ──────────────────────────────────────────────────────────────────────
-  // Language switcher (EN | PT), drawn into every [data-lang-switch] element
+  // Language switcher (round flags), drawn into every [data-lang-switch] element
   // ──────────────────────────────────────────────────────────────────────
   function injectStyle() {
     if (document.getElementById('i18n-style')) return;
@@ -594,10 +619,14 @@
     s.textContent =
       '.lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:99px;overflow:hidden;flex-shrink:0}' +
       '.lang-switch button{font:inherit;font-size:12px;font-weight:800;letter-spacing:.04em;color:rgba(255,255,255,.85);' +
-      'background:transparent;border:0;padding:0 12px;min-width:40px;height:32px;cursor:pointer}' +
+      'background:transparent;border:0;padding:0 10px;min-width:40px;height:34px;cursor:pointer;' +
+      'display:inline-flex;align-items:center;justify-content:center}' +
       '.lang-switch button+button{border-left:1px solid rgba(255,255,255,.25)}' +
-      '.lang-switch button[aria-pressed="true"]{background:#fff;color:#0d4a35}' +
+      '.lang-switch button[aria-pressed=\"true\"]{background:#fff;color:#0d4a35}' +
       '.lang-switch button:focus-visible{outline:2px solid #fff;outline-offset:-3px}' +
+      '.lang-switch img{width:18px;height:18px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.18);' +
+      'opacity:.8}' +
+      '.lang-switch button[aria-pressed=\"true\"] img{opacity:1}' +
       '.hdr-right{display:flex;align-items:center;gap:14px;flex-shrink:0}' +
       '@media(max-width:520px){.hdr-right{flex-direction:column-reverse;align-items:flex-end;gap:8px}}';
     document.head.appendChild(s);
@@ -615,8 +644,17 @@
       Object.keys(LANGS).forEach(function (code) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.textContent = LANGS[code].short;
+        if (LANGS[code].flag) {
+          var img = document.createElement('img');
+          img.src = LANGS[code].flag;
+          img.alt = '';
+          img.width = 18; img.height = 18;
+          b.appendChild(img);
+        } else {
+          b.textContent = LANGS[code].short;
+        }
         b.title = LANGS[code].name;
+        b.setAttribute('aria-label', LANGS[code].name);
         b.setAttribute('data-lang', code);
         b.setAttribute('aria-pressed', code === lang ? 'true' : 'false');
         b.addEventListener('click', function () { setLang(code); });
